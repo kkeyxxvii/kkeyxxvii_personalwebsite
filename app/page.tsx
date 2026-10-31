@@ -59,7 +59,7 @@ const projects: Project[] = [
     slug:     "/projects/genea-io-rules",
     color:    "#f2f1f1",
     category: "genea" as Category,
-    media:    { type: "video" as const, src: "/videos/automation-promo-43.mp4" },
+    media:    { type: "video" as const, src: "/videos/automations-promo-4x3-v4.mp4" },
     external: false,
   },
   {
@@ -222,7 +222,9 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
   return (
     <div
       className="relative w-full overflow-hidden project-card-frame"
-      style={{ backgroundColor: project.color, aspectRatio: "1 / 1" }}
+      /* 4:3 — matches the source footage, so the promo is no longer
+         cropped to fit a square frame. */
+      style={{ backgroundColor: project.color, aspectRatio: "4 / 3" }}
     >
       {/* Media — wrapped so the whole composition drifts as one plane */}
       <div className="project-card-media">
