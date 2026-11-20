@@ -102,9 +102,9 @@ export default function RentalMarketplaceCard() {
                 backgroundSize: "18px 18px",
               }}
             />
-            <h1 style={{ fontSize: 8.5, fontWeight: 800, color: "white", lineHeight: 1.3, maxWidth: 140, position: "relative" }}>
+            <p style={{ fontSize: 8.5, fontWeight: 800, color: "white", lineHeight: 1.3, maxWidth: 140, position: "relative" }}>
               A rental marketplace for booking on-demand temporary staff and venues
-            </h1>
+            </p>
             <p style={{ fontSize: 5.5, color: "rgba(255,255,255,0.55)", marginTop: 4, maxWidth: 120, lineHeight: 1.4, position: "relative" }}>
               On-demand bookings tailored to your specific needs
             </p>

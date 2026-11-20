@@ -52,7 +52,7 @@ export default function CaseStudyBreadcrumb({ title, minRead }: Props) {
         }}
       >
         <Link
-          href="/"
+          href="/work"
           style={{ color: "#888888", textDecoration: "none", transition: "color .25s ease", padding: "6px 0" }}
           onMouseEnter={(e) => (e.currentTarget.style.color = "#181617")}
           onMouseLeave={(e) => (e.currentTarget.style.color = "#888888")}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Rise, Reveal } from "cube-motion/react";
+import { PRINCIPLES, TOOLS } from "@/lib/site";
 
 /* ─── Data ──────────────────────────────────────────────── */
 const aboutImages = [
@@ -99,13 +100,13 @@ export default function AboutContent() {
               id="about-headline"
               className="text-[clamp(1.75rem,3.5vw,3.25rem)] leading-[1.15] font-normal text-[#181617] font-[family-name:var(--font-geist-sans)]"
             >
-              Senior Product Designer, 9 years in enterprise SaaS and security.
+              Curiosity drives the work. <span style={{ fontWeight: 600 }}>Clarity drives the design.</span>
             </h1>
           </Rise>
 
           <Rise className="pb-14" delay={120}>
             <p className="text-sm text-[#4a4a5a] leading-relaxed mb-3">
-              Currently at <strong className="font-medium text-[#181617]">Genea</strong>, designing
+              Senior Product Designer, 9 years in enterprise SaaS and security. Currently at <strong className="font-medium text-[#181617]">Genea</strong>, designing
               access control software trusted by enterprise teams across North America.
               Previously Ripple Design, TriCore InfoTech, DesignNBuy.
             </p>
@@ -225,6 +226,36 @@ export default function AboutContent() {
                 </div>
               ))}
             </div>
+          </section>
+        </Reveal>
+
+        {/* ════════════════════════════════════════════
+            § PRINCIPLES + TOOLS
+        ════════════════════════════════════════════ */}
+        <Reveal>
+          <section aria-label="Design principles" className={`${DIVIDER} py-14`}>
+            <SectionLabel>Design Principles</SectionLabel>
+            <ol className="flex flex-col gap-3">
+              {PRINCIPLES.map((item, i) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className={`text-[10px] text-[#767676] pt-[3px] shrink-0 tabular-nums ${MONO}`}>0{i + 1}</span>
+                  <span className="text-[15px] text-[#181617] leading-snug">{item}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </Reveal>
+
+        <Reveal>
+          <section aria-label="Tools" className={`${DIVIDER} py-14`}>
+            <SectionLabel>Tools</SectionLabel>
+            <ul className="flex flex-wrap gap-2">
+              {TOOLS.map((t) => (
+                <li key={t} className={`text-[12px] text-[#181617] px-3 py-1.5 rounded-full ${MONO}`} style={{ border: "1px solid rgba(24,22,23,0.12)" }}>
+                  {t}
+                </li>
+              ))}
+            </ul>
           </section>
         </Reveal>
 

@@ -16,7 +16,7 @@ export default function ProjectContent({ title, subtitle, description }: Project
       {/* Back link */}
       <FadeUp delay={0}>
         <Link
-          href="/"
+          href="/work"
           className="mb-8 inline-block hover-underline transition-colors"
           style={{
             fontFamily:    "var(--font-ibm-mono, var(--font-geist-mono), monospace)",
@@ -58,7 +58,7 @@ export default function ProjectContent({ title, subtitle, description }: Project
           <p className="text-sm text-[#4a4a5a] leading-relaxed">
             This one is covered as a summary. The written-up case studies —
             with decisions, trade-offs, and measured results — are on the{" "}
-            <Link href="/" className="hover-underline" style={{ color: "#181617" }}>
+            <Link href="/work" className="hover-underline" style={{ color: "#181617" }}>
               work page
             </Link>.
           </p>

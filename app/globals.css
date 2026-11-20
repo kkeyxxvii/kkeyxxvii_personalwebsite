@@ -792,3 +792,50 @@ html[data-showcase] body > div[style*="99999"] { display: none !important; }
 .contact-btn--solid:hover { background: #33302f; border-color: #33302f; }
 .nav-cta:active,
 .contact-btn:active { scale: 0.97; }
+
+/* ══════════════════════════════════════════════════
+   FILTER PILL  (work archive)
+══════════════════════════════════════════════════ */
+.filter-pill {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            7px;
+  flex-shrink:    0;
+  min-height:     38px;
+  padding:        8px 15px;
+  border-radius:  999px;
+  border:         1px solid rgba(24, 22, 23, 0.12);
+  background:     transparent;
+  color:          #606060;
+  font-family:    var(--font-ibm-mono, monospace);
+  font-size:      11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space:    nowrap;
+  cursor:         pointer;
+  transition:     background 0.35s cubic-bezier(0.2, 0, 0, 1),
+                  color 0.35s cubic-bezier(0.2, 0, 0, 1),
+                  border-color 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+.filter-pill:hover { border-color: rgba(24, 22, 23, 0.4); color: #181617; }
+.filter-pill[data-on="true"] { background: #181617; border-color: #181617; color: #fff; }
+
+/* Form fields share the hairline language of the rest of the site */
+.field {
+  width:         100%;
+  padding:       13px 14px;
+  border-radius: 10px;
+  border:        1px solid rgba(24, 22, 23, 0.16);
+  background:    #fff;
+  color:         #181617;
+  font: 400 16px/1.4 var(--font-bdo), var(--font-inter), sans-serif;
+  transition:    border-color 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+.field:hover { border-color: rgba(24, 22, 23, 0.4); }
+.field[aria-invalid="true"] { border-color: #C4001A; }
+
+@media print {
+  nav, footer, .fab-kkeyxxviiai, .skip-link, .no-print { display: none !important; }
+  main { padding-top: 0 !important; }
+  body { background: #fff !important; }
+}

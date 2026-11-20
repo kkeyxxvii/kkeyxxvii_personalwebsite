@@ -14,9 +14,9 @@ import {
 } from "@hugeicons/core-free-icons";
 
 const navLinks = [
-  { label: "Work",   path: "/",                            external: false },
-  { label: "Fun",    path: "/fun",                         external: false },
-  { label: "Resume", path: "/Kartikey_Panchal_Resume.pdf", external: true  },
+  { label: "Work",       path: "/work",       external: false },
+  { label: "Playground", path: "/playground", external: false },
+  { label: "Resume",     path: "/resume",     external: false },
 ];
 
 const MONO = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
@@ -368,7 +368,8 @@ export default function Navbar() {
   }, []);
 
   const isActive = (path: string) =>
-    path === "/" ? pathname === "/" || pathname.startsWith("/projects") : pathname === path;
+    /* A case study at /work/slug keeps "Work" lit. */
+    path === "/work" ? pathname.startsWith("/work") : pathname === path;
 
   const handleOpenChat  = () => { openChat();  setMenuOpen(false); };
   const handleOpenAbout = () => { openAbout(); setMenuOpen(false); };
@@ -433,9 +434,9 @@ export default function Navbar() {
 
             {/* The one filled control in the bar, so the way to reach me is
                 never the thing a visitor has to look for. */}
-            <a href="mailto:kkeyxxvii@gmail.com" className="nav-cta">
-              Let&apos;s talk
-            </a>
+            <Link href="/contact" className="nav-cta" aria-current={pathname === "/contact" ? "page" : undefined}>
+              Contact
+            </Link>
 
             {/* KKEYXXVIIAI — icon only on hover / active */}
             <KkeyBtn
@@ -549,9 +550,9 @@ export default function Navbar() {
 
             <div className="pt-1 flex flex-wrap items-center gap-3">
               <StatusPill />
-              <a href="mailto:kkeyxxvii@gmail.com" className="nav-cta" onClick={() => setMenuOpen(false)}>
-                Let&apos;s talk
-              </a>
+              <Link href="/contact" className="nav-cta" onClick={() => setMenuOpen(false)}>
+                Contact
+              </Link>
             </div>
           </div>
         </div>

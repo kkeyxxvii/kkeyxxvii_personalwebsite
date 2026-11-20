@@ -1,0 +1,88 @@
+"use client";
+
+import { useState } from "react";
+import { EMAIL } from "@/lib/site";
+
+const MONO = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
+type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
+
+/* There is no mail service behind this site, so the form does the honest
+   thing: it validates, then hands a finished draft to the visitor's own
+   mail app. It never claims a message was delivered — only that the draft
+   was opened. Swap `send` for a real endpoint when one exists. */
+export default function ContactForm() {
+  const [errors, setErrors] = useState<Errors>({});
+  const [opened, setOpened] = useState(false);
+
+  function send(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    if (f.get("company")) return;                       // honeypot: bots fill it, people never see it
+
+    const v = (k: string) => String(f.get(k) ?? "").trim();
+    const next: Errors = {};
+    if (!v("name"))    next.name = "Add your name so I know who is writing.";
+    if (!v("email"))   next.email = "Add an email address I can reply to.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) next.email = "That email address looks incomplete.";
+    if (!v("subject")) next.subject = "Add a subject line.";
+    if (v("message").length < 10) next.message = "Write a sentence or two about what you have in mind.";
+    setErrors(next);
+    if (Object.keys(next).length) {
+      const first = Object.keys(next)[0];
+      (e.currentTarget.elements.namedItem(first) as HTMLElement | null)?.focus();
+      return;
+    }
+
+    const body = `${v("message")}\n\n— ${v("name")}\n${v("email")}`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(v("subject"))}&body=${encodeURIComponent(body)}`;
+    setOpened(true);
+  }
+
+  const label = { display: "block", marginBottom: 8, fontFamily: MONO, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#606060" } as const;
+  const err = { margin: "6px 0 0", fontSize: 13, color: "#C4001A" } as const;
+  const field = (name: keyof Errors, text: string, type = "text", auto?: string) => (
+    <div>
+      <label htmlFor={`c-${name}`} style={label}>{text}</label>
+      <input
+        id={`c-${name}`} name={name} type={type} autoComplete={auto} className="field"
+        aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `c-${name}-err` : undefined}
+      />
+      {errors[name] && <p id={`c-${name}-err`} role="alert" style={err}>{errors[name]}</p>}
+    </div>
+  );
+
+  return (
+    <form onSubmit={send} noValidate className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {field("name", "Name", "text", "name")}
+        {field("email", "Email", "email", "email")}
+      </div>
+      {field("subject", "Subject")}
+      <div>
+        <label htmlFor="c-message" style={label}>Message</label>
+        <textarea
+          id="c-message" name="message" rows={6} className="field" style={{ resize: "vertical" }}
+          aria-invalid={!!errors.message} aria-describedby={errors.message ? "c-message-err" : undefined}
+        />
+        {errors.message && <p id="c-message-err" role="alert" style={err}>{errors.message}</p>}
+      </div>
+
+      {/* Hidden from people and assistive tech; only automated fillers reach it. */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
+        <label htmlFor="c-company">Company</label>
+        <input id="c-company" name="company" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-4">
+        <button type="submit" className="contact-btn contact-btn--solid" style={{ cursor: "pointer" }}>
+          Open in my email app
+        </button>
+        <p role="status" style={{ margin: 0, fontSize: 14, color: "#606060" }}>
+          {opened
+            ? `Your email app should now have the draft ready — press send there. Nothing opened? Write to ${EMAIL}.`
+            : "This prepares the email in your own mail app; nothing is sent from this page."}
+        </p>
+      </div>
+    </form>
+  );
+}

@@ -22,14 +22,14 @@ export default function NotFound() {
           lineHeight: 1.05, letterSpacing: "-0.034em", color: "#181617", maxWidth: "16ch",
         }}
       >
-        This page isn&apos;t in the <span style={{ fontWeight: 600 }}>portfolio.</span>
+        Looks like this page took a <span style={{ fontWeight: 600 }}>different path.</span>
       </h1>
       <p style={{ margin: "18px 0 30px", fontSize: 16, lineHeight: 1.5, color: "#606060", maxWidth: "44ch" }}>
         The link may be old, or the case study may have moved. The work itself is one click away.
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link href="/" className="contact-btn contact-btn--solid">Back to selected work</Link>
-        <Link href="mailto:kkeyxxvii@gmail.com" className="contact-btn">kkeyxxvii@gmail.com</Link>
+        <Link href="/" className="contact-btn contact-btn--solid">Back to home</Link>
+        <Link href="/work" className="contact-btn">Back to work</Link>
       </div>
     </div>
   );

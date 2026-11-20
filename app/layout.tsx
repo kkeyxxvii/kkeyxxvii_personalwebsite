@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, IBM_Plex_Mono, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import { EMAIL, LINKEDIN, SITE_URL } from "@/lib/site";
 
 import CustomCursor  from "@/components/CustomCursor";
 import Navbar        from "@/components/Navbar";
@@ -45,7 +46,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 /* ── Keep Geist Mono for case-study code blocks ─ */
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const SITE = "https://kkeyxxvii-personalwebsite.vercel.app";
+const SITE = SITE_URL;
 const TITLE = "Kartikey Panchal — Senior Product Designer, Enterprise SaaS & Human × AI";
 const DESCRIPTION =
   "Senior Product Designer with 9+ years transforming complex enterprise SaaS products into intuitive, scalable experiences. Access control, design systems, and Human × AI at Genea.";
@@ -69,6 +70,24 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       {/* suppressHydrationWarning: browser extensions (e.g. Grammarly) inject body
           attributes before hydration; only attribute-level mismatches are suppressed */}
       <body className="h-full overflow-x-hidden" style={{ background: "#f5f5f7" }} suppressHydrationWarning>
+
+        {/* Who this site is about, in a form search engines read directly */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Kartikey Panchal",
+              jobTitle: "Senior Product Designer",
+              url: SITE_URL,
+              email: `mailto:${EMAIL}`,
+              sameAs: [LINKEDIN, "https://dribbble.com/kkeyxxvii", "https://medium.com/@kkeyxxvii_40050"],
+              worksFor: { "@type": "Organization", name: "Genea", url: "https://genea.com" },
+              address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressCountry: "IN" },
+            }),
+          }}
+        />
 
         {/* Skip link — first focusable element, for keyboard users */}
         <a href="#main-content" className="skip-link">Skip to content</a>
