@@ -45,10 +45,22 @@ const ibmPlexMono = IBM_Plex_Mono({
 /* ── Keep Geist Mono for case-study code blocks ─ */
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
+const SITE = "https://kkeyxxvii-personalwebsite.vercel.app";
+const TITLE = "Kartikey Panchal — Senior Product Designer, Enterprise SaaS & Human × AI";
+const DESCRIPTION =
+  "Senior Product Designer with 9+ years transforming complex enterprise SaaS products into intuitive, scalable experiences. Access control, design systems, and Human × AI at Genea.";
+
 export const metadata: Metadata = {
-  title:       "Kartikey Panchal | Product Designer + Designing Human × AI Experiences",
-  description: "Senior Product Designer with 9+ years crafting intuitive digital products across SaaS, Fintech, and E-commerce. Designing at the intersection of user needs, business goals, and AI.",
-  icons:       { icon: "/favicon.ico" },
+  metadataBase: new URL(SITE),
+  title:        TITLE,
+  description:  DESCRIPTION,
+  icons:        { icon: "/favicon.ico" },
+  alternates:   { canonical: "/" },
+  openGraph: {
+    type: "website", url: SITE, siteName: "Kartikey Panchal",
+    title: TITLE, description: DESCRIPTION, locale: "en_US",
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

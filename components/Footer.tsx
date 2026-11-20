@@ -19,47 +19,50 @@ export default function Footer() {
         WebkitBackdropFilter:  "blur(16px) saturate(160%)" as string,
       }}
     >
-      {/* Contact CTA — clear next step for visitors who reached the end */}
-      <div
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 mb-6"
+      {/* Contact — the close. One question, then every way to answer it. */}
+      <section
+        id="contact"
+        aria-labelledby="contact-heading"
+        className="pt-8 md:pt-14 pb-10 mb-8 scroll-mt-20"
         style={{ borderBottom: "0.5px solid rgba(24,22,23,0.07)" }}
       >
         <p
-          style={{
-            margin:     0,
-            fontFamily: "var(--font-bdo), var(--font-inter), sans-serif",
-            fontSize:   16,
-            fontWeight: 300,
-            color:      "#181617",
-          }}
+          className="flex items-center gap-2"
+          style={{ margin: "0 0 18px", fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "#606060" }}
         >
-          Have a project in mind, or just want to talk design?
+          <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: "#3ad759", display: "inline-block" }} />
+          Available for senior and staff product design roles
         </p>
-        <Link
-          href="mailto:kkeyxxvii@gmail.com"
-          aria-label="Email kkeyxxvii@gmail.com"
+
+        <h2
+          id="contact-heading"
           style={{
-            fontFamily:    MONO,
-            fontSize:      12,
-            letterSpacing: "0.12em",
-            textTransform: "uppercase" as const,
+            margin:        0,
+            fontFamily:    "var(--font-bdo), var(--font-inter), sans-serif",
+            fontSize:      "clamp(1.9rem, 5vw, 3.75rem)",
+            fontWeight:    300,
+            lineHeight:    1.06,
+            letterSpacing: "-0.032em",
             color:         "#181617",
-            textDecoration: "none",
-            padding:       "10px 18px",
-            borderRadius:  999,
-            background:    "rgba(24,22,23,0.05)",
-            border:        "0.5px solid rgba(24,22,23,0.08)",
-            boxShadow:     "0 1px 4px rgba(0,0,0,0.04)",
-            whiteSpace:    "nowrap" as const,
-            transition:    "background .22s ease",
-            alignSelf:     "flex-start",
+            maxWidth:      "18ch",
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(24,22,23,0.09)")}
-          onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(24,22,23,0.05)")}
         >
-          kkeyxxvii@gmail.com ↗
-        </Link>
-      </div>
+          Have a meaningful challenge?{" "}
+          <span style={{ fontWeight: 600 }}>Let&apos;s make something better.</span>
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-3 mt-8">
+          <Link href="mailto:kkeyxxvii@gmail.com" className="contact-btn contact-btn--solid">
+            kkeyxxvii@gmail.com
+          </Link>
+          <Link href="https://www.linkedin.com/in/kkeyxxvii" target="_blank" rel="noopener noreferrer" className="contact-btn">
+            LinkedIn ↗
+          </Link>
+          <a href="/Kartikey_Panchal_Resume.pdf" download className="contact-btn">
+            Download résumé ↓
+          </a>
+        </div>
+      </section>
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 

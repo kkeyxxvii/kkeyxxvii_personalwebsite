@@ -31,6 +31,9 @@ type Project = {
   /* One verified outcome from the case study — shown on the thumbnail label so the
      card carries a result before the case study is opened. */
   metric:   string;
+  /* Both taken from the project's own case study — nothing here is new copy. */
+  role:      string;
+  challenge: string;
   slug:     string;
   color:    string;
   category: Category;
@@ -56,6 +59,8 @@ const projects: Project[] = [
     title:    "Preventing silent misconfiguration in physical access control",
     subtitle: "Genea · I/O Rules · 2026",
     metric:   "−62% config errors",
+    role:      "Senior Product Designer",
+    challenge: "Operators read the Revert section as a summary of what they had just set, so doors were left silently misconfigured.",
     slug:     "/projects/genea-io-rules",
     color:    "#f2f1f1",
     category: "genea" as Category,
@@ -66,6 +71,8 @@ const projects: Project[] = [
     title:    "Making AI sales agents operable by non-technical managers",
     subtitle: "House of Agents · AI SaaS · 2025",
     metric:   "78% template adoption",
+    role:      "Senior Product Designer",
+    challenge: "Deploying an AI calling agent needed engineering support and took two to three days.",
     slug:     "/projects/house-of-agents",
     color:    "#0d0d12",
     category: "personal" as Category,
@@ -77,6 +84,8 @@ const projects: Project[] = [
     title:    "Cutting a 6-screen venue booking flow down to 3",
     subtitle: "Workorbits · Side Project · 2020",
     metric:   "54% → 81% booking completion",
+    role:      "Sole Product Designer",
+    challenge: "Six screens stood between searching for a venue and a confirmed booking.",
     slug:     "/projects/rental-marketplace",
     color:    "#0d1b4b",
     category: "personal" as Category,
@@ -87,6 +96,8 @@ const projects: Project[] = [
     title:    "Rebuilding a government insurance portal to WCAG 2.1 AA",
     subtitle: "Ripple Design · Gov · 2021",
     metric:   "40% faster complaint filing",
+    role:      "Lead Designer",
+    challenge: "Filing a complaint meant a PDF form to print and post, with no path a citizen could follow unaided.",
     slug:     "/projects/irdai",
     color:    "#e8ecf5",
     category: "personal" as Category,
@@ -97,6 +108,8 @@ const projects: Project[] = [
     title:    "Turning a 3-click widget flow into a single drag",
     subtitle: "Genea · Dashboard · 2024",
     metric:   "+25% operational efficiency",
+    role:      "Senior Product Designer",
+    challenge: "Adding a widget took three clicks through filtered menus before anything reached the dashboard.",
     slug:     "/projects/custom-dashboard",
     color:    "#0e1b2e",
     category: "genea" as Category,
@@ -107,6 +120,8 @@ const projects: Project[] = [
     title:    "Schlage ENGAGE IP Integration",
     subtitle: "Genea · Hardware · 2026",
     metric:   "",
+    role:      "Senior Product Designer",
+    challenge: "",
     slug:     "/projects/schlage-ip-integration",
     color:    "#C8102E",
     category: "genea" as Category,
@@ -118,6 +133,8 @@ const projects: Project[] = [
     title:    "Cutting a 14-field listing form down to 6",
     subtitle: "Playfora · Startup · 2020",
     metric:   "72% → 83% listing completion",
+    role:      "Solo Designer",
+    challenge: "Listing an item took 14 required fields, and 72% of sellers who started never finished.",
     slug:     "/projects/gamified-raffles",
     color:    "#2D3BFF",
     category: "personal" as Category,
@@ -312,45 +329,72 @@ export default function Home() {
           </div>
 
           <h1
-            className="leading-[1.15] mb-5"
+            className="mb-6"
             style={{
-              fontFamily: DISPLAY,
-              fontSize:   "clamp(1.45rem, 4.4vw, 2.4rem)",
-              fontWeight: 300,
-              color:      "#181617",
-              maxWidth:   "min(820px, 100%)",
+              fontFamily:    DISPLAY,
+              fontSize:      "clamp(2rem, 6.2vw, 4.5rem)",
+              fontWeight:    300,
+              lineHeight:    1.04,
+              letterSpacing: "-0.035em",
+              color:         "#181617",
+              maxWidth:      "min(1040px, 100%)",
             }}
           >
-            Kartikey Panchal is a Senior Product Designer with 9 years in enterprise SaaS,
-            designing{" "}
-            <em className="not-italic u-mark" style={{ fontWeight: 600 }}>Human × AI</em>
-            {" "}access control at{" "}
+            Designing meaningful digital experiences at the intersection of{" "}
+            <em className="not-italic u-mark" style={{ fontWeight: 600 }}>Human × AI</em>.
+          </h1>
+
+          {/* Role, level and years stay in the first screen: this is the line a
+              reviewer matches against the job title. */}
+          <p
+            style={{
+              margin:     "0 0 22px",
+              fontFamily: DISPLAY,
+              fontSize:   "clamp(15px, 1.5vw, 19px)",
+              fontWeight: 400,
+              lineHeight: 1.5,
+              color:      "#606060",
+              maxWidth:   "min(640px, 100%)",
+            }}
+          >
+            I&apos;m Kartikey Panchal, a{" "}
+            <strong style={{ fontWeight: 600, color: "#181617" }}>Senior Product Designer</strong>{" "}
+            with 9+ years of experience transforming complex enterprise SaaS products into
+            intuitive, scalable experiences. Currently at{" "}
             <Link
               href="https://genea.com"
               target="_blank"
-              className="hover-underline"
-              style={{ color: "#606060", fontWeight: 300 }}
+              rel="noopener noreferrer"
+              className="u-mark-soft"
+              style={{ color: "#181617" }}
             >
               Genea
             </Link>.
-          </h1>
-
-          {/* Proof line — answers "are you real?" before the thumbnails do */}
-          <p
-            className="mb-6"
-            style={{
-              margin:        "0 0 20px",
-              fontFamily:    MONO,
-              fontSize:      12,
-              letterSpacing: "0.08em",
-              color:         "#606060",
-              maxWidth:      "min(680px, 100%)",
-              lineHeight:    1.6,
-            }}
-          >
-            <span className="u-mark-soft">Security software trusted by enterprise teams
-            across North America.</span> Previously Ripple Design, TriCore InfoTech.
           </p>
+
+          <ul
+            aria-label="Focus areas"
+            className="flex flex-wrap items-center justify-center gap-2"
+            style={{ listStyle: "none", padding: 0, margin: "0 0 26px" }}
+          >
+            {["Enterprise SaaS", "Product Strategy", "Design Systems", "Human × AI"].map((t) => (
+              <li
+                key={t}
+                style={{
+                  fontFamily:    MONO,
+                  fontSize:      11,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  color:         "#181617",
+                  padding:       "7px 14px",
+                  borderRadius:  999,
+                  border:        "1px solid rgba(24,22,23,0.12)",
+                }}
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
 
           {/* Experience pills — compact centered row */}
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
@@ -383,11 +427,16 @@ export default function Home() {
               );
             })}
           </div>
+
+          <a href="#work" className="scroll-cue" aria-label="Scroll to selected work">
+            <span>Scroll</span>
+            <span className="scroll-cue__line" aria-hidden="true" />
+          </a>
         </Rise>
       </div>
 
       {/* ── Work section ────────────────────────────────────── */}
-      <div className="px-5 md:px-[42px]">
+      <div id="work" className="px-5 md:px-[42px] scroll-mt-20">
 
         {/* Section heading row: title left · filters right */}
         <div
@@ -486,7 +535,7 @@ export default function Home() {
       >
         <Reveal
           targets="children"
-          className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-14 pt-4"
+          className="grid grid-cols-1 sm:grid-cols-12 gap-x-6 gap-y-14 pt-4"
         >
           {filtered.map((project, i) => {
             const linkProps = project.external
@@ -497,7 +546,10 @@ export default function Home() {
                 <Link
                   key={project.slug + i}
                   {...linkProps}
-                  className="group block"
+                  /* Rows alternate 7/5 and 5/7. Every frame stays 4:3, so the
+                     wider card is also the taller one and no two rows read
+                     the same. */
+                  className={`group block ${[0, 3].includes(i % 4) ? "sm:col-span-7" : "sm:col-span-5"}`}
                 >
                   <ProjectCard project={project} />
 
@@ -544,9 +596,25 @@ export default function Home() {
                       {project.title}
                     </h3>
 
+                    {project.challenge && (
+                      <p
+                        style={{
+                          margin:     "8px 0 0",
+                          fontFamily: DISPLAY,
+                          fontSize:   14,
+                          fontWeight: 400,
+                          lineHeight: 1.5,
+                          color:      "#606060",
+                          maxWidth:   "46ch",
+                        }}
+                      >
+                        {project.challenge}
+                      </p>
+                    )}
+
                     <div
                       style={{
-                        marginTop:  8,
+                        marginTop:  10,
                         display:    "flex",
                         flexWrap:   "wrap",
                         alignItems: "baseline",
@@ -578,7 +646,7 @@ export default function Home() {
                           lineHeight:    1.5,
                         }}
                       >
-                        {project.subtitle}
+                        {project.subtitle} · {project.role}
                       </span>
                     </div>
                   </div>

@@ -11,7 +11,7 @@ import { Cancel01Icon, ArrowExpand01Icon, ArrowShrink01Icon } from "@hugeicons/c
 /* ── Tokens (mirror isabelshic.com exactly) ─────────────── */
 const MONO    = "var(--font-ibm-mono,'IBM Plex Mono',monospace)";
 const DISPLAY = "var(--font-bdo), var(--font-inter), sans-serif";
-const SERIF   = "'Source Serif 4',Georgia,serif";
+const SERIF   = "Georgia,'Times New Roman',serif";
 const BODY    = "var(--font-inter,'Inter',sans-serif)";
 
 const C = {

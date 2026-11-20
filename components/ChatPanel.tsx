@@ -40,6 +40,36 @@ const StarIcon = () => (
   <HugeiconsIcon icon={SparklesIcon} size={13} strokeWidth={1.5} color="#FF2929" aria-hidden="true" />
 );
 
+/* ── Reply formatting ──────────────────────────────
+   The model answers in light markdown. Only bold and list items are
+   handled, as React nodes — no HTML is ever injected. */
+function RichText({ text }: { text: string }) {
+  const inline = (line: string) =>
+    line.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+      part.startsWith("**") && part.endsWith("**")
+        ? <strong key={i} style={{ fontWeight: 600 }}>{part.slice(2, -2)}</strong>
+        : part,
+    );
+  return (
+    <>
+      {text.split("\n").map((line, i) => {
+        const item = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/);
+        if (item) {
+          return (
+            <span key={i} style={{ display: "flex", gap: 8, marginTop: 4 }}>
+              <span aria-hidden="true">–</span>
+              <span>{inline(item[1])}</span>
+            </span>
+          );
+        }
+        return line.trim()
+          ? <span key={i} style={{ display: "block", marginTop: i ? 6 : 0 }}>{inline(line)}</span>
+          : null;
+      })}
+    </>
+  );
+}
+
 /* ── Typing animation ────────────────────────────── */
 function TypingDots() {
   return (
@@ -98,7 +128,10 @@ export default function ChatPanel() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next }),
       });
-      if (!res.ok || !res.body) throw new Error("Request failed");
+      if (!res.ok || !res.body) {
+        const info = await res.json().catch(() => null);
+        throw new Error(info?.error ? `server:${info.error}` : "");
+      }
 
       const reader  = res.body.getReader();
       const decoder = new TextDecoder();
@@ -115,10 +148,13 @@ export default function ChatPanel() {
           return updated;
         });
       }
-    } catch {
+    } catch (err) {
+      const reason = err instanceof Error && err.message.startsWith("server:")
+        ? err.message.slice(7)
+        : "Sorry, something went wrong. Please try again.";
       setMessages((prev) => {
         const updated = [...prev];
-        updated[updated.length - 1] = { role: "assistant", content: "Sorry, something went wrong. Please try again." };
+        updated[updated.length - 1] = { role: "assistant", content: reason };
         return updated;
       });
     } finally {
@@ -230,7 +266,7 @@ export default function ChatPanel() {
                         : { background: "rgba(255,255,255,0.82)", backdropFilter: "blur(20px) saturate(160%)", WebkitBackdropFilter: "blur(20px) saturate(160%)", border: "0.5px solid rgba(24,22,23,0.07)", boxShadow: "0 2px 8px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.8)" }
                       }
                     >
-                      {msg.content ? msg.content : <TypingDots />}
+                      {msg.content ? <RichText text={msg.content} /> : <TypingDots />}
                     </div>
                   </div>
                 ))}

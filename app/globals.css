@@ -717,3 +717,78 @@ html[data-showcase] main { padding-top: 0 !important; }
 html[data-showcase].custom-cursor-active,
 html[data-showcase].custom-cursor-active * { cursor: none !important; }
 html[data-showcase] body > div[style*="99999"] { display: none !important; }
+
+/* ══════════════════════════════════════════════════
+   SCROLL CUE  (hero)
+══════════════════════════════════════════════════ */
+.scroll-cue {
+  margin-top:      34px;
+  display:         inline-flex;
+  flex-direction:  column;
+  align-items:     center;
+  gap:             10px;
+  padding:         6px 12px;
+  font-family:     var(--font-ibm-mono, monospace);
+  font-size:       10px;
+  letter-spacing:  0.2em;
+  text-transform:  uppercase;
+  text-decoration: none;
+  color:           #8a8a8a;
+  transition:      color 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+.scroll-cue:hover { color: #181617; }
+.scroll-cue__line {
+  position:   relative;
+  width:      1px;
+  height:     40px;
+  background: rgba(24, 22, 23, 0.14);
+  overflow:   hidden;
+}
+.scroll-cue__line::after {
+  content:    "";
+  position:   absolute;
+  inset:      0;
+  background: #181617;
+  transform:  translateY(-100%);
+  animation:  scrollCue 2.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+@keyframes scrollCue {
+  0%   { transform: translateY(-100%); }
+  55%  { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+/* ══════════════════════════════════════════════════
+   CONTACT CONTROLS  (nav CTA + footer)
+   One shape, two weights: solid ink for the primary
+   action, hairline for the rest.
+══════════════════════════════════════════════════ */
+.nav-cta,
+.contact-btn {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  min-height:      36px;
+  padding:         8px 16px;
+  border-radius:   999px;
+  border:          1px solid rgba(24, 22, 23, 0.14);
+  font-family:     var(--font-ibm-mono, monospace);
+  font-size:       11px;
+  letter-spacing:  0.12em;
+  text-transform:  uppercase;
+  text-decoration: none;
+  white-space:     nowrap;
+  color:           #181617;
+  background:      transparent;
+  transition:      background 0.35s cubic-bezier(0.2, 0, 0, 1),
+                   color 0.35s cubic-bezier(0.2, 0, 0, 1),
+                   border-color 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+.contact-btn { min-height: 44px; padding: 12px 20px; }
+.contact-btn:hover { border-color: #181617; }
+.nav-cta,
+.contact-btn--solid { background: #181617; border-color: #181617; color: #fff; }
+.nav-cta:hover,
+.contact-btn--solid:hover { background: #33302f; border-color: #33302f; }
+.nav-cta:active,
+.contact-btn:active { scale: 0.97; }

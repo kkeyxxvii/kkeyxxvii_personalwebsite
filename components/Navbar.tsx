@@ -425,8 +425,17 @@ export default function Navbar() {
           {/* RIGHT — Available pill + KKEYXXVIIAI */}
           <div className="flex items-center justify-end gap-2">
 
-            {/* Rotating status pill */}
-            <StatusPill />
+            {/* Rotating status pill — its longer "Based in…" state needs the
+                room, so it yields below 1440px rather than collide mid-rotation. */}
+            <div className="hidden min-[1440px]:block">
+              <StatusPill />
+            </div>
+
+            {/* The one filled control in the bar, so the way to reach me is
+                never the thing a visitor has to look for. */}
+            <a href="mailto:kkeyxxvii@gmail.com" className="nav-cta">
+              Let&apos;s talk
+            </a>
 
             {/* KKEYXXVIIAI — icon only on hover / active */}
             <KkeyBtn
@@ -538,9 +547,11 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Status pill only */}
-            <div className="pt-1">
+            <div className="pt-1 flex flex-wrap items-center gap-3">
               <StatusPill />
+              <a href="mailto:kkeyxxvii@gmail.com" className="nav-cta" onClick={() => setMenuOpen(false)}>
+                Let&apos;s talk
+              </a>
             </div>
           </div>
         </div>

@@ -124,6 +124,28 @@ If asked something completely outside Kartikey's profile, stay friendly and redi
    Check https://console.groq.com/docs/models before changing this. */
 const MODEL = "qwen/qwen3.8-27b";
 
+/* ── Abuse guard ───────────────────────────────────────────
+   The endpoint is public and spends a metered key, so it is throttled
+   per client and the payload is capped. The counter lives in instance
+   memory: it resets on deploy and is per serverless instance, which is
+   enough to stop a loop but is not a hard quota — move it to a shared
+   store if this ever needs to be exact. */
+const WINDOW_MS    = 60_000;
+const MAX_REQUESTS = 12;
+const MAX_MESSAGES = 16;
+const MAX_CHARS    = 1_200;
+const hits = new Map<string, number[]>();
+
+function throttled(key: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_REQUESTS) { hits.set(key, recent); return true; }
+  recent.push(now);
+  hits.set(key, recent);
+  if (hits.size > 5_000) hits.clear();
+  return false;
+}
+
 export async function POST(req: Request) {
   if (!process.env.GROQ_API_KEY) {
     return Response.json(
@@ -132,7 +154,36 @@ export async function POST(req: Request) {
     );
   }
 
-  const { messages } = await req.json();
+  const client = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  if (throttled(client)) {
+    return Response.json(
+      { error: "Too many messages. Give it a minute and try again." },
+      { status: 429, headers: { "Retry-After": "60" } },
+    );
+  }
+
+  let body: unknown;
+  try { body = await req.json(); } catch { body = null; }
+  const raw = (body as { messages?: unknown } | null)?.messages;
+  if (!Array.isArray(raw) || raw.length === 0) {
+    return Response.json({ error: "Send at least one message." }, { status: 400 });
+  }
+
+  /* Keep only well-formed turns, the most recent ones, each trimmed —
+     a caller cannot inject a system role or post an unbounded transcript. */
+  const messages = raw
+    .filter(
+      (m): m is { role: "user" | "assistant"; content: string } =>
+        !!m && typeof m === "object" &&
+        ((m as { role?: unknown }).role === "user" || (m as { role?: unknown }).role === "assistant") &&
+        typeof (m as { content?: unknown }).content === "string",
+    )
+    .slice(-MAX_MESSAGES)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
+
+  if (messages.length === 0) {
+    return Response.json({ error: "Send at least one message." }, { status: 400 });
+  }
 
   const result = streamText({
     model: groq(MODEL),
