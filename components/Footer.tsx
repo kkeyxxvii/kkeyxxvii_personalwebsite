@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import FooterWordmark from "./FooterWordmark";
+import ThemeSwitch from "./ThemeSwitch";
 
 const MONO = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 
@@ -13,8 +14,8 @@ export default function Footer() {
     <footer
       className="px-6 py-8 md:px-10 mt-auto"
       style={{
-        borderTop:             "0.5px solid rgba(24,22,23,0.07)",
-        background:            "rgba(255,255,255,0.72)",
+        borderTop:             "0.5px solid rgba(var(--ink-rgb),0.07)",
+        background:            "rgba(var(--surface-rgb),0.72)",
         backdropFilter:        "blur(16px) saturate(160%)",
         WebkitBackdropFilter:  "blur(16px) saturate(160%)" as string,
       }}
@@ -24,11 +25,11 @@ export default function Footer() {
         id="contact"
         aria-labelledby="contact-heading"
         className="pt-8 md:pt-14 pb-10 mb-8 scroll-mt-20"
-        style={{ borderBottom: "0.5px solid rgba(24,22,23,0.07)" }}
+        style={{ borderBottom: "0.5px solid rgba(var(--ink-rgb),0.07)" }}
       >
         <p
           className="flex items-center gap-2"
-          style={{ margin: "0 0 18px", fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "#606060" }}
+          style={{ margin: "0 0 18px", fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--ink-2)" }}
         >
           <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: "#3ad759", display: "inline-block" }} />
           Available for senior and staff product design roles
@@ -43,7 +44,7 @@ export default function Footer() {
             fontWeight:    300,
             lineHeight:    1.06,
             letterSpacing: "-0.032em",
-            color:         "#181617",
+            color:         "var(--ink)",
             maxWidth:      "18ch",
           }}
         >
@@ -74,7 +75,7 @@ export default function Footer() {
             fontSize:      12,
             letterSpacing: "0.15em",
             textTransform: "uppercase" as const,
-            color:         "#888888",
+            color:         "var(--ink-3)",
           }}
         >
           <span>Designed + Coded with</span>
@@ -82,11 +83,13 @@ export default function Footer() {
             {liked ? (
               <span style={{ background: "linear-gradient(135deg, #FF2929, #FFD029)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>♥</span>
             ) : (
-              <span style={{ color: "#888888" }}>♡</span>
+              <span style={{ color: "var(--ink-3)" }}>♡</span>
             )}
           </button>
           <span>by Kartikey</span>
         </div>
+
+        <ThemeSwitch />
 
         {/* Right: Social Links */}
         <nav
@@ -97,7 +100,7 @@ export default function Footer() {
             fontSize:      12,
             letterSpacing: "0.15em",
             textTransform: "uppercase" as const,
-            color:         "#888888",
+            color:         "var(--ink-3)",
           }}
         >
           {[
@@ -112,7 +115,7 @@ export default function Footer() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "#888888", textDecoration: "none", transition: "color .25s ease" }}
+              style={{ color: "var(--ink-3)", textDecoration: "none", transition: "color .25s ease" }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = "linear-gradient(135deg, #FF2929, #FFD029)";
                 (e.currentTarget.style as any).webkitBackgroundClip = "text";
@@ -124,7 +127,7 @@ export default function Footer() {
                 (e.currentTarget.style as any).webkitBackgroundClip = "";
                 (e.currentTarget.style as any).webkitTextFillColor = "";
                 e.currentTarget.style.backgroundClip = "";
-                e.currentTarget.style.color = "#888888";
+                e.currentTarget.style.color = "var(--ink-3)";
               }}
             >
               {label}

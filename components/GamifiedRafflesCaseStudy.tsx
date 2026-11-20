@@ -19,9 +19,9 @@ const NAV_SECTIONS = [
   { id: "reflection",  label: "Reflection"       },
 ];
 
-const BODY_COLOR = "#32404f";
-const FADED      = "rgba(50,64,79,0.55)";
-const BORDER     = "rgba(50,64,79,0.1)";
+const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
+const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
+const BORDER     = "rgba(var(--cs-ink-rgb),0.1)";
 const SERIF      = "Georgia,'Times New Roman',serif";
 const MONO       = "var(--font-geist-mono),monospace";
 const BRAND      = "#2D3BFF";
@@ -33,12 +33,12 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(50,64,79,0.35)",
+          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
         </p>
-        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(50,64,79,0.12)" }}>
+        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(var(--cs-ink-rgb),0.12)" }}>
           {NAV_SECTIONS.map((s) => (
             <button
               key={s.id}
@@ -49,7 +49,7 @@ function Sidebar({ active }: { active: string }) {
               style={{
                 fontSize: 13,
                 fontWeight: active === s.id ? 500 : 400,
-                color: active === s.id ? BODY_COLOR : "rgba(50,64,79,0.38)",
+                color: active === s.id ? BODY_COLOR : "rgba(var(--cs-ink-rgb),var(--cs-faded))",
                 background: "transparent",
                 border: "none",
                 borderLeft: active === s.id ? "2px solid #FF2929" : "2px solid transparent",
@@ -142,7 +142,7 @@ function HoverCard({ children, className = "" }: { children: React.ReactNode; cl
   return (
     <motion.div
       className={className}
-      whileHover={{ y: -3, boxShadow: "0 8px 28px rgba(50,64,79,0.10)" }}
+      whileHover={{ y: -3, boxShadow: "0 8px 28px rgba(var(--cs-ink-rgb),0.10)" }}
       transition={{ duration: 0.2, ease: "easeOut" }}
     >
       {children}
@@ -301,7 +301,7 @@ const SCREENS = [
           {/* Collage */}
           <div className="relative flex-1 flex items-center justify-center" style={{ minHeight: 260 }}>
             {/* Center pill — sneaker */}
-            <div className="absolute" style={{ left: "50%", top: 16, transform: "translateX(-50%)", width: 64, height: 140, borderRadius: 36, background: "#e63b2e", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div className="absolute" style={{ left: "50%", top: 16, transform: "translateX(-50%)", width: 64, height: 140, borderRadius: 36, background: "#e63b2e", ["--cs-ink-rgb" as string]: "50,64,79", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <div style={{ width: 52, height: 52, background: "linear-gradient(135deg,#f0f0f0,#d0d0d0)", borderRadius: "50% 40% 40% 50%", transform: "rotate(-20deg)" }} />
             </div>
             {/* Top-left — vinyl */}
@@ -352,7 +352,7 @@ const SCREENS = [
           </div>
           {/* Search */}
           <div className="px-4 pb-2 shrink-0">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ background: "#f3f4f6" }}>
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ background: "#f3f4f6", ["--cs-ink-rgb" as string]: "50,64,79" }}>
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
               <span style={{ fontSize: 10, color: "#9ca3af" }}>Search here</span>
             </div>
@@ -449,7 +449,7 @@ const SCREENS = [
           </div>
           {/* Search */}
           <div className="px-4 pb-2 shrink-0">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ background: "#f3f4f6" }}>
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ background: "#f3f4f6", ["--cs-ink-rgb" as string]: "50,64,79" }}>
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
               <span style={{ fontSize: 10, color: "#9ca3af" }}>Search here</span>
             </div>
@@ -670,7 +670,7 @@ const SCREENS = [
             <p style={{ fontSize: 7.5, color: "#9ca3af", marginTop: 4 }}>Step 1 of 3 — Item Details</p>
           </div>
           {/* Photo upload */}
-          <div className="mx-4 mb-3 rounded-xl flex flex-col items-center justify-center gap-1.5" style={{ height: 90, border: `1.5px dashed #d1d5db`, background: "#fafafa" }}>
+          <div className="mx-4 mb-3 rounded-xl flex flex-col items-center justify-center gap-1.5" style={{ height: 90, border: `1.5px dashed #d1d5db`, background: "#fafafa", ["--cs-ink-rgb" as string]: "50,64,79" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="#9ca3af" stroke="none"/><path d="m21 15-5-5L5 21"/></svg>
             <span style={{ fontSize: 8.5, color: "#9ca3af" }}>Add Photos</span>
             <span style={{ fontSize: 7, color: "#c0c0c8" }}>Drag & drop or tap to upload</span>
@@ -705,11 +705,11 @@ const SCREENS = [
               </div>
             </div>
             {/* Charity row */}
-            <div className="flex items-center justify-between px-2.5 py-2 rounded-lg" style={{ background: "#f0fdf4", border: "1px solid #bbf7d0" }}>
+            <div className="flex items-center justify-between px-2.5 py-2 rounded-lg" style={{ background: "#f0fdf4", ["--cs-ink-rgb" as string]: "50,64,79", border: "1px solid #bbf7d0" }}>
               <div className="flex items-center gap-2">
                 <span style={{ fontSize: 12 }}>💚</span>
                 <div>
-                  <p style={{ fontSize: 7.5, fontWeight: 600, color: "#16a34a" }}>Play for Good</p>
+                  <p style={{ fontSize: 7.5, fontWeight: 600, color: "var(--cs-green)" }}>Play for Good</p>
                   <p style={{ fontSize: 6.5, color: "#4ade80" }}>1% of proceeds donated</p>
                 </div>
               </div>
@@ -748,7 +748,7 @@ export default function GamifiedRafflesCaseStudy() {
   }, []);
 
   return (
-    <div style={{ background: "#ffffff", minHeight: "100vh" }}>
+    <div className="cs-root" style={{ background: "var(--cs-bg)", minHeight: "100vh", ["--cs-ink-l" as string]: "50,64,79" }}>
 
       <div className="px-6 md:px-10 pt-8">
       <div className="flex gap-10 xl:gap-16">
@@ -843,7 +843,7 @@ export default function GamifiedRafflesCaseStudy() {
                 Playfora is a gamified buy-and-sell platform where sellers list items as &ldquo;Plays&rdquo; — raffles with a fixed entry fee and a transparent spot limit. Anyone can enter for $10 and win a $300 sneaker. Odds are shown upfront. At least 1% of every play&rsquo;s proceeds goes to charity automatically.
               </Body>
               <Body className="mb-8">
-                The brief came directly from the founders. As the sole designer, I owned everything from initial concept and research through to the shipped iOS, Android, and web product. The platform raised <strong style={{ color: "#32404f" }}>$750,000 in funding after launch</strong> — a result the founders attributed in part to the clarity and polish of the product experience at the time of fundraising.
+                The brief came directly from the founders. As the sole designer, I owned everything from initial concept and research through to the shipped iOS, Android, and web product. The platform raised <strong style={{ color: "rgb(var(--cs-ink-rgb))" }}>$750,000 in funding after launch</strong> — a result the founders attributed in part to the clarity and polish of the product experience at the time of fundraising.
               </Body>
             </FadeUp>
 
@@ -875,7 +875,7 @@ export default function GamifiedRafflesCaseStudy() {
                   { role: "Charity", desc: "Receives at least 1% of every play's total proceeds automatically. No fundraising campaign needed — commerce does the giving." },
                 ].map((r) => (
                   <HoverCard key={r.role}>
-                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", marginBottom: 6 }}>{r.role}</p>
                       <p style={{ fontSize: 13, color: BODY_COLOR, lineHeight: 1.55 }}>{r.desc}</p>
                     </div>
@@ -906,8 +906,8 @@ export default function GamifiedRafflesCaseStudy() {
                   <FadeUp delay={i * 0.06}>
                     <motion.div
                       className="p-5 rounded-lg h-full cursor-default"
-                      style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}
-                      whileHover={{ background: "rgba(50,64,79,0.05)" }}
+                      style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
+                      whileHover={{ background: "rgba(var(--cs-ink-rgb),0.05)" }}
                       transition={{ duration: 0.15 }}
                     >
                       <p style={{ fontFamily: MONO, fontSize: 10, color: FADED, marginBottom: 6 }}>{p.n}</p>
@@ -956,7 +956,7 @@ export default function GamifiedRafflesCaseStudy() {
                 <HoverCard key={s.n}>
                   <motion.div
                     className="p-4 rounded-lg h-full cursor-default"
-                    style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}
+                    style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-5%" }}
@@ -982,7 +982,7 @@ export default function GamifiedRafflesCaseStudy() {
             </FadeUp>
 
             <FadeUp delay={0.08}>
-              <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}>
+              <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                 <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>Research at a glance</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                   {[
@@ -1013,7 +1013,7 @@ export default function GamifiedRafflesCaseStudy() {
               ].map((q, i) => (
                 <HoverCard key={i}>
                   <FadeUp delay={i * 0.07}>
-                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, marginBottom: 8, textTransform: "uppercase" }}>HMW 0{i + 1}</p>
                       <p style={{ fontSize: 14, color: BODY_COLOR, lineHeight: 1.55 }}>{q}</p>
                     </div>
@@ -1026,7 +1026,7 @@ export default function GamifiedRafflesCaseStudy() {
             <FadeUp delay={0.1}>
               <SectionLabel>Key Research Signals</SectionLabel>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-                <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(50,64,79,0.03)", borderBottom: `1px solid ${BORDER}` }}>
+                <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["User Type","Finding","Priority"].map(h => (
                     <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
                   ))}
@@ -1040,8 +1040,8 @@ export default function GamifiedRafflesCaseStudy() {
                   <motion.div
                     key={c.type}
                     className="grid grid-cols-1 md:grid-cols-[180px_1fr_120px] gap-2 items-start px-5 py-4 cursor-default"
-                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(50,64,79,0.05)` : "none" }}
-                    whileHover={{ background: "rgba(50,64,79,0.02)" }}
+                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(var(--cs-ink-rgb),0.05)` : "none" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.02)" }}
                     transition={{ duration: 0.15 }}
                   >
                     <p style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR }}>{c.type}</p>
@@ -1088,8 +1088,8 @@ export default function GamifiedRafflesCaseStudy() {
                   <FadeUp delay={i * 0.07}>
                     <motion.div
                       className="p-6 rounded-xl cursor-default"
-                      style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}
-                      whileHover={{ background: "rgba(50,64,79,0.05)" }}
+                      style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
+                      whileHover={{ background: "rgba(var(--cs-ink-rgb),0.05)" }}
                       transition={{ duration: 0.15 }}
                     >
                       <div className="flex items-center justify-between mb-3">
@@ -1129,11 +1129,11 @@ export default function GamifiedRafflesCaseStudy() {
                       fontSize: 13,
                       fontWeight: activeScreen === i ? 500 : 400,
                       color: activeScreen === i ? BODY_COLOR : FADED,
-                      background: activeScreen === i ? "rgba(50,64,79,0.06)" : "transparent",
+                      background: activeScreen === i ? "rgba(var(--cs-ink-rgb),0.06)" : "transparent",
                       borderRight: i < SCREENS.length - 1 ? `1px solid ${BORDER}` : "none",
                       border: "none",
                     }}
-                    whileHover={{ background: "rgba(50,64,79,0.04)" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.04)" }}
                     transition={{ duration: 0.15 }}
                   >
                     {s.label}
@@ -1154,7 +1154,7 @@ export default function GamifiedRafflesCaseStudy() {
                   {SCREENS[activeScreen].num} — {SCREENS[activeScreen].label} · {SCREENS[activeScreen].subtitle}
                 </p>
 
-                <div className="flex justify-center py-8 rounded-xl" style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}>
+                <div className="flex justify-center py-8 rounded-xl" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                   {SCREENS[activeScreen].screen}
                 </div>
 
@@ -1186,7 +1186,7 @@ export default function GamifiedRafflesCaseStudy() {
 
             <FadeUp delay={0.08}>
               <div className="rounded-xl overflow-hidden mb-8" style={{ border: `1px solid ${BORDER}` }}>
-                <div className="grid md:grid-cols-[1fr_1fr_1fr] px-5 py-3" style={{ background: "rgba(50,64,79,0.03)", borderBottom: `1px solid ${BORDER}` }}>
+                <div className="grid md:grid-cols-[1fr_1fr_1fr] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Dimension","Before — Traditional Marketplace","After — Playfora"].map(h => (
                     <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
                   ))}
@@ -1202,8 +1202,8 @@ export default function GamifiedRafflesCaseStudy() {
                   <motion.div
                     key={row.dim}
                     className="grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr] gap-2 items-start px-5 py-3.5 cursor-default"
-                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(50,64,79,0.05)` : "none" }}
-                    whileHover={{ background: "rgba(50,64,79,0.02)" }}
+                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(var(--cs-ink-rgb),0.05)` : "none" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.02)" }}
                     transition={{ duration: 0.15 }}
                   >
                     <p style={{ fontFamily: MONO, fontSize: 11, color: FADED }}>{row.dim}</p>
@@ -1234,7 +1234,7 @@ export default function GamifiedRafflesCaseStudy() {
               ].map((f, i) => (
                 <HoverCard key={f.n}>
                   <FadeUp delay={i * 0.06}>
-                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontFamily: MONO, fontSize: 10, color: FADED, marginBottom: 6 }}>{f.n}</p>
                       <p style={{ fontSize: 14, fontWeight: 500, color: BODY_COLOR, marginBottom: 6, lineHeight: 1.35 }}>{f.t}</p>
                       <p style={{ fontSize: 13, color: FADED, lineHeight: 1.55 }}>{f.d}</p>
@@ -1297,18 +1297,18 @@ export default function GamifiedRafflesCaseStudy() {
                 <FadeUp key={t.decision} delay={i * 0.05}>
                   <motion.div
                     className="py-6 cursor-default"
-                    style={{ borderBottom: `1px solid rgba(50,64,79,0.06)` }}
-                    whileHover={{ background: "rgba(50,64,79,0.012)", paddingLeft: 6 }}
+                    style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.012)", paddingLeft: 6 }}
                     transition={{ duration: 0.2 }}
                   >
                     <div className="grid md:grid-cols-[1fr_160px_160px] gap-4 mb-3 items-start">
                       <p style={{ fontSize: 15, fontWeight: 500, color: BODY_COLOR, lineHeight: 1.35 }}>{t.decision}</p>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "#16a34a", letterSpacing: "0.06em" }}>Chose</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "0.06em" }}>Chose</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.chose}</p>
                       </div>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "#dc2626", letterSpacing: "0.06em" }}>Traded off</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "0.06em" }}>Traded off</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.traded}</p>
                       </div>
                     </div>
@@ -1340,8 +1340,8 @@ export default function GamifiedRafflesCaseStudy() {
                 <FadeUp key={r.n} delay={i * 0.06}>
                   <motion.div
                     className="grid md:grid-cols-[48px_1fr] gap-4 py-7 cursor-default"
-                    style={{ borderBottom: `1px solid rgba(50,64,79,0.06)` }}
-                    whileHover={{ background: "rgba(50,64,79,0.015)", paddingLeft: 4 }}
+                    style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.015)", paddingLeft: 4 }}
                     transition={{ duration: 0.2 }}
                   >
                     <p style={{ fontFamily: MONO, fontSize: 13, color: FADED }}>{r.n}</p>
@@ -1358,8 +1358,8 @@ export default function GamifiedRafflesCaseStudy() {
             <FadeUp delay={0.1}>
               <motion.div
                 className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 rounded-xl"
-                style={{ background: "#f3f4f6" }}
-                whileHover={{ background: "#eceef2" }}
+                style={{ background: "#f3f4f6", ["--cs-ink-rgb" as string]: "50,64,79" }}
+                whileHover={{ background: "#eceef2", ["--cs-ink-rgb" as string]: "50,64,79" }}
                 transition={{ duration: 0.2 }}
               >
                 <div>

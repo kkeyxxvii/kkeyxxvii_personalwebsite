@@ -72,17 +72,17 @@ export default function PasswordGate({
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-5"
-      style={{ background: "#f5f5f7" }}
+      style={{ background: "var(--bg)" }}
     >
       {/* Back link */}
       <div className="absolute top-6 left-8">
         <Link
           href="/"
           className="flex items-center gap-2 transition-all hover:opacity-100"
-          style={{ color: "rgba(24,22,23,0.35)", fontSize: 13, opacity: 0.5,
+          style={{ color: "rgba(var(--ink-rgb),0.64)", fontSize: 13, opacity: 0.5,
             fontFamily: MONO, letterSpacing: "0.04em" }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "#181617")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(24,22,23,0.35)")}
+          onMouseEnter={(e) => (e.currentTarget.style.color = "var(--ink)")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(var(--ink-rgb),0.35)")}
         >
           <HugeiconsIcon icon={ArrowLeft01Icon} size={14} strokeWidth={2} aria-hidden="true" />
           Back
@@ -100,29 +100,29 @@ export default function PasswordGate({
           <motion.div
             className="w-14 h-14 rounded-2xl flex items-center justify-center"
             style={{
-              background:           "rgba(255,255,255,0.92)",
+              background:           "rgba(var(--surface-rgb),0.92)",
               backdropFilter:       "blur(12px) saturate(160%)",
               WebkitBackdropFilter: "blur(12px) saturate(160%)",
-              border:               "0.5px solid rgba(24,22,23,0.07)",
-              boxShadow:            "0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)",
+              border:               "0.5px solid rgba(var(--ink-rgb),0.07)",
+              boxShadow:            "0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(var(--surface-rgb),0.9)",
             }}
             animate={{
               boxShadow: [
-                "0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)",
-                "0 6px 24px rgba(0,0,0,0.09), inset 0 1px 0 rgba(255,255,255,0.9)",
-                "0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)",
+                "0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(var(--surface-rgb),0.9)",
+                "0 6px 24px rgba(0,0,0,0.09), inset 0 1px 0 rgba(var(--surface-rgb),0.9)",
+                "0 4px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(var(--surface-rgb),0.9)",
               ],
             }}
             transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
           >
-            <HugeiconsIcon icon={SquareLock01Icon} size={22} strokeWidth={1.5} color="rgba(24,22,23,0.4)" aria-hidden="true" />
+            <HugeiconsIcon icon={SquareLock01Icon} size={22} strokeWidth={1.5} color="rgba(var(--ink-rgb),0.4)" aria-hidden="true" />
           </motion.div>
         </div>
 
         {/* NDA label */}
         <p
           className="text-center uppercase mb-4"
-          style={{ fontFamily: MONO, fontSize: 12, color: "rgba(24,22,23,0.3)", letterSpacing: "0.2em" }}
+          style={{ fontFamily: MONO, fontSize: 12, color: "rgba(var(--ink-rgb),0.64)", letterSpacing: "0.2em" }}
         >
           NDA Protected
         </p>
@@ -134,7 +134,7 @@ export default function PasswordGate({
             fontFamily: SERIF,
             fontSize:   "clamp(1.4rem,3vw,1.75rem)",
             fontWeight: 400,
-            color:      "#181617",
+            color:      "var(--ink)",
             lineHeight: 1.2,
           }}
         >
@@ -144,7 +144,7 @@ export default function PasswordGate({
         {/* Subtitle */}
         <p
           className="text-center mb-10"
-          style={{ fontSize: 13, color: "rgba(24,22,23,0.4)", lineHeight: 1.65 }}
+          style={{ fontSize: 13, color: "rgba(var(--ink-rgb),0.64)", lineHeight: 1.65 }}
         >
           {subtitle}
         </p>
@@ -157,15 +157,15 @@ export default function PasswordGate({
           <div
             className="flex items-center gap-2 rounded-xl px-4 py-3 mb-2"
             style={{
-              background:           "rgba(255,255,255,0.92)",
+              background:           "rgba(var(--surface-rgb),0.92)",
               backdropFilter:       "blur(12px) saturate(160%)",
               WebkitBackdropFilter: "blur(12px) saturate(160%)",
-              border:               `0.5px solid ${error ? "rgba(239,68,68,0.4)" : "rgba(24,22,23,0.08)"}`,
-              boxShadow:            "0 2px 8px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.8)",
+              border:               `0.5px solid ${error ? "rgba(239,68,68,0.4)" : "rgba(var(--ink-rgb),0.08)"}`,
+              boxShadow:            "0 2px 8px rgba(0,0,0,0.04), inset 0 1px 0 rgba(var(--surface-rgb),0.8)",
               transition:           "border-color 0.2s",
             }}
           >
-            <HugeiconsIcon icon={SquareLock01Icon} size={14} strokeWidth={2} color="rgba(24,22,23,0.28)" aria-hidden="true" />
+            <HugeiconsIcon icon={SquareLock01Icon} size={14} strokeWidth={2} color="rgba(var(--ink-rgb),0.28)" aria-hidden="true" />
             <input
               ref={inputRef}
               type="password"
@@ -173,10 +173,10 @@ export default function PasswordGate({
               onChange={(e) => { setInput(e.target.value); setError(false); }}
               onKeyDown={(e) => e.key === "Enter" && attempt()}
               placeholder="Enter password"
-              className="flex-1 bg-transparent outline-none placeholder:text-[rgba(24,22,23,0.28)]"
+              className="flex-1 bg-transparent outline-none placeholder:text-[rgba(var(--ink-rgb),0.28)]"
               style={{
                 fontSize:      14,
-                color:         "#181617",
+                color:         "var(--ink)",
                 letterSpacing: input ? "0.15em" : "0",
               }}
             />
@@ -184,7 +184,7 @@ export default function PasswordGate({
               <button
                 onClick={attempt}
                 className="shrink-0 transition-opacity hover:opacity-60 cursor-pointer"
-                style={{ color: "rgba(24,22,23,0.4)" }}
+                style={{ color: "rgba(var(--ink-rgb),0.64)" }}
               >
                 <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={2.4} aria-hidden="true" />
               </button>
@@ -214,12 +214,12 @@ export default function PasswordGate({
           disabled={!input.trim()}
           className="w-full py-3 rounded-xl mb-6 cursor-pointer disabled:opacity-40"
           style={{
-            background: "#181617",
+            background: "var(--ink)",
             border:     "none",
-            color:      "rgba(255,255,255,0.9)",
+            color:      "rgba(var(--surface-rgb),0.9)",
             fontSize:   13,
             fontWeight: 500,
-            boxShadow:  "0 2px 8px rgba(24,22,23,0.14), inset 0 1px 0 rgba(255,255,255,0.08)",
+            boxShadow:  "0 2px 8px rgba(var(--ink-rgb),0.14), inset 0 1px 0 rgba(var(--surface-rgb),0.08)",
           }}
           whileHover={{ background: "#2e2a2b" }}
           whileTap={{ scale: 0.98 }}
@@ -230,9 +230,9 @@ export default function PasswordGate({
 
         {/* Divider */}
         <div className="flex items-center gap-3 mb-6">
-          <div className="flex-1 h-px" style={{ background: "rgba(24,22,23,0.07)" }} />
-          <span style={{ fontSize: 11, color: "rgba(24,22,23,0.25)", fontFamily: MONO }}>or</span>
-          <div className="flex-1 h-px" style={{ background: "rgba(24,22,23,0.07)" }} />
+          <div className="flex-1 h-px" style={{ background: "rgba(var(--ink-rgb),0.07)" }} />
+          <span style={{ fontSize: 11, color: "rgba(var(--ink-rgb),0.64)", fontFamily: MONO }}>or</span>
+          <div className="flex-1 h-px" style={{ background: "rgba(var(--ink-rgb),0.07)" }} />
         </div>
 
         {/* LinkedIn CTA — card style matching "View the full Figma file" banner */}
@@ -245,7 +245,7 @@ export default function PasswordGate({
           <motion.div
             className="w-full flex items-center justify-between gap-4 cursor-pointer"
             style={{
-              background:   "#f3f4f6",
+              background:   "var(--surface-2)",
               borderRadius: 16,
               padding:      "20px 24px",
             }}
@@ -254,10 +254,10 @@ export default function PasswordGate({
           >
             {/* Left — text */}
             <div className="flex flex-col gap-1 min-w-0">
-              <span style={{ fontSize: 14, fontWeight: 600, color: "#181617", lineHeight: 1.3 }}>
+              <span style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", lineHeight: 1.3 }}>
                 Request a case study walkthrough
               </span>
-              <span style={{ fontSize: 12, color: "rgba(24,22,23,0.45)", lineHeight: 1.5 }}>
+              <span style={{ fontSize: 12, color: "rgba(var(--ink-rgb),0.64)", lineHeight: 1.5 }}>
                 I&apos;ll share the full Figma file and walk you through every screen personally.
               </span>
             </div>
@@ -283,7 +283,7 @@ export default function PasswordGate({
         {/* Footer note */}
         <p
           className="text-center mt-8"
-          style={{ fontSize: 11, color: "rgba(24,22,23,0.2)", lineHeight: 1.6 }}
+          style={{ fontSize: 11, color: "rgba(var(--ink-rgb),0.64)", lineHeight: 1.6 }}
         >
           This case study contains proprietary design work shared under NDA.<br />
           Password available on request.

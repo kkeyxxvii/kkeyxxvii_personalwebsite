@@ -23,7 +23,7 @@ export default function ProjectContent({ title, subtitle, description }: Project
             fontSize:      12,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
-            color:         "#888888",
+            color:         "var(--ink-3)",
             textDecoration: "none",
           }}
         >
@@ -33,14 +33,14 @@ export default function ProjectContent({ title, subtitle, description }: Project
 
       {/* Title */}
       <FadeUp delay={0.08}>
-        <h1 className="text-[clamp(1.5rem,3vw,3.25rem)] leading-[1.15] font-normal text-[#181617] mb-4 font-[family-name:var(--font-geist-sans)]">
+        <h1 className="text-[clamp(1.5rem,3vw,3.25rem)] leading-[1.15] font-normal text-[color:var(--ink)] mb-4 font-[family-name:var(--font-geist-sans)]">
           {title}
         </h1>
       </FadeUp>
 
       {/* Subtitle badge */}
       <FadeUp delay={0.14}>
-        <p className="text-xs tracking-[0.15em] uppercase text-[#9ca3af] mb-12">
+        <p className="text-xs tracking-[0.15em] uppercase text-[color:var(--ink-3)] mb-12">
           {subtitle}
         </p>
       </FadeUp>
@@ -52,13 +52,13 @@ export default function ProjectContent({ title, subtitle, description }: Project
         staggerChildren={0.1}
       >
         <StaggerItem>
-          <p className="text-sm text-[#4a4a5a] leading-relaxed">{description}</p>
+          <p className="text-sm text-[color:var(--ink-2)] leading-relaxed">{description}</p>
         </StaggerItem>
         <StaggerItem>
-          <p className="text-sm text-[#4a4a5a] leading-relaxed">
+          <p className="text-sm text-[color:var(--ink-2)] leading-relaxed">
             This one is covered as a summary. The written-up case studies —
             with decisions, trade-offs, and measured results — are on the{" "}
-            <Link href="/work" className="hover-underline" style={{ color: "#181617" }}>
+            <Link href="/work" className="hover-underline" style={{ color: "var(--ink)" }}>
               work page
             </Link>.
           </p>

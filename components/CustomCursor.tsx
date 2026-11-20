@@ -24,7 +24,7 @@ function isTrackablePointer(pointerType: string) {
   return pointerType !== "touch";
 }
 
-const DefaultCursorSVG: FC<{ color?: string }> = ({ color = "#181617" }) => {
+const DefaultCursorSVG: FC<{ color?: string }> = ({ color = "var(--ink)" }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -277,7 +277,7 @@ export default function CustomCursor() {
       {cursorLabel}
     </div>
   ) : (
-    <DefaultCursorSVG color={isHovering ? "#FF2929" : "#181617"} />
+    <DefaultCursorSVG color={isHovering ? "#FF2929" : "var(--ink)"} />
   );
 
   return <SmoothCursor cursor={cursorNode} />;

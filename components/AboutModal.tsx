@@ -15,11 +15,11 @@ const SERIF   = "Georgia,'Times New Roman',serif";
 const BODY    = "var(--font-inter,'Inter',sans-serif)";
 
 const C = {
-  black:  "#181617",
-  gray1:  "#606060",
-  gray2:  "#888888",
-  gray3:  "#ededed",
-  gray4:  "#f6f6f6",
+  black:  "var(--ink)",
+  gray1:  "var(--ink-2)",
+  gray2:  "var(--ink-3)",
+  gray3:  "var(--line-strong)",
+  gray4:  "var(--surface-2)",
   white:  "#ffffff",
 };
 
@@ -105,8 +105,8 @@ function CtrlBtn({ onClick, label, children }: { onClick: () => void; label: str
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
       style={{
-        width: 48, height: 48, borderRadius: 999, border: "0.5px solid rgba(24,22,23,0.08)",
-        background: hov ? "rgba(24,22,23,0.08)" : "rgba(24,22,23,0.04)",
+        width: 48, height: 48, borderRadius: 999, border: "0.5px solid rgba(var(--ink-rgb),0.08)",
+        background: hov ? "rgba(var(--ink-rgb),0.08)" : "rgba(var(--ink-rgb),0.04)",
         backdropFilter: "blur(12px) saturate(160%)",
         WebkitBackdropFilter: "blur(12px) saturate(160%)" as any,
         cursor: "pointer", display: "grid", placeItems: "center",
@@ -376,17 +376,17 @@ export default function AboutModal() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.26, ease: "easeOut" }}
               style={{
-                position: "fixed", inset: 0, background: "#f5f5f7",
+                position: "fixed", inset: 0, background: "var(--bg)",
                 zIndex: 1000, overflowY: "auto",
               }}
             >
               {/* Sticky nav */}
               <div style={{
                 position: "sticky", top: 0, zIndex: 2,
-                background: "rgba(245,245,247,0.82)",
+                background: "rgba(var(--bg-rgb),0.82)",
                 backdropFilter: "blur(24px) saturate(180%)",
                 WebkitBackdropFilter: "blur(24px) saturate(180%)",
-                borderBottom: "0.5px solid rgba(24,22,23,0.08)",
+                borderBottom: "0.5px solid rgba(var(--ink-rgb),0.08)",
                 display: "grid",
                 gridTemplateColumns: narrow ? "minmax(0,1fr) auto" : "minmax(0,1fr) auto minmax(0,1fr)",
                 alignItems: "center",
@@ -473,11 +473,11 @@ export default function AboutModal() {
                   maxHeight: "92vh",
                   overflowY: "auto",
                   borderRadius: 24,
-                  background: "rgba(255,255,255,0.92)",
+                  background: "rgba(var(--surface-rgb),0.92)",
                   backdropFilter: "blur(48px) saturate(180%)",
                   WebkitBackdropFilter: "blur(48px) saturate(180%)",
-                  border: "0.5px solid rgba(255,255,255,0.8)",
-                  boxShadow: "0 32px 80px rgba(0,0,0,0.18), 0 8px 24px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(24,22,23,0.06), inset 0 1px 0 rgba(255,255,255,0.9)",
+                  border: "0.5px solid rgba(var(--surface-rgb),0.8)",
+                  boxShadow: "0 32px 80px rgba(0,0,0,0.18), 0 8px 24px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(var(--ink-rgb),0.06), inset 0 1px 0 rgba(var(--surface-rgb),0.9)",
                   padding: narrow ? "56px 20px 28px" : 56,
                   position: "relative",
                 }}

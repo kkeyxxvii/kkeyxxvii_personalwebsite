@@ -12,7 +12,7 @@ const GRAB   = 130;   // invisible hit area — fingers need more than 7px
 const FS     = 86;
 
 const VB = VIEWBOX.split(" ").map(Number);
-const INK = "#141414";
+const INK = "var(--ink)";
 const BLUE = "#2F6BFF";
 
 type Offsets = Record<number, { dx: number; dy: number }>;

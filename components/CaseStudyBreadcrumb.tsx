@@ -48,23 +48,23 @@ export default function CaseStudyBreadcrumb({ title, minRead }: Props) {
           fontSize:      12,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
-          color:         "#888888",
+          color:         "var(--ink-3)",
         }}
       >
         <Link
           href="/work"
-          style={{ color: "#888888", textDecoration: "none", transition: "color .25s ease", padding: "6px 0" }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "#181617")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "#888888")}
+          style={{ color: "var(--ink-3)", textDecoration: "none", transition: "color .25s ease", padding: "6px 0" }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = "var(--ink)")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "var(--ink-3)")}
         >
           Selected work
         </Link>
 
-        <span aria-hidden="true" style={{ color: "#d6d6d6" }}>/</span>
+        <span aria-hidden="true" style={{ color: "var(--ink-4)" }}>/</span>
 
-        <span aria-current="page" style={{ color: "#606060" }}>{title}</span>
+        <span aria-current="page" style={{ color: "var(--ink-2)" }}>{title}</span>
 
-        <span aria-hidden="true" style={{ color: "#d6d6d6" }}>·</span>
+        <span aria-hidden="true" style={{ color: "var(--ink-4)" }}>·</span>
 
         <span>{minRead} min read</span>
       </nav>

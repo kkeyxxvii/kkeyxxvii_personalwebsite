@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { useChatContext } from "./ChatContext";
+import ThemeSwitch from "./ThemeSwitch";
 import { PANEL_WIDTH, EASE, DURATION } from "@/lib/panelConstants";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -85,10 +86,10 @@ function StatusPill() {
         gap:                   6,
         padding:               "8px 14px",
         borderRadius:          999,
-        background:            "rgba(24,22,23,0.05)",
+        background:            "rgba(var(--ink-rgb),0.05)",
         backdropFilter:        "blur(12px) saturate(160%)",
         WebkitBackdropFilter:  "blur(12px) saturate(160%)",
-        border:                "0.5px solid rgba(24,22,23,0.07)",
+        border:                "0.5px solid rgba(var(--ink-rgb),0.07)",
         boxShadow:             "0 1px 4px rgba(0,0,0,0.04)",
         fontFamily:            MONO,
         fontSize:              12,
@@ -107,7 +108,7 @@ function StatusPill() {
           flexShrink: 0,
           opacity:    visible ? 1 : 0,
           transition: "opacity .24s ease",
-          color:      item.type === "dot" ? "#3ad759" : "#606060",
+          color:      item.type === "dot" ? "#3ad759" : "var(--ink-2)",
         }}
       >
         {item.type === "dot" ? (
@@ -117,7 +118,7 @@ function StatusPill() {
         )}
       </span>
 
-      {/* Label — fades + slides vertically; highlighted word in #181617 */}
+      {/* Label — fades + slides vertically; highlighted word in var(--ink) */}
       <span
         style={{
           opacity:    visible ? 1 : 0,
@@ -128,7 +129,7 @@ function StatusPill() {
         }}
       >
         {item.parts.map((p, i) => (
-          <span key={i} style={{ color: p.hi ? "#181617" : "#606060" }}>{p.text}</span>
+          <span key={i} style={{ color: p.hi ? "var(--ink)" : "var(--ink-2)" }}>{p.text}</span>
         ))}
       </span>
     </div>
@@ -154,10 +155,10 @@ function NavBtn({
         gap:          showArrow ? 8 : 0,
         padding:      showBg ? (showArrow ? "8px 14px 8px 10px" : "8px 14px") : "5px 2px",
         borderRadius:          999,
-        background:            showBg ? "rgba(24,22,23,0.05)" : "transparent",
+        background:            showBg ? "rgba(var(--ink-rgb),0.05)" : "transparent",
         backdropFilter:        showBg ? "blur(12px) saturate(160%)" : "none",
         WebkitBackdropFilter:  showBg ? "blur(12px) saturate(160%)" : "none",
-        border:                showBg ? "0.5px solid rgba(24,22,23,0.07)" : "0.5px solid transparent",
+        border:                showBg ? "0.5px solid rgba(var(--ink-rgb),0.07)" : "0.5px solid transparent",
         boxShadow:             showBg ? "0 1px 4px rgba(0,0,0,0.04)" : "none",
         transition:   `background .55s ${EASE_NAV}, padding .55s ${EASE_NAV}, gap .55s ${EASE_NAV}`,
       }}
@@ -173,7 +174,7 @@ function NavBtn({
           transform:  showArrow ? "translateX(0)" : "translateX(-3px)",
           transition: `width .55s ${EASE_NAV}, opacity .48s cubic-bezier(.2,.85,.3,1) .06s, transform .55s ${EASE_NAV}`,
           flexShrink: 0,
-          color:      "#888888",
+          color:      "var(--ink-3)",
         }}
       >
         <ArrowIcon />
@@ -187,7 +188,7 @@ function NavBtn({
           letterSpacing: "0.15em",
           textTransform: "uppercase",
           whiteSpace:    "nowrap",
-          color:         showBg ? "#181617" : "#888888",
+          color:         showBg ? "var(--ink)" : "var(--ink-3)",
           transition:    `color .42s ${EASE_NAV}`,
         }}
       >
@@ -272,8 +273,8 @@ function KkeyBtn({ chatOpen, onClick }: { chatOpen: boolean; onClick: () => void
             padding:               "7px 13px 7px 9px",
             borderRadius:          999,
             background:            hovered
-              ? "rgba(255,255,255,0.96)"
-              : "rgba(255,255,255,0.90)",
+              ? "rgba(var(--surface-rgb),0.96)"
+              : "rgba(var(--surface-rgb),0.90)",
             backdropFilter:        "blur(14px) saturate(180%)",
             WebkitBackdropFilter:  "blur(14px) saturate(180%)",
             transition:            `gap .55s ${EASE_NAV}, background .25s ease`,
@@ -290,7 +291,7 @@ function KkeyBtn({ chatOpen, onClick }: { chatOpen: boolean; onClick: () => void
               transform:  showArrow ? "translateX(0)" : "translateX(-3px)",
               transition: `width .55s ${EASE_NAV}, opacity .48s cubic-bezier(.2,.85,.3,1) .06s, transform .55s ${EASE_NAV}`,
               flexShrink: 0,
-              color:      "#888888",
+              color:      "var(--ink-3)",
             }}
           >
             <ArrowIcon />
@@ -307,7 +308,7 @@ function KkeyBtn({ chatOpen, onClick }: { chatOpen: boolean; onClick: () => void
               letterSpacing: "0.15em",
               textTransform: "uppercase",
               whiteSpace:    "nowrap",
-              color:         "#181617",
+              color:         "var(--ink)",
             }}
           >
             {/* Icon — always visible, star or × */}
@@ -389,7 +390,7 @@ export default function Navbar() {
           {/* LEFT — brand + inline subtitle. Brand goes home (convention). */}
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <NavBtn href="/">
-              <span style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.12em", color: "#181617", fontWeight: 500 }}>
+              <span style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.12em", color: "var(--ink)", fontWeight: 500 }}>
                 Kartikey Panchal
               </span>
             </NavBtn>
@@ -402,7 +403,7 @@ export default function Navbar() {
                 fontSize:      12,
                 letterSpacing: "0.1em",
                 textTransform: "uppercase",
-                color:         "#888888",
+                color:         "var(--ink-3)",
                 whiteSpace:    "nowrap",
               }}
             >
@@ -427,9 +428,15 @@ export default function Navbar() {
           <div className="flex items-center justify-end gap-2">
 
             {/* Rotating status pill — its longer "Based in…" state needs the
-                room, so it yields below 1440px rather than collide mid-rotation. */}
-            <div className="hidden min-[1440px]:block">
+                room, so it yields below 1680px rather than collide mid-rotation. */}
+            <div className="hidden min-[1680px]:block">
               <StatusPill />
+            </div>
+
+            {/* Theme: in the bar from 1280px; below that it lives in the
+                drawer and the footer, where there is room for it. */}
+            <div className="hidden xl:block">
+              <ThemeSwitch />
             </div>
 
             {/* The one filled control in the bar, so the way to reach me is
@@ -451,7 +458,7 @@ export default function Navbar() {
           <Link href="/" onClick={() => setMenuOpen(false)}>
             <span style={{
               fontFamily: MONO, fontSize: 12, letterSpacing: "0.12em",
-              color: "#181617", fontWeight: 500,
+              color: "var(--ink)", fontWeight: 500,
               textTransform: "uppercase",
             }}>
               Kartikey Panchal
@@ -471,21 +478,21 @@ export default function Navbar() {
           >
             <span style={{
               display: "block", width: 20, height: 1.5,
-              background: "#181617", borderRadius: 1,
+              background: "var(--ink)", borderRadius: 1,
               transformOrigin: "center",
               transition: "transform 0.24s cubic-bezier(0.4,0,0.2,1)",
               transform: menuOpen ? "translateY(6.5px) rotate(45deg)" : "translateY(0) rotate(0deg)",
             }} />
             <span style={{
               display: "block", width: 20, height: 1.5,
-              background: "#181617", borderRadius: 1,
+              background: "var(--ink)", borderRadius: 1,
               transition: "opacity 0.2s ease, transform 0.24s ease",
               opacity: menuOpen ? 0 : 1,
               transform: menuOpen ? "scaleX(0)" : "scaleX(1)",
             }} />
             <span style={{
               display: "block", width: 20, height: 1.5,
-              background: "#181617", borderRadius: 1,
+              background: "var(--ink)", borderRadius: 1,
               transformOrigin: "center",
               transition: "transform 0.24s cubic-bezier(0.4,0,0.2,1)",
               transform: menuOpen ? "translateY(-6.5px) rotate(-45deg)" : "translateY(0) rotate(0deg)",
@@ -496,8 +503,8 @@ export default function Navbar() {
         {/* ── Mobile drawer ────────────────────────── */}
         <div className={`lg:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}>
           <div
-            className="px-5 pb-8 pt-3 flex flex-col gap-4 border-t border-[rgba(24,22,23,0.08)]"
-            style={{ background: "rgba(255,255,255,0.92)", backdropFilter: "blur(24px) saturate(180%)", WebkitBackdropFilter: "blur(24px) saturate(180%)" } as React.CSSProperties}
+            className="px-5 pb-8 pt-3 flex flex-col gap-4 border-t border-[rgba(var(--ink-rgb),0.08)]"
+            style={{ background: "rgba(var(--surface-rgb),0.92)", backdropFilter: "blur(24px) saturate(180%)", WebkitBackdropFilter: "blur(24px) saturate(180%)" } as React.CSSProperties}
           >
             {/* Nav links — left-aligned */}
             <nav className="flex flex-col gap-1 pt-1">
@@ -516,10 +523,10 @@ export default function Navbar() {
                         display: "block", width: "100%", textAlign: "left",
                         padding: "10px 0",
                         fontFamily: MONO, fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase" as const,
-                        color: active ? "#181617" : "rgba(24,22,23,0.45)",
+                        color: active ? "var(--ink)" : "rgba(var(--ink-rgb),0.64)",
                         fontWeight: active ? 500 : 400,
                         background: "none", border: "none", cursor: "pointer",
-                        borderBottom: "0.5px solid rgba(24,22,23,0.06)",
+                        borderBottom: "0.5px solid rgba(var(--ink-rgb),0.06)",
                       }}
                     >
                       {l.label}
@@ -535,10 +542,10 @@ export default function Navbar() {
                         display: "block",
                         padding: "10px 0",
                         fontFamily: MONO, fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase",
-                        color: active ? "#181617" : "rgba(24,22,23,0.45)",
+                        color: active ? "var(--ink)" : "rgba(var(--ink-rgb),0.64)",
                         fontWeight: active ? 500 : 400,
                         textDecoration: "none",
-                        borderBottom: "0.5px solid rgba(24,22,23,0.06)",
+                        borderBottom: "0.5px solid rgba(var(--ink-rgb),0.06)",
                       }}
                     >
                       {l.label}
@@ -549,6 +556,7 @@ export default function Navbar() {
             </nav>
 
             <div className="pt-1 flex flex-wrap items-center gap-3">
+              <ThemeSwitch />
               <StatusPill />
               <Link href="/contact" className="nav-cta" onClick={() => setMenuOpen(false)}>
                 Contact
@@ -563,7 +571,7 @@ export default function Navbar() {
         onClick={handleOpenChat}
         aria-label="Open KKEYXXVIIAI"
         className={`fab-kkeyxxviiai flex lg:hidden items-center justify-center transition-all duration-300 ${chatOpen ? "opacity-0 scale-75 pointer-events-none" : "opacity-100 scale-100"}`}
-        style={{ color: "white" }}
+        style={{ color: "var(--on-ink)" }}
       >
         <span className="absolute inset-0 rounded-full animate-ping opacity-20" style={{ background: "var(--gradient)" }} />
         <StarIcon size={18} />

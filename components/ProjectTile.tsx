@@ -183,32 +183,32 @@ export default function ProjectTile({
           <span className="card-rule" style={{ flex: 1 }} />
           <HugeiconsIcon
             className="card-arrow" icon={ArrowUpRight01Icon} size={13} strokeWidth={2} aria-hidden="true"
-            style={{ display: "block", color: "#181617", flexShrink: 0 }}
+            style={{ display: "block", color: "var(--ink)", flexShrink: 0 }}
           />
         </div>
 
         <h3
           style={{
             margin: 0, fontFamily: DISPLAY, fontSize: "clamp(17px, 1.7vw, 23px)", fontWeight: 600,
-            color: "#181617", lineHeight: 1.25, letterSpacing: "-0.018em", textWrap: "balance",
+            color: "var(--ink)", lineHeight: 1.25, letterSpacing: "-0.018em", textWrap: "balance",
           }}
         >
           {project.title}
         </h3>
 
         {project.challenge && (
-          <p style={{ margin: "8px 0 0", fontFamily: DISPLAY, fontSize: 14, lineHeight: 1.5, color: "#606060", maxWidth: "46ch" }}>
+          <p style={{ margin: "8px 0 0", fontFamily: DISPLAY, fontSize: 14, lineHeight: 1.5, color: "var(--ink-2)", maxWidth: "46ch" }}>
             {project.challenge}
           </p>
         )}
 
         <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 10px" }}>
           {project.metric && (
-            <span data-metric className="u-mark-soft" style={{ fontFamily: DISPLAY, fontSize: 14, fontWeight: 600, color: "#181617", letterSpacing: "-0.005em" }}>
+            <span data-metric className="u-mark-soft" style={{ fontFamily: DISPLAY, fontSize: 14, fontWeight: 600, color: "var(--ink)", letterSpacing: "-0.005em" }}>
               {project.metric}
             </span>
           )}
-          <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "#767676", lineHeight: 1.5 }}>
+          <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--ink-3)", lineHeight: 1.5 }}>
             {project.subtitle} · {project.year} · {project.role}
           </span>
         </div>

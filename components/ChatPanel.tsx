@@ -75,7 +75,7 @@ function TypingDots() {
   return (
     <span className="inline-flex gap-1 items-center py-1">
       {["-0.32s", "-0.16s", "0s"].map((d, i) => (
-        <span key={i} className="w-1.5 h-1.5 bg-[#c0c0c8] rounded-full animate-bounce" style={{ animationDelay: d }} />
+        <span key={i} className="w-1.5 h-1.5 bg-[var(--ink-4)] rounded-full animate-bounce" style={{ animationDelay: d }} />
       ))}
     </span>
   );
@@ -205,20 +205,20 @@ export default function ChatPanel() {
       >
         {/* ── Main panel body ───────────────────────────── */}
         <div className="w-[420px] max-w-[calc(100vw-40px)] flex flex-col h-full" style={{
-          background: "rgba(246,246,246,0.88)",
+          background: "rgba(var(--bg-rgb),0.88)",
           backdropFilter: "blur(40px) saturate(200%)",
           WebkitBackdropFilter: "blur(40px) saturate(200%)",
-          borderLeft: "0.5px solid rgba(24,22,23,0.08)",
+          borderLeft: "0.5px solid rgba(var(--ink-rgb),0.08)",
           boxShadow: "-8px 0 32px rgba(0,0,0,0.06)",
         } as React.CSSProperties}>
 
           {/* Header */}
-          <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "0.5px solid rgba(24,22,23,0.08)" }}>
+          <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "0.5px solid rgba(var(--ink-rgb),0.08)" }}>
             <div className="flex items-center gap-2">
-              <span className="text-[12px] font-bold tracking-[0.22em] uppercase text-[#181617]">
+              <span className="text-[12px] font-bold tracking-[0.22em] uppercase text-[color:var(--ink)]">
                 KKEYXXVIIAI
               </span>
-              <button title="AI that knows everything about Kartikey" className="text-[#b0b0b8] hover:text-[#6b7280] transition-colors" tabIndex={-1}>
+              <button title="AI that knows everything about Kartikey" className="text-[#b0b0b8] hover:text-[color:var(--ink-3)] transition-colors" tabIndex={-1}>
                 <IconInfo />
               </button>
             </div>
@@ -226,7 +226,7 @@ export default function ChatPanel() {
               <button
                 onClick={() => { setMessages([]); setInput(""); }}
                 title="Clear conversation"
-                className="text-[#b0b0b8] hover:text-[#6b7280] transition-colors cursor-pointer"
+                className="text-[#b0b0b8] hover:text-[color:var(--ink-3)] transition-colors cursor-pointer"
               >
                 <IconRefresh />
               </button>
@@ -237,7 +237,7 @@ export default function ChatPanel() {
           <div className="flex-1 overflow-y-auto px-5 py-5 space-y-4">
             {messages.length === 0 ? (
               <div className="flex flex-col justify-end h-full pb-2">
-                <p className="text-[1.6rem] font-light text-[#181617] leading-snug mb-6">
+                <p className="text-[1.6rem] font-light text-[color:var(--ink)] leading-snug mb-6">
                   Hey, ask away.
                 </p>
                 <div className="flex flex-col gap-3">
@@ -245,9 +245,9 @@ export default function ChatPanel() {
                     <button
                       key={i}
                       onClick={() => sendMessage(q)}
-                      className="flex items-start gap-2 text-left text-[13px] text-[#9ca3af] hover:text-[#6b7280] transition-colors group cursor-pointer"
+                      className="flex items-start gap-2 text-left text-[13px] text-[color:var(--ink-3)] hover:text-[color:var(--ink-3)] transition-colors group cursor-pointer"
                     >
-                      <span className="mt-0.5 shrink-0 text-[#c0c0c8]">↳</span>
+                      <span className="mt-0.5 shrink-0 text-[color:var(--ink-4)]">↳</span>
                       <span className="group-hover:underline underline-offset-2 leading-snug">{q}</span>
                     </button>
                   ))}
@@ -259,11 +259,11 @@ export default function ChatPanel() {
                   <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                     <div
                       className={`max-w-[85%] rounded-2xl px-4 py-3 text-[13px] leading-relaxed ${
-                        msg.role === "user" ? "text-white" : "text-[#4a4a5a]"
+                        msg.role === "user" ? "text-white" : "text-[color:var(--ink-2)]"
                       }`}
                       style={msg.role === "user"
                         ? { background: "linear-gradient(135deg, #FF2929, #FFD029)", boxShadow: "0 4px 14px rgba(255,41,41,0.25)" }
-                        : { background: "rgba(255,255,255,0.82)", backdropFilter: "blur(20px) saturate(160%)", WebkitBackdropFilter: "blur(20px) saturate(160%)", border: "0.5px solid rgba(24,22,23,0.07)", boxShadow: "0 2px 8px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.8)" }
+                        : { background: "rgba(var(--surface-rgb),0.82)", backdropFilter: "blur(20px) saturate(160%)", WebkitBackdropFilter: "blur(20px) saturate(160%)", border: "0.5px solid rgba(var(--ink-rgb),0.07)", boxShadow: "0 2px 8px rgba(0,0,0,0.05), inset 0 1px 0 rgba(var(--surface-rgb),0.8)" }
                       }
                     >
                       {msg.content ? <RichText text={msg.content} /> : <TypingDots />}
@@ -281,11 +281,11 @@ export default function ChatPanel() {
               onSubmit={(e) => { e.preventDefault(); sendMessage(input); }}
               className="flex items-center gap-2 rounded-xl px-4 py-3"
               style={{
-                background: "rgba(255,255,255,0.82)",
+                background: "rgba(var(--surface-rgb),0.82)",
                 backdropFilter: "blur(20px) saturate(160%)",
                 WebkitBackdropFilter: "blur(20px) saturate(160%)",
-                border: "0.5px solid rgba(24,22,23,0.08)",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6)",
+                border: "0.5px solid rgba(var(--ink-rgb),0.08)",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(var(--surface-rgb),0.6)",
               } as React.CSSProperties}
             >
               <input
@@ -295,7 +295,7 @@ export default function ChatPanel() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about Kartikey..."
                 disabled={loading}
-                className="flex-1 text-[13px] text-[#181617] placeholder-[#c0c0c8] bg-transparent outline-none"
+                className="flex-1 text-[13px] text-[color:var(--ink)] placeholder-[var(--ink-4)] bg-transparent outline-none"
               />
               <button
                 type="submit"

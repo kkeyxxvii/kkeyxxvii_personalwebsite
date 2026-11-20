@@ -18,9 +18,9 @@ const NAV_SECTIONS = [
   { id: "reflection", label: "Reflection"       },
 ];
 
-const BODY_COLOR  = "#32404f";
-const FADED       = "rgba(50,64,79,0.55)";
-const BORDER      = "rgba(50,64,79,0.1)";
+const BODY_COLOR  = "rgb(var(--cs-ink-rgb))";
+const FADED       = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
+const BORDER      = "rgba(var(--cs-ink-rgb),0.1)";
 const SERIF       = "Georgia,'Times New Roman',serif";
 const MONO        = "var(--font-geist-mono),monospace";
 
@@ -32,13 +32,13 @@ function Sidebar({ active }: { active: string }) {
         {/* "Contents" label */}
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(50,64,79,0.35)",
+          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
         </p>
         {/* Nav track */}
-        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(50,64,79,0.12)" }}>
+        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(var(--cs-ink-rgb),0.12)" }}>
           {NAV_SECTIONS.map((s) => (
             <button
               key={s.id}
@@ -49,7 +49,7 @@ function Sidebar({ active }: { active: string }) {
               style={{
                 fontSize: 13,
                 fontWeight: active === s.id ? 500 : 400,
-                color: active === s.id ? BODY_COLOR : "rgba(50,64,79,0.38)",
+                color: active === s.id ? BODY_COLOR : "rgba(var(--cs-ink-rgb),var(--cs-faded))",
                 background: "transparent",
                 border: "none",
                 borderLeft: active === s.id ? "2px solid #FF2929" : "2px solid transparent",
@@ -155,7 +155,7 @@ function HoverCard({ children, className = "" }: { children: React.ReactNode; cl
   return (
     <motion.div
       className={className}
-      whileHover={{ y: -3, boxShadow: "0 8px 28px rgba(50,64,79,0.10)" }}
+      whileHover={{ y: -3, boxShadow: "0 8px 28px rgba(var(--cs-ink-rgb),0.10)" }}
       transition={{ duration: 0.2, ease: "easeOut" }}
     >
       {children}
@@ -168,15 +168,15 @@ function BrowserFrame({ children, url }: { children: React.ReactNode; url: strin
   return (
     <motion.div
       className="rounded-xl overflow-hidden"
-      style={{ border: `1px solid ${BORDER}`, boxShadow: "0 4px 24px rgba(50,64,79,0.08)" }}
+      style={{ border: `1px solid ${BORDER}`, boxShadow: "0 4px 24px rgba(var(--cs-ink-rgb),0.08)" }}
       initial={{ opacity: 0, scale: 0.98 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, margin: "-5%" }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="flex items-center gap-1.5 px-4 py-2.5" style={{ background: "#1e2433" }}>
-        <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#ff5f57" }} />
-        <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#ffbd2e" }} />
+        <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#ff5f57", ["--cs-ink-rgb" as string]: "50,64,79" }} />
+        <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#ffbd2e", ["--cs-ink-rgb" as string]: "50,64,79" }} />
         <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#28c840" }} />
         <div className="ml-3 rounded px-3 py-0.5 max-w-xs" style={{ background: "#2a3245" }}>
           <span style={{ fontFamily: MONO, fontSize: 10, color: "#6b7799" }}>{url}</span>
@@ -195,7 +195,7 @@ function GeneaSidebar() {
     "Automations","Reports","Badges","Email Templates",
   ];
   return (
-    <div className="shrink-0 flex flex-col" style={{ width: 130, background: "#fff", borderRight: "1px solid #e8eaed" }}>
+    <div className="shrink-0 flex flex-col" style={{ width: 130, background: "#fff", ["--cs-ink-rgb" as string]: "50,64,79", borderRight: "1px solid #e8eaed" }}>
       <div className="px-3 py-2.5 flex items-center gap-1.5" style={{ borderBottom: "1px solid #f0f0f0" }}>
         <span style={{ fontSize: 9, fontWeight: 600, color: "#1a1a2e" }}>Global Overview</span>
         <span style={{ fontSize: 8, color: "#9ca3af" }}>▾</span>
@@ -353,7 +353,7 @@ export default function GeneaIOCaseStudy() {
 
   /* ══════════════════════════════════════════════════ */
   return (
-    <div style={{ background: "#ffffff", minHeight: "100vh" }}>
+    <div className="cs-root" style={{ background: "var(--cs-bg)", minHeight: "100vh", ["--cs-ink-l" as string]: "50,64,79" }}>
 
       <div className="px-6 md:px-10 pt-8">
       <div className="flex gap-10 xl:gap-16">
@@ -494,7 +494,7 @@ export default function GeneaIOCaseStudy() {
 
             {/* failure chain */}
             <FadeUp delay={0.1}>
-              <div className="rounded-xl p-8" style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}>
+              <div className="rounded-xl p-8" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                 <p className="uppercase mb-6" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>The Failure Chain</p>
                 <div className="flex flex-col gap-0">
                   {[
@@ -509,7 +509,7 @@ export default function GeneaIOCaseStudy() {
                         <motion.div
                           className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-[9px] mt-0.5"
                           style={{
-                            background: i === arr.length - 1 ? BODY_COLOR : "rgba(50,64,79,0.12)",
+                            background: i === arr.length - 1 ? BODY_COLOR : "rgba(var(--cs-ink-rgb),0.12)",
                             color: i === arr.length - 1 ? "#fff" : FADED,
                           }}
                           whileHover={{ scale: 1.15 }}
@@ -521,7 +521,7 @@ export default function GeneaIOCaseStudy() {
                       <div className="pb-4 flex items-start justify-between flex-1">
                         <span style={{ fontSize: 14, color: BODY_COLOR, lineHeight: 1.5 }}>{s.step}</span>
                         {s.note && (
-                          <span className="shrink-0 ml-3 px-2 py-0.5 rounded" style={{ fontSize: 10, background: "rgba(50,64,79,0.07)", color: FADED }}>
+                          <span className="shrink-0 ml-3 px-2 py-0.5 rounded" style={{ fontSize: 10, background: "rgba(var(--cs-ink-rgb),0.07)", color: FADED }}>
                             {s.note}
                           </span>
                         )}
@@ -568,7 +568,7 @@ export default function GeneaIOCaseStudy() {
                 <HoverCard key={s.n}>
                   <motion.div
                     className="p-4 rounded-lg h-full cursor-default"
-                    style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}
+                    style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-5%" }}
@@ -596,7 +596,7 @@ export default function GeneaIOCaseStudy() {
 
             {/* Animated stats */}
             <FadeUp delay={0.08}>
-              <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}>
+              <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                 <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>Research at a glance</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                   {[
@@ -628,7 +628,7 @@ export default function GeneaIOCaseStudy() {
               ].map((q, i) => (
                 <HoverCard key={i}>
                   <FadeUp delay={i * 0.07}>
-                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(50,64,79,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, marginBottom: 8, textTransform: "uppercase" }}>HMW 0{i + 1}</p>
                       <p style={{ fontSize: 14, color: BODY_COLOR, lineHeight: 1.55 }}>{q}</p>
                     </div>
@@ -641,7 +641,7 @@ export default function GeneaIOCaseStudy() {
             <FadeUp delay={0.1}>
               <SectionLabel>Competitor Analysis — 7 Platforms</SectionLabel>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-                <div className="hidden md:grid grid-cols-[180px_1fr_110px] px-5 py-3" style={{ background: "rgba(50,64,79,0.03)", borderBottom: `1px solid ${BORDER}` }}>
+                <div className="hidden md:grid grid-cols-[180px_1fr_110px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Platform","Key Pattern","Verdict"].map(h => (
                     <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
                   ))}
@@ -658,8 +658,8 @@ export default function GeneaIOCaseStudy() {
                   <motion.div
                     key={c.name}
                     className="grid grid-cols-1 md:grid-cols-[180px_1fr_110px] gap-2 items-start px-5 py-4 cursor-default"
-                    style={{ borderBottom: i < arr.length-1 ? `1px solid rgba(50,64,79,0.05)` : "none" }}
-                    whileHover={{ background: "rgba(50,64,79,0.02)" }}
+                    style={{ borderBottom: i < arr.length-1 ? `1px solid rgba(var(--cs-ink-rgb),0.05)` : "none" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.02)" }}
                     transition={{ duration: 0.15 }}
                   >
                     <p style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR }}>{c.name}</p>
@@ -701,7 +701,7 @@ export default function GeneaIOCaseStudy() {
                 <FadeUp key={v.v} delay={i * 0.08}>
                   <HoverCard>
                     <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-                      <div className="flex items-center justify-between px-5 py-3" style={{ borderBottom: `1px solid rgba(50,64,79,0.05)`, background: "rgba(50,64,79,0.02)" }}>
+                      <div className="flex items-center justify-between px-5 py-3" style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.05)`, background: "rgba(var(--cs-ink-rgb),0.02)" }}>
                         <p style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR }}>{v.v} · {v.title}</p>
                         <span style={{
                           fontFamily: MONO, fontSize: 10, padding: "2px 8px", borderRadius: 4,
@@ -711,8 +711,8 @@ export default function GeneaIOCaseStudy() {
                           {v.status}
                         </span>
                       </div>
-                      <div className="grid md:grid-cols-2" style={{ borderColor: "rgba(50,64,79,0.06)" }}>
-                        <div className="p-5" style={{ borderRight: "1px solid rgba(50,64,79,0.06)" }}>
+                      <div className="grid md:grid-cols-2" style={{ borderColor: "rgba(var(--cs-ink-rgb),0.06)" }}>
+                        <div className="p-5" style={{ borderRight: "1px solid rgba(var(--cs-ink-rgb),0.06)" }}>
                           <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", marginBottom: 8 }}>Why it didn&apos;t work</p>
                           <p style={{ fontSize: 13, color: FADED, lineHeight: 1.65 }}>{v.why}</p>
                         </div>
@@ -750,11 +750,11 @@ export default function GeneaIOCaseStudy() {
                       fontSize: 13,
                       fontWeight: activeScreen === i ? 500 : 400,
                       color: activeScreen === i ? BODY_COLOR : FADED,
-                      background: activeScreen === i ? "rgba(50,64,79,0.06)" : "transparent",
+                      background: activeScreen === i ? "rgba(var(--cs-ink-rgb),0.06)" : "transparent",
                       borderRight: i < SCREENS.length - 1 ? `1px solid ${BORDER}` : "none",
                       border: "none",
                     }}
-                    whileHover={{ background: "rgba(50,64,79,0.04)" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.04)" }}
                     transition={{ duration: 0.15 }}
                   >
                     {s.label}
@@ -812,13 +812,13 @@ export default function GeneaIOCaseStudy() {
             {/* ── Automations ── */}
             <FadeUp delay={0.05}>
               <div className="rounded-xl overflow-hidden mb-8" style={{ border: `1px solid ${BORDER}` }}>
-                <div className="px-6 py-4" style={{ borderBottom: `1px solid rgba(50,64,79,0.06)`, background: "rgba(50,64,79,0.02)" }}>
+                <div className="px-6 py-4" style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)`, background: "rgba(var(--cs-ink-rgb),0.02)" }}>
                   <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", marginBottom: 3 }}>Screen 01</p>
                   <p style={{ fontSize: 15, fontWeight: 500, color: BODY_COLOR }}>Automation Listing</p>
                   <p style={{ fontSize: 13, color: FADED, marginTop: 2 }}>The rules table — from a flat list with dangerous inline actions to a structured, safe, multi-state table.</p>
                 </div>
                 <div className="grid md:grid-cols-2">
-                  <div className="p-6" style={{ borderRight: `1px solid rgba(50,64,79,0.06)` }}>
+                  <div className="p-6" style={{ borderRight: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}>
                     <div className="flex items-center gap-2 mb-5">
                       <span className="w-2 h-2 rounded-full" style={{ background: "#dc2626" }} />
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>Before</p>
@@ -830,7 +830,7 @@ export default function GeneaIOCaseStudy() {
                     ].map((p) => (
                       <div key={p.code} className="mb-5">
                         <div className="flex items-baseline gap-2 mb-1">
-                          <span style={{ fontFamily: MONO, fontSize: 9, color: "#dc2626", background: "rgba(220,38,38,0.07)", padding: "2px 6px", borderRadius: 4 }}>{p.code}</span>
+                          <span style={{ fontFamily: MONO, fontSize: 9, color: "var(--cs-red)", background: "rgba(220,38,38,0.07)", padding: "2px 6px", borderRadius: 4 }}>{p.code}</span>
                           <span style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR }}>{p.title}</span>
                         </div>
                         <p style={{ fontSize: 13, color: FADED, lineHeight: 1.65 }}>{p.body}</p>
@@ -861,13 +861,13 @@ export default function GeneaIOCaseStudy() {
             {/* ── Add Automation Drawer ── */}
             <FadeUp delay={0.1}>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-                <div className="px-6 py-4" style={{ borderBottom: `1px solid rgba(50,64,79,0.06)`, background: "rgba(50,64,79,0.02)" }}>
+                <div className="px-6 py-4" style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)`, background: "rgba(var(--cs-ink-rgb),0.02)" }}>
                   <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", marginBottom: 3 }}>Screen 02</p>
                   <p style={{ fontSize: 15, fontWeight: 500, color: BODY_COLOR }}>Add Automation Drawer</p>
                   <p style={{ fontSize: 13, color: FADED, marginTop: 2 }}>From a flat, unconstrained form to a structured two-column progressive-disclosure drawer.</p>
                 </div>
                 <div className="grid md:grid-cols-2">
-                  <div className="p-6" style={{ borderRight: `1px solid rgba(50,64,79,0.06)` }}>
+                  <div className="p-6" style={{ borderRight: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}>
                     <div className="flex items-center gap-2 mb-5">
                       <span className="w-2 h-2 rounded-full" style={{ background: "#dc2626" }} />
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>Before</p>
@@ -879,7 +879,7 @@ export default function GeneaIOCaseStudy() {
                     ].map((p) => (
                       <div key={p.code} className="mb-5">
                         <div className="flex items-baseline gap-2 mb-1">
-                          <span style={{ fontFamily: MONO, fontSize: 9, color: "#dc2626", background: "rgba(220,38,38,0.07)", padding: "2px 6px", borderRadius: 4 }}>{p.code}</span>
+                          <span style={{ fontFamily: MONO, fontSize: 9, color: "var(--cs-red)", background: "rgba(220,38,38,0.07)", padding: "2px 6px", borderRadius: 4 }}>{p.code}</span>
                           <span style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR }}>{p.title}</span>
                         </div>
                         <p style={{ fontSize: 13, color: FADED, lineHeight: 1.65 }}>{p.body}</p>
@@ -930,8 +930,8 @@ export default function GeneaIOCaseStudy() {
                 <FadeUp key={f.t} delay={i * 0.06}>
                   <motion.div
                     className="grid md:grid-cols-[200px_1fr] gap-6 py-5 cursor-default"
-                    style={{ borderBottom: `1px solid rgba(50,64,79,0.06)` }}
-                    whileHover={{ paddingLeft: 6, background: "rgba(50,64,79,0.015)" }}
+                    style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                    whileHover={{ paddingLeft: 6, background: "rgba(var(--cs-ink-rgb),0.015)" }}
                     transition={{ duration: 0.2 }}
                   >
                     <div>
@@ -966,8 +966,8 @@ export default function GeneaIOCaseStudy() {
                 <FadeUp key={r.n} delay={i * 0.06}>
                   <motion.div
                     className="grid md:grid-cols-[48px_1fr] gap-4 py-7 cursor-default"
-                    style={{ borderBottom: `1px solid rgba(50,64,79,0.06)` }}
-                    whileHover={{ background: "rgba(50,64,79,0.015)", paddingLeft: 4 }}
+                    style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.015)", paddingLeft: 4 }}
                     transition={{ duration: 0.2 }}
                   >
                     <p style={{ fontFamily: MONO, fontSize: 13, color: FADED }}>{r.n}</p>
@@ -984,8 +984,8 @@ export default function GeneaIOCaseStudy() {
             <FadeUp delay={0.1}>
               <motion.div
                 className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 rounded-xl"
-                style={{ background: "#f3f4f6" }}
-                whileHover={{ background: "#eceef2" }}
+                style={{ background: "#f3f4f6", ["--cs-ink-rgb" as string]: "50,64,79" }}
+                whileHover={{ background: "#eceef2", ["--cs-ink-rgb" as string]: "50,64,79" }}
                 transition={{ duration: 0.2 }}
               >
                 <div>

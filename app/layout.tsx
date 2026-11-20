@@ -66,10 +66,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bdoGrotesk.variable} ${inter.variable} ${ibmPlexMono.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${bdoGrotesk.variable} ${inter.variable} ${ibmPlexMono.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Runs before first paint: resolves the saved preference (default
+            System) to light or dark, so the page never flashes the wrong theme. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=localStorage.getItem("theme");if(p!=="light"&&p!=="dark")p="system";var d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();`,
+          }}
+        />
+      </head>
       {/* suppressHydrationWarning: browser extensions (e.g. Grammarly) inject body
           attributes before hydration; only attribute-level mismatches are suppressed */}
-      <body className="h-full overflow-x-hidden" style={{ background: "#f5f5f7" }} suppressHydrationWarning>
+      <body className="h-full overflow-x-hidden" style={{ background: "var(--bg)" }} suppressHydrationWarning>
 
         {/* Who this site is about, in a form search engines read directly */}
         <script

@@ -18,23 +18,23 @@ export default function NextProject() {
   const prev = visibleProjects[(i - 1 + visibleProjects.length) % visibleProjects.length];
 
   return (
-    <nav aria-label="More case studies" className="px-5 md:px-[42px] pb-20" style={{ background: "#f5f5f7" }}>
-      <div className="flex items-center justify-between gap-4 py-5" style={{ borderTop: "1px solid rgba(24,22,23,0.08)", borderBottom: "1px solid rgba(24,22,23,0.08)" }}>
+    <nav aria-label="More case studies" className="px-5 md:px-[42px] pb-20" style={{ background: "var(--page)" }}>
+      <div className="flex items-center justify-between gap-4 py-5" style={{ borderTop: "1px solid rgba(var(--ink-rgb),0.08)", borderBottom: "1px solid rgba(var(--ink-rgb),0.08)" }}>
         <Link href="/work" className="contact-btn" style={{ minHeight: 36, padding: "8px 14px" }}>← All work</Link>
-        <Link href={prev.slug} className="hover-underline" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "#606060", padding: "10px 0" }}>
+        <Link href={prev.slug} className="hover-underline" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--ink-2)", padding: "10px 0" }}>
           Previous
         </Link>
       </div>
 
       <Link href={next.slug} className="group block pt-10 md:pt-14">
-        <p style={{ margin: "0 0 14px", fontFamily: MONO, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "#606060" }}>
+        <p style={{ margin: "0 0 14px", fontFamily: MONO, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--ink-2)" }}>
           Next case study
         </p>
-        <p className="u-mark" style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(1.7rem, 4.6vw, 3.5rem)", fontWeight: 300, lineHeight: 1.08, letterSpacing: "-0.03em", color: "#181617", maxWidth: "20ch", textDecorationColor: "transparent" }}>
+        <p className="u-mark" style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(1.7rem, 4.6vw, 3.5rem)", fontWeight: 300, lineHeight: 1.08, letterSpacing: "-0.03em", color: "var(--ink)", maxWidth: "20ch", textDecorationColor: "transparent" }}>
           {next.title} <span aria-hidden="true">→</span>
         </p>
-        <p style={{ margin: "16px 0 0", fontFamily: DISPLAY, fontSize: 15, color: "#606060" }}>
-          {next.metric && <span data-metric style={{ color: "#181617", fontWeight: 600 }}>{next.metric} · </span>}
+        <p style={{ margin: "16px 0 0", fontFamily: DISPLAY, fontSize: 15, color: "var(--ink-2)" }}>
+          {next.metric && <span data-metric style={{ color: "var(--ink)", fontWeight: 600 }}>{next.metric} · </span>}
           {next.subtitle} · {next.year}
         </p>
       </Link>

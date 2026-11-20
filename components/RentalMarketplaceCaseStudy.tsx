@@ -21,9 +21,9 @@ const NAV_SECTIONS = [
 
 const BRAND      = "#0d1b4b";
 const ACCENT     = "#e84c3d";
-const BODY_COLOR = "#1a2535";
-const FADED      = "rgba(26,37,53,0.55)";
-const BORDER     = "rgba(26,37,53,0.10)";
+const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
+const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
+const BORDER     = "rgba(var(--cs-ink-rgb),0.10)";
 const SERIF      = "Georgia,'Times New Roman',serif";
 const MONO       = "var(--font-geist-mono),monospace";
 
@@ -34,12 +34,12 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(26,37,53,0.35)",
+          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
         </p>
-        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(26,37,53,0.12)" }}>
+        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(var(--cs-ink-rgb),0.12)" }}>
           {NAV_SECTIONS.map((s) => (
             <button
               key={s.id}
@@ -50,7 +50,7 @@ function Sidebar({ active }: { active: string }) {
               style={{
                 fontSize: 13,
                 fontWeight: active === s.id ? 500 : 400,
-                color: active === s.id ? BODY_COLOR : "rgba(26,37,53,0.38)",
+                color: active === s.id ? BODY_COLOR : "rgba(var(--cs-ink-rgb),var(--cs-faded))",
                 background: "transparent",
                 border: "none",
                 borderLeft: active === s.id ? `2px solid ${ACCENT}` : "2px solid transparent",
@@ -143,7 +143,7 @@ function HoverCard({ children, className = "" }: { children: React.ReactNode; cl
   return (
     <motion.div
       className={className}
-      whileHover={{ y: -3, boxShadow: "0 8px 28px rgba(26,37,53,0.10)" }}
+      whileHover={{ y: -3, boxShadow: "0 8px 28px rgba(var(--cs-ink-rgb),0.10)" }}
       transition={{ duration: 0.2, ease: "easeOut" }}
     >
       {children}
@@ -167,10 +167,10 @@ function BrowserFrame({ children, url = "workorbits.com", title = "" }: { childr
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Browser chrome */}
-      <div style={{ height: 32, background: "#f1f3f4", borderBottom: "1px solid #dadce0", display: "flex", alignItems: "center", gap: 8, padding: "0 10px", flexShrink: 0 }}>
+      <div style={{ height: 32, background: "#f1f3f4", ["--cs-ink-rgb" as string]: "26,37,53", borderBottom: "1px solid #dadce0", display: "flex", alignItems: "center", gap: 8, padding: "0 10px", flexShrink: 0 }}>
         <div style={{ display: "flex", gap: 4 }}>
-          <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#ff5f57" }} />
-          <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#febc2e" }} />
+          <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#ff5f57", ["--cs-ink-rgb" as string]: "26,37,53" }} />
+          <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#febc2e", ["--cs-ink-rgb" as string]: "26,37,53" }} />
           <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#28c840" }} />
         </div>
         <div style={{ flex: 1, height: 20, background: "white", borderRadius: 4, border: "1px solid #dadce0", display: "flex", alignItems: "center", gap: 5, padding: "0 8px", fontSize: 9, color: "#5f6368" }}>
@@ -341,15 +341,15 @@ const SCREENS = [
     decision: "One design system across two distinct brands over separate per-product libraries. The tradeoff was harder to differentiate brand voice per product, but the consistency and speed gains were critical for a solo designer shipping across four surfaces simultaneously.",
     screen: (
       <BrowserFrame url="figma.com" title="Workorbits Design System">
-        <div style={{ background: "#e8e9eb", display: "flex", minHeight: 380 }}>
+        <div style={{ background: "#e8e9eb", ["--cs-ink-rgb" as string]: "26,37,53", display: "flex", minHeight: 380 }}>
 
           {/* ── Left sidebar (Figma layers-panel style) ── */}
-          <div style={{ width: 128, background: "#fafafa", borderRight: "1px solid #e4e4e4", flexShrink: 0, display: "flex", flexDirection: "column" }}>
+          <div style={{ width: 128, background: "#fafafa", ["--cs-ink-rgb" as string]: "26,37,53", borderRight: "1px solid #e4e4e4", flexShrink: 0, display: "flex", flexDirection: "column" }}>
             {/* "Thumbnail" header */}
-            <div style={{ padding: "7px 10px", background: "#f0f0f0", borderBottom: "1px solid #e4e4e4" }}>
+            <div style={{ padding: "7px 10px", background: "#f0f0f0", ["--cs-ink-rgb" as string]: "26,37,53", borderBottom: "1px solid #e4e4e4" }}>
               <span style={{ fontSize: 8.5, fontWeight: 600, color: "#333" }}>Thumbnail</span>
             </div>
-            <div style={{ height: "0.5px", background: "#e4e4e4", margin: "6px 10px" }} />
+            <div style={{ height: "0.5px", background: "#e4e4e4", ["--cs-ink-rgb" as string]: "26,37,53", margin: "6px 10px" }} />
             {/* Foundations */}
             <div style={{ padding: "2px 10px 4px" }}>
               <span style={{ fontSize: 8, fontWeight: 600, color: "#555" }}>Foundations</span>
@@ -357,7 +357,7 @@ const SCREENS = [
             {["Colors", "Typography", "Logos", "Icons", "Shadows and blurs", "Spacing and containers", "Layout Grids", "Illustration and Vector", "Prototype"].map(item => (
               <div key={item} style={{ padding: "3px 18px", fontSize: 7.5, color: "#666" }}>{item}</div>
             ))}
-            <div style={{ height: "0.5px", background: "#e4e4e4", margin: "6px 10px" }} />
+            <div style={{ height: "0.5px", background: "#e4e4e4", ["--cs-ink-rgb" as string]: "26,37,53", margin: "6px 10px" }} />
             {/* Components */}
             <div style={{ padding: "2px 10px 4px" }}>
               <span style={{ fontSize: 8, fontWeight: 600, color: "#555" }}>Components</span>
@@ -413,7 +413,7 @@ const SCREENS = [
                 <p style={{ fontSize: 7.5, color: "#999", marginBottom: 10 }}>Buttons communicate actions that users can take.</p>
 
                 {/* Button matrix */}
-                <div style={{ background: "#f6f7f8", borderRadius: 5, border: "1.5px dashed #d4d6dc", padding: "8px 10px" }}>
+                <div style={{ background: "#f6f7f8", ["--cs-ink-rgb" as string]: "26,37,53", borderRadius: 5, border: "1.5px dashed #d4d6dc", padding: "8px 10px" }}>
                   {/* Column headers */}
                   <div style={{ display: "grid", gridTemplateColumns: "52px 1fr 1fr 1fr 1fr", marginBottom: 6 }}>
                     <div />
@@ -546,7 +546,7 @@ export default function RentalMarketplaceCaseStudy() {
   }, []);
 
   return (
-    <div style={{ background: "#ffffff", minHeight: "100vh" }}>
+    <div className="cs-root" style={{ background: "var(--cs-bg)", minHeight: "100vh", ["--cs-ink-l" as string]: "26,37,53" }}>
 
       <div className="px-6 md:px-10 pt-8">
       <div className="flex gap-10 xl:gap-16">
@@ -673,7 +673,7 @@ export default function RentalMarketplaceCaseStudy() {
                   { role: "Mobile App + DS",     desc: "Native client app for workers to accept bookings and clock in via GPS. Backed by a shared design system enabling consistent UI across all surfaces." },
                 ].map((r) => (
                   <HoverCard key={r.role}>
-                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(26,37,53,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", marginBottom: 6 }}>{r.role}</p>
                       <p style={{ fontSize: 13, color: BODY_COLOR, lineHeight: 1.55 }}>{r.desc}</p>
                     </div>
@@ -708,8 +708,8 @@ export default function RentalMarketplaceCaseStudy() {
                   <FadeUp delay={i * 0.05}>
                     <motion.div
                       className="p-5 rounded-lg h-full cursor-default"
-                      style={{ background: "rgba(26,37,53,0.03)", border: `1px solid ${BORDER}` }}
-                      whileHover={{ background: "rgba(26,37,53,0.05)" }}
+                      style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
+                      whileHover={{ background: "rgba(var(--cs-ink-rgb),0.05)" }}
                       transition={{ duration: 0.15 }}
                     >
                       <p style={{ fontFamily: MONO, fontSize: 10, color: FADED, marginBottom: 6 }}>{p.n}</p>
@@ -742,7 +742,7 @@ export default function RentalMarketplaceCaseStudy() {
                 <HoverCard key={s.n}>
                   <motion.div
                     className="p-5 rounded-lg h-full cursor-default"
-                    style={{ background: "rgba(26,37,53,0.03)", border: `1px solid ${BORDER}` }}
+                    style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-5%" }}
@@ -778,7 +778,7 @@ export default function RentalMarketplaceCaseStudy() {
             </FadeUp>
 
             <FadeUp delay={0.1}>
-              <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(26,37,53,0.03)", border: `1px solid ${BORDER}` }}>
+              <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                 <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>Research at a glance</p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
                   {[
@@ -809,7 +809,7 @@ export default function RentalMarketplaceCaseStudy() {
               ].map((q, i) => (
                 <HoverCard key={i}>
                   <FadeUp delay={i * 0.07}>
-                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(26,37,53,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, marginBottom: 8, textTransform: "uppercase" }}>HMW 0{i + 1}</p>
                       <p style={{ fontSize: 14, color: BODY_COLOR, lineHeight: 1.55 }}>{q}</p>
                     </div>
@@ -822,7 +822,7 @@ export default function RentalMarketplaceCaseStudy() {
             <FadeUp delay={0.1}>
               <SectionLabel>Key Research Signals</SectionLabel>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-                <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(26,37,53,0.03)", borderBottom: `1px solid ${BORDER}` }}>
+                <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["User Type","Finding","Priority"].map(h => (
                     <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
                   ))}
@@ -836,8 +836,8 @@ export default function RentalMarketplaceCaseStudy() {
                   <motion.div
                     key={c.type}
                     className="grid grid-cols-1 md:grid-cols-[180px_1fr_120px] gap-2 items-start px-5 py-4 cursor-default"
-                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(26,37,53,0.05)` : "none" }}
-                    whileHover={{ background: "rgba(26,37,53,0.02)" }}
+                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(var(--cs-ink-rgb),0.05)` : "none" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.02)" }}
                     transition={{ duration: 0.15 }}
                   >
                     <p style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR }}>{c.type}</p>
@@ -884,8 +884,8 @@ export default function RentalMarketplaceCaseStudy() {
                   <FadeUp delay={i * 0.07}>
                     <motion.div
                       className="p-6 rounded-xl cursor-default"
-                      style={{ background: "rgba(26,37,53,0.03)", border: `1px solid ${BORDER}` }}
-                      whileHover={{ background: "rgba(26,37,53,0.05)" }}
+                      style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
+                      whileHover={{ background: "rgba(var(--cs-ink-rgb),0.05)" }}
                       transition={{ duration: 0.15 }}
                     >
                       <div className="flex items-center justify-between mb-3">
@@ -925,11 +925,11 @@ export default function RentalMarketplaceCaseStudy() {
                       fontSize: 13,
                       fontWeight: activeScreen === i ? 500 : 400,
                       color: activeScreen === i ? BODY_COLOR : FADED,
-                      background: activeScreen === i ? "rgba(26,37,53,0.06)" : "transparent",
+                      background: activeScreen === i ? "rgba(var(--cs-ink-rgb),0.06)" : "transparent",
                       borderRight: i < SCREENS.length - 1 ? `1px solid ${BORDER}` : "none",
                       border: "none",
                     }}
-                    whileHover={{ background: "rgba(26,37,53,0.04)" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.04)" }}
                     transition={{ duration: 0.15 }}
                   >
                     {s.label}
@@ -950,7 +950,7 @@ export default function RentalMarketplaceCaseStudy() {
                   {SCREENS[activeScreen].num} — {SCREENS[activeScreen].label} · {SCREENS[activeScreen].subtitle}
                 </p>
 
-                <div className="flex justify-center py-8 rounded-xl" style={{ background: "rgba(26,37,53,0.03)", border: `1px solid ${BORDER}` }}>
+                <div className="flex justify-center py-8 rounded-xl" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                   {SCREENS[activeScreen].screen}
                 </div>
 
@@ -991,11 +991,11 @@ export default function RentalMarketplaceCaseStudy() {
                       fontSize: 13,
                       fontWeight: activeBa === i ? 500 : 400,
                       color: activeBa === i ? BODY_COLOR : FADED,
-                      background: activeBa === i ? "rgba(26,37,53,0.06)" : "transparent",
+                      background: activeBa === i ? "rgba(var(--cs-ink-rgb),0.06)" : "transparent",
                       borderRight: i < BEFORE_AFTER.length - 1 ? `1px solid ${BORDER}` : "none",
                       border: "none",
                     }}
-                    whileHover={{ background: "rgba(26,37,53,0.04)" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.04)" }}
                     transition={{ duration: 0.15 }}
                   >
                     {s.label}
@@ -1014,7 +1014,7 @@ export default function RentalMarketplaceCaseStudy() {
               >
                 <div className="grid md:grid-cols-2 gap-4 mb-10">
                   {BEFORE_AFTER[activeBa].headers.map((h, i) => (
-                    <div key={h} className="p-6 rounded-xl" style={{ background: i === 0 ? "rgba(26,37,53,0.04)" : "rgba(13,27,75,0.04)", border: i === 0 ? `1px solid ${BORDER}` : `1px solid rgba(13,27,75,0.12)` }}>
+                    <div key={h} className="p-6 rounded-xl" style={{ background: i === 0 ? "rgba(var(--cs-ink-rgb),0.04)" : "rgba(13,27,75,0.04)", border: i === 0 ? `1px solid ${BORDER}` : `1px solid rgba(13,27,75,0.12)` }}>
                       <p style={{ fontFamily: MONO, fontSize: 11, color: i === 0 ? FADED : BRAND, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>{h}</p>
                       <p style={{ fontSize: 14, color: i === 0 ? FADED : BODY_COLOR, lineHeight: 1.65 }}>
                         {i === 0 ? BEFORE_AFTER[activeBa].before : BEFORE_AFTER[activeBa].after}
@@ -1028,7 +1028,7 @@ export default function RentalMarketplaceCaseStudy() {
             {/* Summary comparison table */}
             <FadeUp delay={0.1}>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-                <div className="grid md:grid-cols-[1fr_1fr_1fr] px-5 py-3" style={{ background: "rgba(26,37,53,0.03)", borderBottom: `1px solid ${BORDER}` }}>
+                <div className="grid md:grid-cols-[1fr_1fr_1fr] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Dimension", "Before — Offline & Manual", "After — Workorbits"].map(h => (
                     <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
                   ))}
@@ -1044,8 +1044,8 @@ export default function RentalMarketplaceCaseStudy() {
                   <motion.div
                     key={row.dim}
                     className="grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr] gap-2 items-start px-5 py-3.5 cursor-default"
-                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(26,37,53,0.05)` : "none" }}
-                    whileHover={{ background: "rgba(26,37,53,0.02)" }}
+                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(var(--cs-ink-rgb),0.05)` : "none" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.02)" }}
                     transition={{ duration: 0.15 }}
                   >
                     <p style={{ fontFamily: MONO, fontSize: 11, color: FADED }}>{row.dim}</p>
@@ -1076,7 +1076,7 @@ export default function RentalMarketplaceCaseStudy() {
               ].map((f, i) => (
                 <HoverCard key={f.n}>
                   <FadeUp delay={i * 0.06}>
-                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(26,37,53,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontFamily: MONO, fontSize: 10, color: FADED, marginBottom: 6 }}>{f.n}</p>
                       <p style={{ fontSize: 14, fontWeight: 500, color: BODY_COLOR, marginBottom: 6, lineHeight: 1.35 }}>{f.t}</p>
                       <p style={{ fontSize: 13, color: FADED, lineHeight: 1.55 }}>{f.d}</p>
@@ -1121,18 +1121,18 @@ export default function RentalMarketplaceCaseStudy() {
                 <FadeUp key={t.decision} delay={i * 0.05}>
                   <motion.div
                     className="py-6 cursor-default"
-                    style={{ borderBottom: `1px solid rgba(26,37,53,0.06)` }}
-                    whileHover={{ background: "rgba(26,37,53,0.012)", paddingLeft: 6 }}
+                    style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.012)", paddingLeft: 6 }}
                     transition={{ duration: 0.2 }}
                   >
                     <div className="grid md:grid-cols-[1fr_160px_160px] gap-4 mb-3 items-start">
                       <p style={{ fontSize: 15, fontWeight: 500, color: BODY_COLOR, lineHeight: 1.35 }}>{t.decision}</p>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "#16a34a", letterSpacing: "0.06em" }}>Chose</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "0.06em" }}>Chose</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.chose}</p>
                       </div>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "#dc2626", letterSpacing: "0.06em" }}>Traded off</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "0.06em" }}>Traded off</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.traded}</p>
                       </div>
                     </div>
@@ -1154,8 +1154,8 @@ export default function RentalMarketplaceCaseStudy() {
               <FadeUp>
                 <motion.div
                   className="grid md:grid-cols-[48px_1fr] gap-4 py-7 cursor-default"
-                  style={{ borderBottom: `1px solid rgba(26,37,53,0.06)` }}
-                  whileHover={{ background: "rgba(26,37,53,0.015)", paddingLeft: 4 }}
+                  style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                  whileHover={{ background: "rgba(var(--cs-ink-rgb),0.015)", paddingLeft: 4 }}
                   transition={{ duration: 0.2 }}
                 >
                   <p style={{ fontFamily: MONO, fontSize: 13, color: FADED }}>01</p>
@@ -1171,8 +1171,8 @@ export default function RentalMarketplaceCaseStudy() {
               <FadeUp delay={0.06}>
                 <motion.div
                   className="grid md:grid-cols-[48px_1fr] gap-4 py-7 cursor-default"
-                  style={{ borderBottom: `1px solid rgba(26,37,53,0.06)` }}
-                  whileHover={{ background: "rgba(26,37,53,0.015)", paddingLeft: 4 }}
+                  style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                  whileHover={{ background: "rgba(var(--cs-ink-rgb),0.015)", paddingLeft: 4 }}
                   transition={{ duration: 0.2 }}
                 >
                   <p style={{ fontFamily: MONO, fontSize: 13, color: FADED }}>02</p>
@@ -1188,8 +1188,8 @@ export default function RentalMarketplaceCaseStudy() {
               <FadeUp delay={0.09}>
                 <motion.div
                   className="grid md:grid-cols-[48px_1fr] gap-4 py-7 cursor-default"
-                  style={{ borderBottom: `1px solid rgba(26,37,53,0.06)` }}
-                  whileHover={{ background: "rgba(26,37,53,0.015)", paddingLeft: 4 }}
+                  style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                  whileHover={{ background: "rgba(var(--cs-ink-rgb),0.015)", paddingLeft: 4 }}
                   transition={{ duration: 0.2 }}
                 >
                   <p style={{ fontFamily: MONO, fontSize: 13, color: FADED }}>03</p>
@@ -1205,8 +1205,8 @@ export default function RentalMarketplaceCaseStudy() {
               <FadeUp delay={0.12}>
                 <motion.div
                   className="grid md:grid-cols-[48px_1fr] gap-4 py-7 cursor-default"
-                  style={{ borderBottom: `1px solid rgba(26,37,53,0.06)` }}
-                  whileHover={{ background: "rgba(26,37,53,0.015)", paddingLeft: 4 }}
+                  style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                  whileHover={{ background: "rgba(var(--cs-ink-rgb),0.015)", paddingLeft: 4 }}
                   transition={{ duration: 0.2 }}
                 >
                   <p style={{ fontFamily: MONO, fontSize: 13, color: FADED }}>04</p>
@@ -1224,8 +1224,8 @@ export default function RentalMarketplaceCaseStudy() {
             <FadeUp delay={0.1}>
               <motion.div
                 className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 rounded-xl"
-                style={{ background: "#f3f4f6" }}
-                whileHover={{ background: "#eceef2" }}
+                style={{ background: "#f3f4f6", ["--cs-ink-rgb" as string]: "26,37,53" }}
+                whileHover={{ background: "#eceef2", ["--cs-ink-rgb" as string]: "26,37,53" }}
                 transition={{ duration: 0.2 }}
               >
                 <div>

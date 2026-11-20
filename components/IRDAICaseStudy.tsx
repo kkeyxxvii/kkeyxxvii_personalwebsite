@@ -19,9 +19,9 @@ const NAV_SECTIONS = [
   { id: "reflection",  label: "Reflection"       },
 ];
 
-const BODY_COLOR = "#1e2d3d";
-const FADED      = "rgba(30,45,61,0.55)";
-const BORDER     = "rgba(30,45,61,0.1)";
+const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
+const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
+const BORDER     = "rgba(var(--cs-ink-rgb),0.1)";
 const SERIF      = "Georgia,'Times New Roman',serif";
 const MONO       = "var(--font-geist-mono),monospace";
 const BRAND      = "#0d3880";   // IRDAI navy blue
@@ -34,12 +34,12 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(30,45,61,0.35)",
+          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
         </p>
-        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(30,45,61,0.12)" }}>
+        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(var(--cs-ink-rgb),0.12)" }}>
           {NAV_SECTIONS.map((s) => (
             <button
               key={s.id}
@@ -50,7 +50,7 @@ function Sidebar({ active }: { active: string }) {
               style={{
                 fontSize: 13,
                 fontWeight: active === s.id ? 500 : 400,
-                color: active === s.id ? BODY_COLOR : "rgba(30,45,61,0.38)",
+                color: active === s.id ? BODY_COLOR : "rgba(var(--cs-ink-rgb),var(--cs-faded))",
                 background: "transparent",
                 border: "none",
                 borderLeft: active === s.id ? "2px solid #FF2929" : "2px solid transparent",
@@ -143,7 +143,7 @@ function HoverCard({ children, className = "" }: { children: React.ReactNode; cl
   return (
     <motion.div
       className={className}
-      whileHover={{ y: -3, boxShadow: "0 8px 28px rgba(30,45,61,0.10)" }}
+      whileHover={{ y: -3, boxShadow: "0 8px 28px rgba(var(--cs-ink-rgb),0.10)" }}
       transition={{ duration: 0.2, ease: "easeOut" }}
     >
       {children}
@@ -159,7 +159,7 @@ function BrowserFrame({ children, url = "irdai.gov.in", title = "" }: { children
       style={{
         maxWidth: 580,
         borderRadius: 10,
-        border: "1px solid rgba(30,45,61,0.12)",
+        border: "1px solid rgba(var(--cs-ink-rgb),0.12)",
         boxShadow: "0 16px 48px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.08)",
         background: "white",
       }}
@@ -169,10 +169,10 @@ function BrowserFrame({ children, url = "irdai.gov.in", title = "" }: { children
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Browser chrome */}
-      <div style={{ height: 32, background: "#f1f3f4", borderBottom: "1px solid #dadce0", display: "flex", alignItems: "center", gap: 8, padding: "0 10px", flexShrink: 0 }}>
+      <div style={{ height: 32, background: "#f1f3f4", ["--cs-ink-rgb" as string]: "30,45,61", borderBottom: "1px solid #dadce0", display: "flex", alignItems: "center", gap: 8, padding: "0 10px", flexShrink: 0 }}>
         <div style={{ display: "flex", gap: 4 }}>
-          <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#ff5f57" }} />
-          <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#febc2e" }} />
+          <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#ff5f57", ["--cs-ink-rgb" as string]: "30,45,61" }} />
+          <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#febc2e", ["--cs-ink-rgb" as string]: "30,45,61" }} />
           <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#28c840" }} />
         </div>
         <div style={{ flex: 1, height: 20, background: "white", borderRadius: 4, border: "1px solid #dadce0", display: "flex", alignItems: "center", gap: 5, padding: "0 8px", fontSize: 9, color: "#5f6368" }}>
@@ -271,7 +271,7 @@ export default function IRDAICaseStudy() {
   }, []);
 
   return (
-    <div style={{ background: "#ffffff", minHeight: "100vh" }}>
+    <div className="cs-root" style={{ background: "var(--cs-bg)", minHeight: "100vh", ["--cs-ink-l" as string]: "30,45,61" }}>
 
       <div className="px-6 md:px-10 pt-8">
       <div className="flex gap-10 xl:gap-16">
@@ -398,7 +398,7 @@ export default function IRDAICaseStudy() {
                   { role: "IRDAI Staff",     desc: "Internal teams publishing circulars, managing consumer grievances, and maintaining the site. The redesign included a content management guide and HTML circular templates to support their workflow." },
                 ].map((r) => (
                   <HoverCard key={r.role}>
-                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(30,45,61,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", marginBottom: 6 }}>{r.role}</p>
                       <p style={{ fontSize: 13, color: BODY_COLOR, lineHeight: 1.55 }}>{r.desc}</p>
                     </div>
@@ -433,8 +433,8 @@ export default function IRDAICaseStudy() {
                   <FadeUp delay={i * 0.05}>
                     <motion.div
                       className="p-5 rounded-lg h-full cursor-default"
-                      style={{ background: "rgba(30,45,61,0.03)", border: `1px solid ${BORDER}` }}
-                      whileHover={{ background: "rgba(30,45,61,0.05)" }}
+                      style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
+                      whileHover={{ background: "rgba(var(--cs-ink-rgb),0.05)" }}
                       transition={{ duration: 0.15 }}
                     >
                       <p style={{ fontFamily: MONO, fontSize: 10, color: FADED, marginBottom: 6 }}>{p.n}</p>
@@ -486,7 +486,7 @@ export default function IRDAICaseStudy() {
                 <HoverCard key={s.n}>
                   <motion.div
                     className="p-5 rounded-lg h-full cursor-default"
-                    style={{ background: "rgba(30,45,61,0.03)", border: `1px solid ${BORDER}` }}
+                    style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-5%" }}
@@ -494,7 +494,7 @@ export default function IRDAICaseStudy() {
                   >
                     <div className="flex items-center justify-between mb-3">
                       <p style={{ fontFamily: MONO, fontSize: 10, color: FADED }}>{s.n}</p>
-                      <span className="px-2 py-0.5 rounded" style={{ fontFamily: MONO, fontSize: 9, color: FADED, background: "rgba(30,45,61,0.05)" }}>{s.dates}</span>
+                      <span className="px-2 py-0.5 rounded" style={{ fontFamily: MONO, fontSize: 9, color: FADED, background: "rgba(var(--cs-ink-rgb),0.05)" }}>{s.dates}</span>
                     </div>
                     <p style={{ fontSize: 14, fontWeight: 500, color: BODY_COLOR, lineHeight: 1.3, marginBottom: 8 }}>{s.t}</p>
                     <p style={{ fontSize: 12, color: FADED, lineHeight: 1.55 }}>{s.d}</p>
@@ -515,7 +515,7 @@ export default function IRDAICaseStudy() {
             </FadeUp>
 
             <FadeUp delay={0.08}>
-              <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(30,45,61,0.03)", border: `1px solid ${BORDER}` }}>
+              <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                 <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>Research at a glance</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                   {[
@@ -546,7 +546,7 @@ export default function IRDAICaseStudy() {
               ].map((q, i) => (
                 <HoverCard key={i}>
                   <FadeUp delay={i * 0.07}>
-                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(30,45,61,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, marginBottom: 8, textTransform: "uppercase" }}>HMW 0{i + 1}</p>
                       <p style={{ fontSize: 14, color: BODY_COLOR, lineHeight: 1.55 }}>{q}</p>
                     </div>
@@ -559,7 +559,7 @@ export default function IRDAICaseStudy() {
             <FadeUp delay={0.1}>
               <SectionLabel>Key Research Signals</SectionLabel>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-                <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(30,45,61,0.03)", borderBottom: `1px solid ${BORDER}` }}>
+                <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["User Type","Finding","Priority"].map(h => (
                     <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
                   ))}
@@ -573,8 +573,8 @@ export default function IRDAICaseStudy() {
                   <motion.div
                     key={c.type}
                     className="grid grid-cols-1 md:grid-cols-[180px_1fr_120px] gap-2 items-start px-5 py-4 cursor-default"
-                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(30,45,61,0.05)` : "none" }}
-                    whileHover={{ background: "rgba(30,45,61,0.02)" }}
+                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(var(--cs-ink-rgb),0.05)` : "none" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.02)" }}
                     transition={{ duration: 0.15 }}
                   >
                     <p style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR }}>{c.type}</p>
@@ -621,13 +621,13 @@ export default function IRDAICaseStudy() {
                   <FadeUp delay={i * 0.07}>
                     <motion.div
                       className="p-6 rounded-xl cursor-default"
-                      style={{ background: "rgba(30,45,61,0.03)", border: `1px solid ${BORDER}` }}
-                      whileHover={{ background: "rgba(30,45,61,0.05)" }}
+                      style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
+                      whileHover={{ background: "rgba(var(--cs-ink-rgb),0.05)" }}
                       transition={{ duration: 0.15 }}
                     >
                       <div className="flex items-center justify-between mb-3">
                         <p style={{ fontSize: 14, fontWeight: 600, color: BODY_COLOR }}>{v.v}</p>
-                        <span className="px-2 py-0.5 rounded" style={{ fontFamily: MONO, fontSize: 9, color: FADED, background: "rgba(30,45,61,0.05)" }}>{v.date}</span>
+                        <span className="px-2 py-0.5 rounded" style={{ fontFamily: MONO, fontSize: 9, color: FADED, background: "rgba(var(--cs-ink-rgb),0.05)" }}>{v.date}</span>
                       </div>
                       <p style={{ fontSize: 13, color: FADED, lineHeight: 1.65, marginBottom: 10 }}>{v.desc}</p>
                       <div className="flex items-center gap-2">
@@ -662,11 +662,11 @@ export default function IRDAICaseStudy() {
                       fontSize: 13,
                       fontWeight: activeScreen === i ? 500 : 400,
                       color: activeScreen === i ? BODY_COLOR : FADED,
-                      background: activeScreen === i ? "rgba(30,45,61,0.06)" : "transparent",
+                      background: activeScreen === i ? "rgba(var(--cs-ink-rgb),0.06)" : "transparent",
                       borderRight: i < SCREENS.length - 1 ? `1px solid ${BORDER}` : "none",
                       border: "none",
                     }}
-                    whileHover={{ background: "rgba(30,45,61,0.04)" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.04)" }}
                     transition={{ duration: 0.15 }}
                   >
                     {s.label}
@@ -687,7 +687,7 @@ export default function IRDAICaseStudy() {
                   {SCREENS[activeScreen].num} — {SCREENS[activeScreen].label} · {SCREENS[activeScreen].subtitle}
                 </p>
 
-                <div className="flex justify-center py-8 rounded-xl" style={{ background: "rgba(30,45,61,0.03)", border: `1px solid ${BORDER}` }}>
+                <div className="flex justify-center py-8 rounded-xl" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                   {SCREENS[activeScreen].screen}
                 </div>
 
@@ -719,7 +719,7 @@ export default function IRDAICaseStudy() {
 
             <FadeUp delay={0.08}>
               <div className="rounded-xl overflow-hidden mb-8" style={{ border: `1px solid ${BORDER}` }}>
-                <div className="grid md:grid-cols-[1fr_1fr_1fr] px-5 py-3" style={{ background: "rgba(30,45,61,0.03)", borderBottom: `1px solid ${BORDER}` }}>
+                <div className="grid md:grid-cols-[1fr_1fr_1fr] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Dimension","Before — 2008 Site","After — 2021 Redesign"].map(h => (
                     <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
                   ))}
@@ -737,8 +737,8 @@ export default function IRDAICaseStudy() {
                   <motion.div
                     key={row.dim}
                     className="grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr] gap-2 items-start px-5 py-3.5 cursor-default"
-                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(30,45,61,0.05)` : "none" }}
-                    whileHover={{ background: "rgba(30,45,61,0.02)" }}
+                    style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(var(--cs-ink-rgb),0.05)` : "none" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.02)" }}
                     transition={{ duration: 0.15 }}
                   >
                     <p style={{ fontFamily: MONO, fontSize: 11, color: FADED }}>{row.dim}</p>
@@ -770,7 +770,7 @@ export default function IRDAICaseStudy() {
               ].map((f, i) => (
                 <HoverCard key={f.n}>
                   <FadeUp delay={i * 0.06}>
-                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(30,45,61,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-5 rounded-lg h-full" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontFamily: MONO, fontSize: 10, color: FADED, marginBottom: 6 }}>{f.n}</p>
                       <p style={{ fontSize: 14, fontWeight: 500, color: BODY_COLOR, marginBottom: 6, lineHeight: 1.35 }}>{f.t}</p>
                       <p style={{ fontSize: 13, color: FADED, lineHeight: 1.55 }}>{f.d}</p>
@@ -821,18 +821,18 @@ export default function IRDAICaseStudy() {
                 <FadeUp key={t.decision} delay={i * 0.05}>
                   <motion.div
                     className="py-6 cursor-default"
-                    style={{ borderBottom: `1px solid rgba(30,45,61,0.06)` }}
-                    whileHover={{ background: "rgba(30,45,61,0.012)", paddingLeft: 6 }}
+                    style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.012)", paddingLeft: 6 }}
                     transition={{ duration: 0.2 }}
                   >
                     <div className="grid md:grid-cols-[1fr_160px_160px] gap-4 mb-3 items-start">
                       <p style={{ fontSize: 15, fontWeight: 500, color: BODY_COLOR, lineHeight: 1.35 }}>{t.decision}</p>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "#16a34a", letterSpacing: "0.06em" }}>Chose</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "0.06em" }}>Chose</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.chose}</p>
                       </div>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "#dc2626", letterSpacing: "0.06em" }}>Traded off</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "0.06em" }}>Traded off</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.traded}</p>
                       </div>
                     </div>
@@ -876,8 +876,8 @@ export default function IRDAICaseStudy() {
                 <FadeUp key={r.n} delay={i * 0.06}>
                   <motion.div
                     className="grid md:grid-cols-[48px_1fr] gap-4 py-7 cursor-default"
-                    style={{ borderBottom: `1px solid rgba(30,45,61,0.06)` }}
-                    whileHover={{ background: "rgba(30,45,61,0.015)", paddingLeft: 4 }}
+                    style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.015)", paddingLeft: 4 }}
                     transition={{ duration: 0.2 }}
                   >
                     <p style={{ fontFamily: MONO, fontSize: 13, color: FADED }}>{r.n}</p>
@@ -894,8 +894,8 @@ export default function IRDAICaseStudy() {
             <FadeUp delay={0.1}>
               <motion.div
                 className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 rounded-xl"
-                style={{ background: "#f3f4f6" }}
-                whileHover={{ background: "#eceef2" }}
+                style={{ background: "#f3f4f6", ["--cs-ink-rgb" as string]: "30,45,61" }}
+                whileHover={{ background: "#eceef2", ["--cs-ink-rgb" as string]: "30,45,61" }}
                 transition={{ duration: 0.2 }}
               >
                 <div>

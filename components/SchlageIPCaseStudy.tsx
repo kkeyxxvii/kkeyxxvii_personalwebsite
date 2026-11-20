@@ -14,9 +14,9 @@ const NAV_SECTIONS = [
   { id: "reflection",  label: "Reflection"  },
 ];
 
-const BODY_COLOR = "#32404f";
-const FADED      = "rgba(50,64,79,0.55)";
-const BORDER     = "rgba(50,64,79,0.1)";
+const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
+const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
+const BORDER     = "rgba(var(--cs-ink-rgb),0.1)";
 const SERIF      = "Georgia,'Times New Roman',serif";
 const MONO       = "var(--font-geist-mono),monospace";
 const SCHLAGE_RED = "#C8102E";
@@ -28,12 +28,12 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(50,64,79,0.35)",
+          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
         </p>
-        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(50,64,79,0.12)" }}>
+        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(var(--cs-ink-rgb),0.12)" }}>
           {NAV_SECTIONS.map((s) => (
             <button
               key={s.id}
@@ -44,7 +44,7 @@ function Sidebar({ active }: { active: string }) {
               style={{
                 fontSize: 13,
                 fontWeight: active === s.id ? 500 : 400,
-                color: active === s.id ? BODY_COLOR : "rgba(50,64,79,0.38)",
+                color: active === s.id ? BODY_COLOR : "rgba(var(--cs-ink-rgb),var(--cs-faded))",
                 background: "transparent",
                 border: "none",
                 borderLeft: active === s.id ? "2px solid #FF2929" : "2px solid transparent",
@@ -187,7 +187,7 @@ export default function SchlageIPCaseStudy() {
   }, []);
 
   return (
-    <div style={{ background: "#ffffff", minHeight: "100vh" }}>
+    <div className="cs-root" style={{ background: "var(--cs-bg)", minHeight: "100vh", ["--cs-ink-l" as string]: "50,64,79" }}>
 
       <div className="px-6 md:px-10 pt-8">
       <div className="flex gap-10 xl:gap-16">
@@ -346,7 +346,7 @@ export default function SchlageIPCaseStudy() {
               {/* Browser chrome */}
               <motion.div
                 className="rounded-xl overflow-hidden"
-                style={{ border: `1px solid ${BORDER}`, boxShadow: "0 4px 32px rgba(50,64,79,0.10)" }}
+                style={{ border: `1px solid ${BORDER}`, boxShadow: "0 4px 32px rgba(var(--cs-ink-rgb),0.10)" }}
                 initial={{ opacity: 0, scale: 0.98 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-5%" }}
@@ -354,8 +354,8 @@ export default function SchlageIPCaseStudy() {
               >
                 {/* Fake browser bar */}
                 <div className="flex items-center gap-1.5 px-4 py-2.5" style={{ background: "#1e2433" }}>
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#ff5f57" }} />
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#ffbd2e" }} />
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#ff5f57", ["--cs-ink-rgb" as string]: "50,64,79" }} />
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#ffbd2e", ["--cs-ink-rgb" as string]: "50,64,79" }} />
                   <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#28c840" }} />
                   <div className="ml-3 rounded px-3 py-0.5" style={{ background: "#2a3245" }}>
                     <span style={{ fontFamily: MONO, fontSize: 10, color: "#6b7799" }}>
@@ -404,8 +404,8 @@ export default function SchlageIPCaseStudy() {
             <FadeUp delay={0.1} className="mt-10">
               <motion.div
                 className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 rounded-xl"
-                style={{ background: "#f3f4f6" }}
-                whileHover={{ background: "#eceef2" }}
+                style={{ background: "#f3f4f6", ["--cs-ink-rgb" as string]: "50,64,79" }}
+                whileHover={{ background: "#eceef2", ["--cs-ink-rgb" as string]: "50,64,79" }}
                 transition={{ duration: 0.2 }}
               >
                 <div>

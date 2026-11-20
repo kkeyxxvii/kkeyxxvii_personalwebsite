@@ -446,8 +446,8 @@ function FunCard({ project }: { project: FunProject }) {
           />
         ) : null}
       </div>
-      <h3 className="text-base font-normal text-[#181617] mt-2">{project.title}</h3>
-      <p className="text-[11px] tracking-[0.15em] uppercase text-[#9ca3af] mb-1">{project.subtitle}</p>
+      <h3 className="text-base font-normal text-[color:var(--ink)] mt-2">{project.title}</h3>
+      <p className="text-[11px] tracking-[0.15em] uppercase text-[color:var(--ink-3)] mb-1">{project.subtitle}</p>
     </>
   );
 }
@@ -466,7 +466,7 @@ export default function FunContent() {
               fontFamily: DISPLAY,
               fontSize:   "1.75rem",
               fontWeight: 300,
-              color:      "#181617",
+              color:      "var(--ink)",
               maxWidth:   "min(820px, 100%)",
             }}
           >
@@ -478,7 +478,7 @@ export default function FunContent() {
             style={{
               fontFamily:    MONO,
               fontSize:      11,
-              color:         "#9ca3af",
+              color:         "var(--ink-3)",
               maxWidth:      "min(540px, 100%)",
               lineHeight:    1.7,
               letterSpacing: "0.03em",

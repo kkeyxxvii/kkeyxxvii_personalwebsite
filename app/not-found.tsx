@@ -9,7 +9,7 @@ export default function NotFound() {
         style={{
           margin: "0 0 18px",
           fontFamily: "var(--font-ibm-mono, monospace)",
-          fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "#606060",
+          fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--ink-2)",
         }}
       >
         404 · Not found
@@ -19,12 +19,12 @@ export default function NotFound() {
           margin: 0,
           fontFamily: "var(--font-bdo), var(--font-inter), sans-serif",
           fontSize: "clamp(2rem, 6vw, 4.25rem)", fontWeight: 300,
-          lineHeight: 1.05, letterSpacing: "-0.034em", color: "#181617", maxWidth: "16ch",
+          lineHeight: 1.05, letterSpacing: "-0.034em", color: "var(--ink)", maxWidth: "16ch",
         }}
       >
         Looks like this page took a <span style={{ fontWeight: 600 }}>different path.</span>
       </h1>
-      <p style={{ margin: "18px 0 30px", fontSize: 16, lineHeight: 1.5, color: "#606060", maxWidth: "44ch" }}>
+      <p style={{ margin: "18px 0 30px", fontSize: 16, lineHeight: 1.5, color: "var(--ink-2)", maxWidth: "44ch" }}>
         The link may be old, or the case study may have moved. The work itself is one click away.
       </p>
       <div className="flex flex-wrap gap-3">

@@ -22,10 +22,10 @@ export default function WorkArchive() {
   return (
     <div className="px-5 md:px-[42px] pt-14 md:pt-24 pb-24">
       <header className="pb-10 md:pb-14">
-        <p style={{ margin: "0 0 18px", fontFamily: MONO, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "#606060" }}>
+        <p style={{ margin: "0 0 18px", fontFamily: MONO, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--ink-2)" }}>
           Work · {visibleProjects.length} case studies
         </p>
-        <h1 style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(2rem, 6.2vw, 4.5rem)", fontWeight: 300, lineHeight: 1.04, letterSpacing: "-0.035em", color: "#181617", maxWidth: "16ch" }}>
+        <h1 style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(2rem, 6.2vw, 4.5rem)", fontWeight: 300, lineHeight: 1.04, letterSpacing: "-0.035em", color: "var(--ink)", maxWidth: "16ch" }}>
           Complex products, made <span style={{ fontWeight: 600 }}>simpler to operate.</span>
         </h1>
       </header>
@@ -35,7 +35,7 @@ export default function WorkArchive() {
         role="tablist"
         aria-label="Filter work by category"
         className="flex items-center gap-2 overflow-x-auto pb-4"
-        style={{ borderBottom: "1px solid rgba(24,22,23,0.08)", scrollbarWidth: "none" }}
+        style={{ borderBottom: "1px solid rgba(var(--ink-rgb),0.08)", scrollbarWidth: "none" }}
       >
         {FILTERS.map((f) => {
           const on = active === f;
@@ -69,10 +69,10 @@ export default function WorkArchive() {
       ) : (
         /* An honest empty state: the category exists, the write-up does not yet. */
         <div key={active} role="tabpanel" className="tab-panel--entering py-20 md:py-28" style={{ maxWidth: "40ch" }}>
-          <p style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(1.4rem, 3vw, 2.1rem)", fontWeight: 300, lineHeight: 1.15, letterSpacing: "-0.02em", color: "#181617" }}>
+          <p style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(1.4rem, 3vw, 2.1rem)", fontWeight: 300, lineHeight: 1.15, letterSpacing: "-0.02em", color: "var(--ink)" }}>
             No case study is published under {active} yet.
           </p>
-          <p style={{ margin: "14px 0 26px", fontFamily: DISPLAY, fontSize: 15, lineHeight: 1.5, color: "#606060" }}>
+          <p style={{ margin: "14px 0 26px", fontFamily: DISPLAY, fontSize: 15, lineHeight: 1.5, color: "var(--ink-2)" }}>
             {active === "Experiments"
               ? "Side projects and explorations live in the playground."
               : "The work exists; the write-up is still to come."}

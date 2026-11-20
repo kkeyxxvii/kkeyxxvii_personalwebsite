@@ -71,12 +71,12 @@ const SIDE_PROJECTS = [
 const MONO = "font-[family-name:var(--font-ibm-mono,var(--font-geist-mono),monospace)]";
 
 /** Thin hairline between sections */
-const DIVIDER = "border-t border-[rgba(24,22,23,0.07)]";
+const DIVIDER = "border-t border-[rgba(var(--ink-rgb),0.07)]";
 
 /* ─── Section label ─────────────────────────────────────── */
 function SectionLabel({ children }: { children: string }) {
   return (
-    <p className={`text-[11px] tracking-[0.14em] uppercase text-[#888888] mb-6 ${MONO}`}>
+    <p className={`text-[11px] tracking-[0.14em] uppercase text-[color:var(--ink-3)] mb-6 ${MONO}`}>
       {children}
     </p>
   );
@@ -98,19 +98,19 @@ export default function AboutContent() {
           <Rise className="pt-24 pb-3">
             <h1
               id="about-headline"
-              className="text-[clamp(1.75rem,3.5vw,3.25rem)] leading-[1.15] font-normal text-[#181617] font-[family-name:var(--font-geist-sans)]"
+              className="text-[clamp(1.75rem,3.5vw,3.25rem)] leading-[1.15] font-normal text-[color:var(--ink)] font-[family-name:var(--font-geist-sans)]"
             >
               Curiosity drives the work. <span style={{ fontWeight: 600 }}>Clarity drives the design.</span>
             </h1>
           </Rise>
 
           <Rise className="pb-14" delay={120}>
-            <p className="text-sm text-[#4a4a5a] leading-relaxed mb-3">
-              Senior Product Designer, 9 years in enterprise SaaS and security. Currently at <strong className="font-medium text-[#181617]">Genea</strong>, designing
+            <p className="text-sm text-[color:var(--ink-2)] leading-relaxed mb-3">
+              Senior Product Designer, 9 years in enterprise SaaS and security. Currently at <strong className="font-medium text-[color:var(--ink)]">Genea</strong>, designing
               access control software trusted by enterprise teams across North America.
               Previously Ripple Design, TriCore InfoTech, DesignNBuy.
             </p>
-            <p className={`text-xs tracking-[0.14em] uppercase text-[#888888] ${MONO}`}>
+            <p className={`text-xs tracking-[0.14em] uppercase text-[color:var(--ink-3)] ${MONO}`}>
               Ahmedabad, India · GMT+5:30 · open to remote
             </p>
           </Rise>
@@ -122,21 +122,21 @@ export default function AboutContent() {
         <section aria-label="About Kartikey" className={`${DIVIDER} py-14`}>
           <SectionLabel>About</SectionLabel>
           <Reveal targets="children" className="space-y-4">
-              <p className="text-sm text-[#4a4a5a] leading-relaxed">
+              <p className="text-sm text-[color:var(--ink-2)] leading-relaxed">
                 Senior Product Designer at{" "}
-                <strong className="font-medium text-[#181617]">Genea</strong>,
+                <strong className="font-medium text-[color:var(--ink)]">Genea</strong>,
                 building access control and security products trusted by enterprise teams across North America.
               </p>
-              <p className="text-sm text-[#4a4a5a] leading-relaxed">
+              <p className="text-sm text-[color:var(--ink-2)] leading-relaxed">
                 Over the last 9+ years, I&apos;ve evolved from graphic design to UX, product design, and systems
                 thinking — helping transform complex workflows into experiences that feel simple, intuitive, and scalable.
               </p>
-              <p className="text-sm text-[#4a4a5a] leading-relaxed">
+              <p className="text-sm text-[color:var(--ink-2)] leading-relaxed">
                 I take high-stakes operational workflows — access control, compliance, analytics — and make them
                 safe to run at speed. Recent work cut misconfiguration errors 62%, support tickets 34%, and
                 delete misclicks 90%.
               </p>
-              <p className="text-sm text-[#4a4a5a] leading-relaxed">
+              <p className="text-sm text-[color:var(--ink-2)] leading-relaxed">
                 Looking for senior and staff product design roles at AI-forward product companies —
                 ideally enterprise SaaS, security, or developer tooling.
               </p>
@@ -155,11 +155,11 @@ export default function AboutContent() {
                 <div
                   key={org}
                   className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-3"
-                  style={{ borderBottom: "1px solid rgba(24,22,23,0.07)" }}
+                  style={{ borderBottom: "1px solid rgba(var(--ink-rgb),0.07)" }}
                 >
-                  <span className={`text-[12px] uppercase text-[#888888] shrink-0 ${MONO}`}>{date}</span>
-                  <p className="text-[15px] font-light text-[#181617] leading-snug">
-                    {org} <span className="text-[#888888]">/ {role}</span>
+                  <span className={`text-[12px] uppercase text-[color:var(--ink-3)] shrink-0 ${MONO}`}>{date}</span>
+                  <p className="text-[15px] font-light text-[color:var(--ink)] leading-snug">
+                    {org} <span className="text-[color:var(--ink-3)]">/ {role}</span>
                   </p>
                 </div>
               ))}
@@ -177,10 +177,10 @@ export default function AboutContent() {
               {GLANCE_BADGES.map((badge) => (
                 <span
                   key={badge}
-                  className={`text-[12px] text-[#4a4a5a] font-light px-3 py-1.5 rounded-full ${MONO}`}
+                  className={`text-[12px] text-[color:var(--ink-2)] font-light px-3 py-1.5 rounded-full ${MONO}`}
                   style={{
-                    border:     "0.5px solid rgba(24,22,23,0.12)",
-                    background: "#f6f6f6",
+                    border:     "0.5px solid rgba(var(--ink-rgb),0.12)",
+                    background: "var(--surface-2)",
                     letterSpacing: "0.01em",
                   }}
                 >
@@ -200,10 +200,10 @@ export default function AboutContent() {
             <div className="flex flex-col gap-5">
               {CAPABILITIES.map(({ label, sub }) => (
                 <div key={label}>
-                  <p className={`text-[11px] tracking-[0.1em] uppercase text-[#181617] font-medium mb-1 ${MONO}`}>
+                  <p className={`text-[11px] tracking-[0.1em] uppercase text-[color:var(--ink)] font-medium mb-1 ${MONO}`}>
                     {label}
                   </p>
-                  <p className="text-[13px] text-[#888888] font-light leading-relaxed">{sub}</p>
+                  <p className="text-[13px] text-[color:var(--ink-3)] font-light leading-relaxed">{sub}</p>
                 </div>
               ))}
             </div>
@@ -219,10 +219,10 @@ export default function AboutContent() {
             <div className="flex flex-col gap-3">
               {KNOWN_FOR.map((item, i) => (
                 <div key={item} className="flex items-start gap-3">
-                  <span className={`text-[10px] text-[#aaaaaa] pt-[3px] shrink-0 tabular-nums ${MONO}`}>
+                  <span className={`text-[10px] text-[color:var(--ink-4)] pt-[3px] shrink-0 tabular-nums ${MONO}`}>
                     0{i + 1}
                   </span>
-                  <span className="text-[14px] text-[#4a4a5a] font-light leading-snug">{item}</span>
+                  <span className="text-[14px] text-[color:var(--ink-2)] font-light leading-snug">{item}</span>
                 </div>
               ))}
             </div>
@@ -238,8 +238,8 @@ export default function AboutContent() {
             <ol className="flex flex-col gap-3">
               {PRINCIPLES.map((item, i) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className={`text-[10px] text-[#767676] pt-[3px] shrink-0 tabular-nums ${MONO}`}>0{i + 1}</span>
-                  <span className="text-[15px] text-[#181617] leading-snug">{item}</span>
+                  <span className={`text-[10px] text-[color:var(--ink-3)] pt-[3px] shrink-0 tabular-nums ${MONO}`}>0{i + 1}</span>
+                  <span className="text-[15px] text-[color:var(--ink)] leading-snug">{item}</span>
                 </li>
               ))}
             </ol>
@@ -251,7 +251,7 @@ export default function AboutContent() {
             <SectionLabel>Tools</SectionLabel>
             <ul className="flex flex-wrap gap-2">
               {TOOLS.map((t) => (
-                <li key={t} className={`text-[12px] text-[#181617] px-3 py-1.5 rounded-full ${MONO}`} style={{ border: "1px solid rgba(24,22,23,0.12)" }}>
+                <li key={t} className={`text-[12px] text-[color:var(--ink)] px-3 py-1.5 rounded-full ${MONO}`} style={{ border: "1px solid rgba(var(--ink-rgb),0.12)" }}>
                   {t}
                 </li>
               ))}
@@ -270,10 +270,10 @@ export default function AboutContent() {
                 <div
                   key={name}
                   className="px-4 py-3.5 rounded-xl"
-                  style={{ border: "0.5px solid rgba(24,22,23,0.10)", background: "#f9f9f9" }}
+                  style={{ border: "0.5px solid rgba(var(--ink-rgb),0.10)", background: "var(--surface-2)" }}
                 >
-                  <p className="text-[13px] font-medium text-[#181617] mb-1">{name}</p>
-                  <p className="text-[12px] text-[#888888] font-light leading-snug">{desc}</p>
+                  <p className="text-[13px] font-medium text-[color:var(--ink)] mb-1">{name}</p>
+                  <p className="text-[12px] text-[color:var(--ink-3)] font-light leading-snug">{desc}</p>
                 </div>
               ))}
             </div>
@@ -294,7 +294,7 @@ export default function AboutContent() {
             {aboutImages.map((img, i) => (
               <div
                 key={i}
-                className="relative shrink-0 w-[200px] h-[240px] rounded-lg overflow-hidden bg-[#e8e8e8]"
+                className="relative shrink-0 w-[200px] h-[240px] rounded-lg overflow-hidden bg-[var(--surface-2)]"
               >
                 <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="200px" />
               </div>
@@ -310,14 +310,14 @@ export default function AboutContent() {
         <Reveal>
           <section aria-label="Contact" className={`${DIVIDER} py-14 pb-24`}>
             <SectionLabel>Contact</SectionLabel>
-            <p className="text-sm text-[#4a4a5a] leading-relaxed mb-3">
+            <p className="text-sm text-[color:var(--ink-2)] leading-relaxed mb-3">
               Open to senior and staff design roles at product-led, AI-forward companies.
               Based in Ahmedabad, India (GMT+5:30), open to remote.
             </p>
             <div className="flex flex-col gap-1">
               <Link
                 href="mailto:kkeyxxvii@gmail.com"
-                className="text-sm underline underline-offset-2 font-medium text-[#181617] hover:text-[#FF2929] transition-colors w-fit"
+                className="text-sm underline underline-offset-2 font-medium text-[color:var(--ink)] hover:text-[#FF2929] transition-colors w-fit"
               >
                 kkeyxxvii@gmail.com
               </Link>
@@ -325,7 +325,7 @@ export default function AboutContent() {
                 href="https://www.linkedin.com/in/kkeyxxvii"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm underline underline-offset-2 font-medium text-[#181617] hover:text-[#FF2929] transition-colors w-fit"
+                className="text-sm underline underline-offset-2 font-medium text-[color:var(--ink)] hover:text-[#FF2929] transition-colors w-fit"
               >
                 linkedin.com/in/kkeyxxvii
               </Link>

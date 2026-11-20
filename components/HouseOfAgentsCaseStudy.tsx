@@ -20,9 +20,9 @@ const NAV_SECTIONS = [
 ];
 
 const BRAND      = "#E8432E";
-const BODY_COLOR = "#18181b";
-const FADED      = "rgba(24,24,27,0.52)";
-const BORDER     = "rgba(24,24,27,0.10)";
+const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
+const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
+const BORDER     = "rgba(var(--cs-ink-rgb),0.10)";
 const SERIF      = "Georgia,'Times New Roman',serif";
 const MONO       = "var(--font-geist-mono),monospace";
 
@@ -31,10 +31,10 @@ function Sidebar({ active }: { active: string }) {
   return (
     <aside className="hidden lg:block w-[188px] shrink-0">
       <div className="sticky top-[72px]">
-        <p style={{ fontFamily: MONO, fontSize: 12, textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(24,24,27,0.35)", marginBottom: 10, paddingLeft: 14 }}>
+        <p style={{ fontFamily: MONO, fontSize: 12, textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)", marginBottom: 10, paddingLeft: 14 }}>
           Contents
         </p>
-        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(24,24,27,0.12)" }}>
+        <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(var(--cs-ink-rgb),0.12)" }}>
           {NAV_SECTIONS.map((s) => (
             <button
               key={s.id}
@@ -42,7 +42,7 @@ function Sidebar({ active }: { active: string }) {
               className="text-left cursor-pointer"
               style={{
                 fontSize: 13, fontWeight: active === s.id ? 500 : 400,
-                color: active === s.id ? BODY_COLOR : "rgba(24,24,27,0.38)",
+                color: active === s.id ? BODY_COLOR : "rgba(var(--cs-ink-rgb),var(--cs-faded))",
                 background: "transparent", border: "none",
                 borderLeft: active === s.id ? `2px solid ${BRAND}` : "2px solid transparent",
                 marginLeft: -1, borderRadius: "0 6px 6px 0",
@@ -111,7 +111,7 @@ function Body({ children, className = "" }: { children: React.ReactNode; classNa
 }
 function HoverCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <motion.div className={className} whileHover={{ y: -3, boxShadow: "0 8px 28px rgba(24,24,27,0.10)" }} transition={{ duration: 0.2, ease: "easeOut" }}>
+    <motion.div className={className} whileHover={{ y: -3, boxShadow: "0 8px 28px rgba(var(--cs-ink-rgb),0.10)" }} transition={{ duration: 0.2, ease: "easeOut" }}>
       {children}
     </motion.div>
   );
@@ -221,7 +221,7 @@ export default function HouseOfAgentsCaseStudy() {
   }, []);
 
   return (
-    <div style={{ background: "#ffffff", minHeight: "100vh" }}>
+    <div className="cs-root" style={{ background: "var(--cs-bg)", minHeight: "100vh", ["--cs-ink-l" as string]: "24,24,27" }}>
       <div className="px-6 md:px-10 pt-8">
       <div className="flex gap-10 xl:gap-16">
 
@@ -354,7 +354,7 @@ export default function HouseOfAgentsCaseStudy() {
                   { role: "Agent Builder",         desc: "5-step wizard with template library. Non-technical users configure and deploy a calling agent in under 15 minutes." },
                 ].map((r) => (
                   <HoverCard key={r.role}>
-                    <div className="p-4 rounded-xl" style={{ background: "rgba(24,24,27,0.03)", border: `1px solid ${BORDER}` }}>
+                    <div className="p-4 rounded-xl" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                       <p style={{ fontSize: 13, fontWeight: 600, color: BODY_COLOR, marginBottom: 4 }}>{r.role}</p>
                       <p style={{ fontSize: 13, color: FADED, lineHeight: 1.55 }}>{r.desc}</p>
                     </div>
@@ -455,7 +455,7 @@ export default function HouseOfAgentsCaseStudy() {
                   { type: "Sales Manager · Enterprise",   finding: "'I need to know exactly what Arya is saying to my prospects. If she says the wrong thing once, that relationship is gone.' Requested call recording and script preview before going live.", pri: "Critical", pC: "rgba(220,38,38,0.07)", pT: "#dc2626" },
                   { type: "BDR · SMB",                    finding: "'I want to see the leads before she calls them. I don't want her calling people I already know.' Needed a review step between lead search and outreach launch.", pri: "High",     pC: "rgba(232,67,46,0.07)", pT: BRAND },
                   { type: "Sales Director · Mid-market",  finding: "'How do I know if the AI is actually good at this? I need a score or some way to know she's qualified.' Match score and performance analytics directly addressed this.", pri: "High",     pC: "rgba(232,67,46,0.07)", pT: BRAND },
-                  { type: "SDR · Startup",                finding: "'Building an agent from scratch sounds scary. Give me templates.' 78% of first-month users chose templates — this single finding shaped the entire agent builder architecture.", pri: "Medium",   pC: "rgba(24,24,27,0.04)",  pT: FADED },
+                  { type: "SDR · Startup",                finding: "'Building an agent from scratch sounds scary. Give me templates.' 78% of first-month users chose templates — this single finding shaped the entire agent builder architecture.", pri: "Medium",   pC: "rgba(var(--cs-ink-rgb),0.04)",  pT: FADED },
                 ].map((r) => (
                   <HoverCard key={r.type}>
                     <div className="p-5 rounded-xl" style={{ background: r.pC, border: `1px solid ${r.pT}22` }}>
@@ -512,8 +512,8 @@ export default function HouseOfAgentsCaseStudy() {
                   <FadeUp delay={i * 0.07}>
                     <motion.div
                       className="p-6 rounded-xl cursor-default"
-                      style={{ background: "rgba(24,24,27,0.03)", border: `1px solid ${BORDER}` }}
-                      whileHover={{ background: "rgba(24,24,27,0.05)" }}
+                      style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}
+                      whileHover={{ background: "rgba(var(--cs-ink-rgb),0.05)" }}
                       transition={{ duration: 0.15 }}
                     >
                       <div className="flex items-center justify-between mb-3">
@@ -552,11 +552,11 @@ export default function HouseOfAgentsCaseStudy() {
                     style={{
                       fontSize: 13, fontWeight: activeScreen === i ? 500 : 400,
                       color: activeScreen === i ? BODY_COLOR : FADED,
-                      background: activeScreen === i ? "rgba(24,24,27,0.06)" : "transparent",
+                      background: activeScreen === i ? "rgba(var(--cs-ink-rgb),0.06)" : "transparent",
                       borderRight: i < SCREENS.length - 1 ? `1px solid ${BORDER}` : "none",
                       border: "none",
                     }}
-                    whileHover={{ background: "rgba(24,24,27,0.04)" }}
+                    whileHover={{ background: "rgba(var(--cs-ink-rgb),0.04)" }}
                     transition={{ duration: 0.15 }}
                   >
                     {s.label}
@@ -581,7 +581,7 @@ export default function HouseOfAgentsCaseStudy() {
                         { l: "After",    t: s.after  },
                         { l: "Decision", t: s.decision },
                       ].map(({ l, t }) => (
-                        <div key={l} className="p-4 rounded-xl" style={{ background: "rgba(24,24,27,0.03)", border: `1px solid ${BORDER}` }}>
+                        <div key={l} className="p-4 rounded-xl" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
                           <p style={{ fontFamily: MONO, fontSize: 11, color: BRAND, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>{l}</p>
                           <p style={{ fontSize: 13, color: FADED, lineHeight: 1.6 }}>{t}</p>
                         </div>
@@ -610,7 +610,7 @@ export default function HouseOfAgentsCaseStudy() {
                     style={{
                       fontSize: 13, fontWeight: activeBa === i ? 500 : 400,
                       color: activeBa === i ? BODY_COLOR : FADED,
-                      background: activeBa === i ? "rgba(24,24,27,0.06)" : "transparent",
+                      background: activeBa === i ? "rgba(var(--cs-ink-rgb),0.06)" : "transparent",
                       borderRight: i < BEFORE_AFTER.length - 1 ? `1px solid ${BORDER}` : "none",
                       border: "none", cursor: "pointer",
                     }}
@@ -656,7 +656,7 @@ export default function HouseOfAgentsCaseStudy() {
               ].map((item, i) => (
                 <HoverCard key={i}>
                   <FadeUp delay={i * 0.06}>
-                    <div className="p-5 rounded-xl" style={{ border: `1px solid ${BORDER}`, background: "rgba(24,24,27,0.02)" }}>
+                    <div className="p-5 rounded-xl" style={{ border: `1px solid ${BORDER}`, background: "rgba(var(--cs-ink-rgb),0.02)" }}>
                       <div className="flex items-center gap-2 mb-2">
                         <span className="px-2 py-0.5 rounded text-xs" style={{ fontFamily: MONO, background: `rgba(232,67,46,0.08)`, color: BRAND }}>{item.m}</span>
                         <span style={{ fontSize: 14, fontWeight: 500, color: BODY_COLOR }}>{item.t}</span>
@@ -695,7 +695,7 @@ export default function HouseOfAgentsCaseStudy() {
                 },
               ].map((tr) => (
                 <FadeUp key={tr.title}>
-                  <div className="p-6 rounded-xl" style={{ border: `1px solid ${BORDER}`, background: "rgba(24,24,27,0.02)" }}>
+                  <div className="p-6 rounded-xl" style={{ border: `1px solid ${BORDER}`, background: "rgba(var(--cs-ink-rgb),0.02)" }}>
                     <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                       <p style={{ fontSize: 15, fontWeight: 500, color: BODY_COLOR }}>{tr.title}</p>
                       <span className="px-3 py-1 rounded-full text-xs font-medium" style={{ background: `rgba(232,67,46,0.08)`, color: BRAND, whiteSpace: "nowrap" }}>
@@ -731,8 +731,8 @@ export default function HouseOfAgentsCaseStudy() {
             <Link href="https://www.linkedin.com/in/kkeyxxvii" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
               <motion.div
                 className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 rounded-xl"
-                style={{ background: "#f3f4f6" }}
-                whileHover={{ background: "#eceef2" }}
+                style={{ background: "#f3f4f6", ["--cs-ink-rgb" as string]: "24,24,27" }}
+                whileHover={{ background: "#eceef2", ["--cs-ink-rgb" as string]: "24,24,27" }}
                 transition={{ duration: 0.2 }}
               >
                 <div>

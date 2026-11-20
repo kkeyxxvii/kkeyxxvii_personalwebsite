@@ -38,8 +38,8 @@ export default function ContactForm() {
     setOpened(true);
   }
 
-  const label = { display: "block", marginBottom: 8, fontFamily: MONO, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#606060" } as const;
-  const err = { margin: "6px 0 0", fontSize: 13, color: "#C4001A" } as const;
+  const label = { display: "block", marginBottom: 8, fontFamily: MONO, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--ink-2)" } as const;
+  const err = { margin: "6px 0 0", fontSize: 13, color: "var(--danger)" } as const;
   const field = (name: keyof Errors, text: string, type = "text", auto?: string) => (
     <div>
       <label htmlFor={`c-${name}`} style={label}>{text}</label>
@@ -77,7 +77,7 @@ export default function ContactForm() {
         <button type="submit" className="contact-btn contact-btn--solid" style={{ cursor: "pointer" }}>
           Open in my email app
         </button>
-        <p role="status" style={{ margin: 0, fontSize: 14, color: "#606060" }}>
+        <p role="status" style={{ margin: 0, fontSize: 14, color: "var(--ink-2)" }}>
           {opened
             ? `Your email app should now have the draft ready — press send there. Nothing opened? Write to ${EMAIL}.`
             : "This prepares the email in your own mail app; nothing is sent from this page."}

@@ -29,7 +29,7 @@ function Eyebrow({ children }: { children: string }) {
   return (
     <h2
       style={{
-        margin: 0, fontFamily: MONO, fontSize: 11, fontWeight: 400, color: "#181617",
+        margin: 0, fontFamily: MONO, fontSize: 11, fontWeight: 400, color: "var(--ink)",
         letterSpacing: "0.16em", textTransform: "uppercase", whiteSpace: "nowrap",
       }}
     >
@@ -39,7 +39,7 @@ function Eyebrow({ children }: { children: string }) {
 }
 
 const SECTION = "px-5 md:px-[42px] pt-20 md:pt-28";
-const RULE = { borderBottom: "1px solid rgba(24,22,23,0.08)", paddingBottom: 14 } as const;
+const RULE = { borderBottom: "1px solid rgba(var(--ink-rgb),0.08)", paddingBottom: 14 } as const;
 
 export default function Home() {
   return (
@@ -56,6 +56,7 @@ export default function Home() {
               alt="Kartikey Panchal"
               width={48}
               height={48}
+              className="theme-invert"
               style={{ width: 48, height: 48, objectFit: "contain", display: "block" }}
               priority
             />
@@ -69,7 +70,7 @@ export default function Home() {
               fontWeight:    300,
               lineHeight:    1.04,
               letterSpacing: "-0.035em",
-              color:         "#181617",
+              color:         "var(--ink)",
               maxWidth:      "min(1040px, 100%)",
             }}
           >
@@ -86,12 +87,12 @@ export default function Home() {
               fontSize:   "clamp(15px, 1.5vw, 19px)",
               fontWeight: 400,
               lineHeight: 1.5,
-              color:      "#606060",
+              color:      "var(--ink-2)",
               maxWidth:   "min(640px, 100%)",
             }}
           >
             I&apos;m Kartikey Panchal, a{" "}
-            <strong style={{ fontWeight: 600, color: "#181617" }}>Senior Product Designer</strong>{" "}
+            <strong style={{ fontWeight: 600, color: "var(--ink)" }}>Senior Product Designer</strong>{" "}
             with 9+ years of experience transforming complex enterprise SaaS products into
             intuitive, scalable experiences. Currently at{" "}
             <Link
@@ -99,7 +100,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className="u-mark-soft"
-              style={{ color: "#181617" }}
+              style={{ color: "var(--ink)" }}
             >
               Genea
             </Link>.
@@ -118,10 +119,10 @@ export default function Home() {
                   fontSize:      11,
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
-                  color:         "#181617",
+                  color:         "var(--ink)",
                   padding:       "7px 14px",
                   borderRadius:  999,
-                  border:        "1px solid rgba(24,22,23,0.12)",
+                  border:        "1px solid rgba(var(--ink-rgb),0.12)",
                 }}
               >
                 {t}
@@ -140,18 +141,18 @@ export default function Home() {
               const meta = { fontFamily: MONO, fontSize: 11, letterSpacing: "0.06em" } as const;
               return (
                 <span key={i} className="flex items-baseline gap-2 py-1">
-                  <span style={{ ...meta, color: "#aaaaaa" }}>{exp.year}</span>
+                  <span style={{ ...meta, color: "var(--ink-4)" }}>{exp.year}</span>
                   {/* Only Genea has somewhere to go. The rest were links to "#" —
                       focusable, announced as links, and leading nowhere. */}
                   {exp.url === "#" ? (
-                    <span style={{ ...meta, color: "#606060" }}>{exp.company}</span>
+                    <span style={{ ...meta, color: "var(--ink-2)" }}>{exp.company}</span>
                   ) : (
                     <Link
                       href={exp.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover-underline transition-colors duration-300"
-                      style={{ ...meta, color: "#606060", padding: "6px 0" }}
+                      style={{ ...meta, color: "var(--ink-2)", padding: "6px 0" }}
                     >
                       {exp.company}
                     </Link>
@@ -199,22 +200,22 @@ export default function Home() {
             <li
               key={r.company}
               className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-1 py-6"
-              style={{ borderBottom: "1px solid rgba(24,22,23,0.08)" }}
+              style={{ borderBottom: "1px solid rgba(var(--ink-rgb),0.08)" }}
             >
-              <span className="md:col-span-3" style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.06em", color: "#606060", paddingTop: 6 }}>
+              <span className="md:col-span-3" style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.06em", color: "var(--ink-2)", paddingTop: 6 }}>
                 {r.years}
               </span>
-              <span className="md:col-span-5" style={{ fontFamily: DISPLAY, fontSize: "clamp(1.25rem, 2.4vw, 2rem)", fontWeight: 500, letterSpacing: "-0.02em", color: "#181617", lineHeight: 1.15 }}>
+              <span className="md:col-span-5" style={{ fontFamily: DISPLAY, fontSize: "clamp(1.25rem, 2.4vw, 2rem)", fontWeight: 500, letterSpacing: "-0.02em", color: "var(--ink)", lineHeight: 1.15 }}>
                 {r.company}
               </span>
-              <span className="md:col-span-4" style={{ fontFamily: DISPLAY, fontSize: 15, color: "#606060", paddingTop: 6 }}>
+              <span className="md:col-span-4" style={{ fontFamily: DISPLAY, fontSize: 15, color: "var(--ink-2)", paddingTop: 6 }}>
                 {r.title}
               </span>
             </li>
           ))}
         </Reveal>
         <p style={{ margin: "18px 0 0" }}>
-          <Link href="/resume" className="u-mark" style={{ fontFamily: DISPLAY, fontSize: 15, color: "#181617" }}>
+          <Link href="/resume" className="u-mark" style={{ fontFamily: DISPLAY, fontSize: 15, color: "var(--ink)" }}>
             Full résumé
           </Link>
         </p>
@@ -225,14 +226,14 @@ export default function Home() {
         <div style={RULE}><span id="expertise-heading"><Eyebrow>Expertise</Eyebrow></span></div>
         <Reveal as="ul" targets="children" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6" style={{ listStyle: "none", margin: 0, padding: 0 }}>
           {EXPERTISE.map((e, i) => (
-            <li key={e.name} className="py-6" style={{ borderBottom: "1px solid rgba(24,22,23,0.08)" }}>
-              <span className="tnum" style={{ display: "block", fontFamily: MONO, fontSize: 10, letterSpacing: "0.14em", color: "#767676", marginBottom: 12 }}>
+            <li key={e.name} className="py-6" style={{ borderBottom: "1px solid rgba(var(--ink-rgb),0.08)" }}>
+              <span className="tnum" style={{ display: "block", fontFamily: MONO, fontSize: 10, letterSpacing: "0.14em", color: "var(--ink-3)", marginBottom: 12 }}>
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 style={{ margin: 0, fontFamily: DISPLAY, fontSize: 19, fontWeight: 600, letterSpacing: "-0.015em", color: "#181617" }}>
+              <h3 style={{ margin: 0, fontFamily: DISPLAY, fontSize: 19, fontWeight: 600, letterSpacing: "-0.015em", color: "var(--ink)" }}>
                 {e.name}
               </h3>
-              <p style={{ margin: "8px 0 0", fontFamily: DISPLAY, fontSize: 14, lineHeight: 1.5, color: "#606060", maxWidth: "32ch" }}>
+              <p style={{ margin: "8px 0 0", fontFamily: DISPLAY, fontSize: 14, lineHeight: 1.5, color: "var(--ink-2)", maxWidth: "32ch" }}>
                 {e.note}
               </p>
             </li>
@@ -249,17 +250,17 @@ export default function Home() {
             role="heading"
             aria-level={2}
             className="md:col-span-7"
-            style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(1.9rem, 4.6vw, 3.5rem)", fontWeight: 300, lineHeight: 1.06, letterSpacing: "-0.032em", color: "#181617", maxWidth: "14ch" }}
+            style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(1.9rem, 4.6vw, 3.5rem)", fontWeight: 300, lineHeight: 1.06, letterSpacing: "-0.032em", color: "var(--ink)", maxWidth: "14ch" }}
           >
             Good design makes complexity feel <span style={{ fontWeight: 600 }}>simple.</span>
           </p>
           <Reveal as="ol" targets="children" className="md:col-span-5" style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {PRINCIPLES.map((p, i) => (
-              <li key={p} className="flex items-baseline gap-4 py-3" style={{ borderBottom: "1px solid rgba(24,22,23,0.08)" }}>
-                <span className="tnum" style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.14em", color: "#767676" }}>
+              <li key={p} className="flex items-baseline gap-4 py-3" style={{ borderBottom: "1px solid rgba(var(--ink-rgb),0.08)" }}>
+                <span className="tnum" style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.14em", color: "var(--ink-3)" }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span style={{ fontFamily: DISPLAY, fontSize: 17, color: "#181617" }}>{p}</span>
+                <span style={{ fontFamily: DISPLAY, fontSize: 17, color: "var(--ink)" }}>{p}</span>
               </li>
             ))}
           </Reveal>
