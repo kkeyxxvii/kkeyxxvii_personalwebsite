@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "@/lib/motion";
 
 const BRAND = "#E8432E";
 const NAMES = ["Abhishek Jaiswal", "Anjana Haladker", "Priya Sharma", "Rohan Mehta", "Siddharth Rao"];

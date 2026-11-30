@@ -1,7 +1,6 @@
 "use client";
 
 import { FC, useEffect, useRef, useState } from "react";
-import { motion, useSpring } from "framer-motion";
 
 interface Position {
   x: number;
@@ -83,43 +82,18 @@ const DefaultCursorSVG: FC<{ color?: string }> = ({ color = "var(--ink)" }) => {
 
 export function SmoothCursor({
   cursor = <DefaultCursorSVG />,
-  springConfig = {
-    damping: 45,
-    stiffness: 400,
-    mass: 1,
-    restDelta: 0.001,
-  },
+  springConfig = { damping: 45, stiffness: 400, mass: 1, restDelta: 0.001 },
 }: SmoothCursorProps) {
-  const lastMousePos = useRef<Position>({ x: 0, y: 0 });
-  const velocity = useRef<Position>({ x: 0, y: 0 });
-  const lastUpdateTime = useRef(Date.now());
-  const previousAngle = useRef(0);
-  const accumulatedRotation = useRef(0);
+  const node = useRef<HTMLDivElement>(null);
   const [isEnabled, setIsEnabled] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
-  const cursorX = useSpring(0, springConfig);
-  const cursorY = useSpring(0, springConfig);
-  const rotation = useSpring(0, {
-    ...springConfig,
-    damping: 60,
-    stiffness: 300,
-  });
-  const scale = useSpring(1, {
-    ...springConfig,
-    stiffness: 500,
-    damping: 35,
-  });
-
   useEffect(() => {
     const mediaQuery = window.matchMedia(DESKTOP_POINTER_QUERY);
-
     const updateEnabled = () => {
-      const nextIsEnabled = mediaQuery.matches;
-      setIsEnabled(nextIsEnabled);
-      if (!nextIsEnabled) setIsVisible(false);
+      setIsEnabled(mediaQuery.matches);
+      if (!mediaQuery.matches) setIsVisible(false);
     };
-
     updateEnabled();
     mediaQuery.addEventListener("change", updateEnabled);
     return () => mediaQuery.removeEventListener("change", updateEnabled);
@@ -128,104 +102,108 @@ export function SmoothCursor({
   useEffect(() => {
     if (!isEnabled) return;
 
-    let timeout: ReturnType<typeof setTimeout> | null = null;
-
-    const updateVelocity = (currentPos: Position) => {
-      const currentTime = Date.now();
-      const deltaTime = currentTime - lastUpdateTime.current;
-
-      if (deltaTime > 0) {
-        velocity.current = {
-          x: (currentPos.x - lastMousePos.current.x) / deltaTime,
-          y: (currentPos.y - lastMousePos.current.y) / deltaTime,
-        };
-      }
-
-      lastUpdateTime.current = currentTime;
-      lastMousePos.current = currentPos;
+    /* A damped spring per channel, stepped on requestAnimationFrame —
+       the same stiffness and damping the cursor always used, without a
+       motion library. Rotation and scale use their own, looser springs. */
+    const channels = {
+      x:   { pos: 0, vel: 0, to: 0, k: springConfig.stiffness, c: springConfig.damping },
+      y:   { pos: 0, vel: 0, to: 0, k: springConfig.stiffness, c: springConfig.damping },
+      rot: { pos: 0, vel: 0, to: 0, k: 300, c: 60 },
+      sc:  { pos: 1, vel: 0, to: 1, k: 500, c: 35 },
     };
+    const mass = springConfig.mass;
+    let last = { x: 0, y: 0, t: performance.now() };
+    let prevAngle = 0, turned = 0, first = true;
+    let scaleTimer: ReturnType<typeof setTimeout> | null = null;
+    let frame = 0, prevTime = performance.now();
 
-    const smoothPointerMove = (e: PointerEvent) => {
-      if (!isTrackablePointer(e.pointerType)) return;
-
-      setIsVisible(true);
-
-      const currentPos = { x: e.clientX, y: e.clientY };
-      updateVelocity(currentPos);
-
-      const speed = Math.sqrt(
-        Math.pow(velocity.current.x, 2) + Math.pow(velocity.current.y, 2)
+    const step = (now: number) => {
+      const dt = Math.min((now - prevTime) / 1000, 1 / 30);
+      prevTime = now;
+      for (const ch of Object.values(channels)) {
+        const a = (ch.k * (ch.to - ch.pos) - ch.c * ch.vel) / mass;
+        ch.vel += a * dt;
+        ch.pos += ch.vel * dt;
+      }
+      const el = node.current;
+      if (el) {
+        el.style.transform =
+          `translate(${channels.x.pos}px, ${channels.y.pos}px) translate(-50%, -50%) rotate(${channels.rot.pos}deg) scale(${channels.sc.pos})`;
+      }
+      const resting = Object.values(channels).every(
+        (ch) => Math.abs(ch.to - ch.pos) < springConfig.restDelta && Math.abs(ch.vel) < springConfig.restDelta,
       );
-
-      cursorX.set(currentPos.x);
-      cursorY.set(currentPos.y);
-
-      if (speed > 0.1) {
-        const currentAngle =
-          Math.atan2(velocity.current.y, velocity.current.x) * (180 / Math.PI) + 90;
-
-        let angleDiff = currentAngle - previousAngle.current;
-        if (angleDiff > 180) angleDiff -= 360;
-        if (angleDiff < -180) angleDiff += 360;
-        accumulatedRotation.current += angleDiff;
-        rotation.set(accumulatedRotation.current);
-        previousAngle.current = currentAngle;
-
-        scale.set(0.95);
-
-        if (timeout !== null) clearTimeout(timeout);
-        timeout = setTimeout(() => {
-          scale.set(1);
-        }, 150);
-      }
+      frame = resting ? 0 : requestAnimationFrame(step);   // idle until the pointer moves
+    };
+    const wake = () => {
+      if (!frame) { prevTime = performance.now(); frame = requestAnimationFrame(step); }
     };
 
-    let rafId = 0;
-    const throttledPointerMove = (e: PointerEvent) => {
+    const onMove = (e: PointerEvent) => {
       if (!isTrackablePointer(e.pointerType)) return;
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        smoothPointerMove(e);
-        rafId = 0;
-      });
+      setIsVisible(true);
+      if (first) {
+        // Start where the pointer is, not sliding in from the corner.
+        channels.x.pos = channels.x.to = e.clientX;
+        channels.y.pos = channels.y.to = e.clientY;
+        first = false;
+      }
+      const now = performance.now();
+      const dt = now - last.t;
+      const vx = dt > 0 ? (e.clientX - last.x) / dt : 0;
+      const vy = dt > 0 ? (e.clientY - last.y) / dt : 0;
+      last = { x: e.clientX, y: e.clientY, t: now };
+
+      channels.x.to = e.clientX;
+      channels.y.to = e.clientY;
+
+      if (Math.hypot(vx, vy) > 0.1) {
+        const angle = Math.atan2(vy, vx) * (180 / Math.PI) + 90;
+        let diff = angle - prevAngle;
+        if (diff > 180) diff -= 360;
+        if (diff < -180) diff += 360;
+        turned += diff;
+        channels.rot.to = turned;
+        prevAngle = angle;
+        channels.sc.to = 0.95;
+        if (scaleTimer) clearTimeout(scaleTimer);
+        scaleTimer = setTimeout(() => { channels.sc.to = 1; wake(); }, 150);
+      }
+      wake();
     };
 
     document.body.style.cursor = "none";
     document.documentElement.classList.add("custom-cursor-active");
-    window.addEventListener("pointermove", throttledPointerMove, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true });
 
     return () => {
-      window.removeEventListener("pointermove", throttledPointerMove);
+      window.removeEventListener("pointermove", onMove);
       document.body.style.cursor = "auto";
       document.documentElement.classList.remove("custom-cursor-active");
-      if (rafId) cancelAnimationFrame(rafId);
-      if (timeout !== null) clearTimeout(timeout);
+      cancelAnimationFrame(frame);
+      if (scaleTimer) clearTimeout(scaleTimer);
     };
-  }, [cursorX, cursorY, rotation, scale, isEnabled]);
+  }, [isEnabled, springConfig.stiffness, springConfig.damping, springConfig.mass]);
 
   if (!isEnabled) return null;
 
   return (
-    <motion.div
+    <div
+      ref={node}
+      aria-hidden="true"
       style={{
         position: "fixed",
-        left: cursorX,
-        top: cursorY,
-        translateX: "-50%",
-        translateY: "-50%",
-        rotate: rotation,
-        scale: scale,
+        left: 0,
+        top: 0,
         zIndex: 99999,
         pointerEvents: "none",
         willChange: "transform",
         opacity: isVisible ? 1 : 0,
+        transition: "opacity 150ms linear",
       }}
-      initial={false}
-      animate={{ opacity: isVisible ? 1 : 0 }}
-      transition={{ duration: 0.15 }}
     >
       {cursor}
-    </motion.div>
+    </div>
   );
 }
 

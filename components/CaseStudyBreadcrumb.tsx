@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 const MONO = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 
@@ -13,11 +13,35 @@ interface Props {
 /* Reading progress — thin bar pinned to the very top of the viewport,
    above the glass nav. Gives readers a sense of place in long case studies. */
 function ReadingProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
+  const bar = useRef<HTMLDivElement>(null);
+
+  /* Eases toward the scroll position each frame, so the bar trails the
+     page smoothly instead of jumping with every wheel tick. */
+  useEffect(() => {
+    let shown = 0, frame = 0;
+    const tick = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const target = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      shown += (target - shown) * 0.18;
+      const settled = Math.abs(target - shown) < 0.0005;
+      if (settled) shown = target;
+      if (bar.current) bar.current.style.transform = `scaleX(${shown})`;
+      frame = settled ? 0 : requestAnimationFrame(tick);   // idle once caught up
+    };
+    const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+    wake();
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", wake);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", wake);
+      window.removeEventListener("resize", wake);
+    };
+  }, []);
 
   return (
-    <motion.div
+    <div
+      ref={bar}
       aria-hidden="true"
       style={{
         position: "fixed",
@@ -26,7 +50,7 @@ function ReadingProgress() {
         right: 0,
         height: 2,
         transformOrigin: "0% 50%",
-        scaleX,
+        transform: "scaleX(0)",
         background: "linear-gradient(90deg, #FF2929, #FFD029)",
         zIndex: 60,
         pointerEvents: "none",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "@/lib/motion";
 import { useEffect, useState } from "react";
 import { useChatContext } from "./ChatContext";
 import { HugeiconsIcon } from "@hugeicons/react";

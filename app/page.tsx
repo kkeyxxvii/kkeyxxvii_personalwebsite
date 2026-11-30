@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Rise, Reveal } from "cube-motion/react";
+import { Rise, Reveal } from "@/components/Reveal";
 import ProjectTile from "@/components/ProjectTile";
 import { visibleProjects } from "@/lib/projects";
 import { EXPERIENCE, PRINCIPLES } from "@/lib/site";

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion } from "@/lib/motion";
 import { FadeUp, ScrollReveal, ScrollStaggerGrid, ScrollStaggerItem } from "@/components/Animate";
 
 const MONO    = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
