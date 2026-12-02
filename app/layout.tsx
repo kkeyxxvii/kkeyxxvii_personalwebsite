@@ -10,6 +10,8 @@ import Footer        from "@/components/Footer";
 import ChatPanel     from "@/components/ChatPanel";
 import ShiftLayout   from "@/components/ShiftLayout";
 import AboutModal    from "@/components/AboutModal";
+import { InteractionRoot } from "@/components/Expressive";
+import "./expressive.css";
 import { ChatProvider } from "@/components/ChatContext";
 
 /* ── BDO Grotesk — display and UI ───────────────
@@ -130,6 +132,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
           {/* About — full-screen modal overlay */}
           <AboutModal />
+          <InteractionRoot />
 
         </ChatProvider>
 

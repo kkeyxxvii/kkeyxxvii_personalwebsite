@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { visibleProjects } from "@/lib/projects";
+import { Arrow } from "@/components/Expressive";
 
 const MONO    = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
-const DISPLAY = "var(--font-bdo), var(--font-inter), system-ui, sans-serif";
 
 /* Closes every case study with where to go next. Order follows the
    content model, wrapping at the end so there is always a next. */
@@ -26,17 +26,22 @@ export default function NextProject() {
         </Link>
       </div>
 
-      <Link href={next.slug} className="group block pt-10 md:pt-14">
-        <p style={{ margin: "0 0 14px", fontFamily: MONO, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--ink-2)" }}>
-          Next case study
-        </p>
-        <p className="u-mark" style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(1.7rem, 4.6vw, 3.5rem)", fontWeight: 300, lineHeight: 1.08, letterSpacing: "-0.03em", color: "var(--ink)", maxWidth: "20ch", textDecorationColor: "transparent" }}>
-          {next.title} <span aria-hidden="true">→</span>
-        </p>
-        <p style={{ margin: "16px 0 0", fontFamily: DISPLAY, fontSize: 15, color: "var(--ink-2)" }}>
-          {next.metric && <span data-metric style={{ color: "var(--ink)", fontWeight: 600 }}>{next.metric} · </span>}
-          {next.subtitle} · {next.year}
-        </p>
+      <Link href={next.slug} className="next-card tile spot group block mt-10 md:mt-14 p-8 md:p-14 heat-stage" style={{ borderRadius: 32 }}>
+        <div className="heat-orb" aria-hidden="true" style={{ right: "-20%", top: "-60%", width: "min(60vw, 720px)" }} />
+        <div className="relative flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10" style={{ zIndex: 1 }}>
+          <div>
+            <p className="kicker" style={{ margin: "0 0 18px" }}>Next case study</p>
+            <p className="display" style={{ margin: 0, fontSize: "var(--display-l)", maxWidth: "18ch" }}>
+              {next.title}
+            </p>
+            <div className="flex flex-wrap gap-2 mt-8">
+              {next.metric && <span data-metric className="chip chip--heat">{next.metric}</span>}
+              <span className="chip">{next.subtitle}</span>
+              <span className="chip tnum">{next.year}</span>
+            </div>
+          </div>
+          <span className="next-card__go" aria-hidden="true"><Arrow size={34} /></span>
+        </div>
       </Link>
     </nav>
   );

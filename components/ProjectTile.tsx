@@ -166,51 +166,44 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 /* ── Tile: frame + caption ──────────────────────────────────
-   The one way a project is shown anywhere on the site. `index` drives
-   the catalogue number; `className` lets a grid give it a span. */
+   The one way a project is shown anywhere on the site. The frame lifts
+   and lights under the pointer, the media drifts, the outlined index
+   number fills with heat, and a "view" pill rises from the frame. */
 export default function ProjectTile({
-  project, index, className = "",
-}: { project: Project; index: number; className?: string }) {
+  project, index, className = "", feature = false,
+}: { project: Project; index: number; className?: string; feature?: boolean }) {
   return (
-    <Link href={project.slug} className={`group block ${className}`}>
-      <ProjectCard project={project} />
+    <Link href={project.slug} className={`ptile group block ${className}`} aria-label={`${project.title} — case study`}>
+      <div className="ptile-frame spot" style={{ boxShadow: "var(--tile-shadow)" }}>
+        <ProjectCard project={project} />
+        <span className="ptile-cta btn btn--ink" style={{ minHeight: 40, padding: "9px 18px", fontSize: 13 }} aria-hidden="true">
+          View case study
+          <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={2.2} />
+        </span>
+      </div>
 
-      <div style={{ paddingTop: 14 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-          <span className="card-index" style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.14em", lineHeight: 1 }}>
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <span className="card-rule" style={{ flex: 1 }} />
-          <HugeiconsIcon
-            className="card-arrow" icon={ArrowUpRight01Icon} size={13} strokeWidth={2} aria-hidden="true"
-            style={{ display: "block", color: "var(--ink)", flexShrink: 0 }}
-          />
-        </div>
-
-        <h3
-          style={{
-            margin: 0, fontFamily: DISPLAY, fontSize: "clamp(17px, 1.7vw, 23px)", fontWeight: 600,
-            color: "var(--ink)", lineHeight: 1.25, letterSpacing: "-0.018em", textWrap: "balance",
-          }}
-        >
-          {project.title}
-        </h3>
-
-        {project.challenge && (
-          <p style={{ margin: "8px 0 0", fontFamily: DISPLAY, fontSize: 14, lineHeight: 1.5, color: "var(--ink-2)", maxWidth: "46ch" }}>
-            {project.challenge}
-          </p>
-        )}
-
-        <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 10px" }}>
-          {project.metric && (
-            <span data-metric className="u-mark-soft" style={{ fontFamily: DISPLAY, fontSize: 14, fontWeight: 600, color: "var(--ink)", letterSpacing: "-0.005em" }}>
-              {project.metric}
-            </span>
+      <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "0 18px", paddingTop: 22, alignItems: "start" }}>
+        <span className="ptile-num outline-text tnum" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <div>
+          <h3
+            style={{
+              margin: 0, fontFamily: DISPLAY,
+              fontSize: feature ? "clamp(22px, 2.4vw, 34px)" : "clamp(19px, 1.9vw, 26px)",
+              fontWeight: 600, color: "var(--ink)", lineHeight: 1.12, letterSpacing: "-0.028em", textWrap: "balance",
+            }}
+          >
+            {project.title}
+          </h3>
+          {project.challenge && (
+            <p style={{ margin: "10px 0 0", fontFamily: DISPLAY, fontSize: 15, lineHeight: 1.5, color: "var(--ink-2)", maxWidth: "48ch" }}>
+              {project.challenge}
+            </p>
           )}
-          <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--ink-3)", lineHeight: 1.5 }}>
-            {project.subtitle} · {project.year} · {project.role}
-          </span>
+          <div style={{ marginTop: 16, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+            {project.metric && <span data-metric className="chip chip--heat">{project.metric}</span>}
+            <span className="chip">{project.subtitle}</span>
+            <span className="chip tnum">{project.year}</span>
+          </div>
         </div>
       </div>
     </Link>

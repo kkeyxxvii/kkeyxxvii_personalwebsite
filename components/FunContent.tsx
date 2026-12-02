@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { PageHero } from "@/components/Expressive";
 import Image from "next/image";
 import { motion } from "@/lib/motion";
-import { FadeUp, ScrollReveal, ScrollStaggerGrid, ScrollStaggerItem } from "@/components/Animate";
+import { ScrollReveal, ScrollStaggerGrid, ScrollStaggerItem } from "@/components/Animate";
 
 const MONO    = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 const DISPLAY = "var(--font-bdo), var(--font-inter), system-ui, sans-serif";
@@ -457,38 +458,19 @@ export default function FunContent() {
   return (
     <div>
 
-      {/* ── Hero ────────────────────────────────────── */}
-      <div className="px-5 md:px-[42px] pt-[88px] pb-12">
-        <FadeUp delay={0} className="flex flex-col items-center text-center">
-          <h1
-            className="leading-[1.15] mb-6"
-            style={{
-              fontFamily: DISPLAY,
-              fontSize:   "1.75rem",
-              fontWeight: 300,
-              color:      "var(--ink)",
-              maxWidth:   "min(820px, 100%)",
-            }}
-          >
-            I lose sleep to{" "}
-            <em className="not-italic" style={{ fontWeight: 600 }}>design systems</em>
-            {", product thinking, & side projects."}
-          </h1>
-          <p
-            style={{
-              fontFamily:    MONO,
-              fontSize:      11,
-              color:         "var(--ink-3)",
-              maxWidth:      "min(540px, 100%)",
-              lineHeight:    1.7,
-              letterSpacing: "0.03em",
-            }}
-          >
-            Design is my craft, but I make time to explore new tools, mentor designers, and build
-            things that push creative boundaries. Currently shaping enterprise access control at Genea.
-          </p>
-        </FadeUp>
-      </div>
+      <PageHero
+        index="06"
+        label={`Playground · ${funProjects.length} experiments`}
+        size="xl"
+        orb="right"
+        lines={[
+          <span key="a">I lose sleep to</span>,
+          <b key="b" className="heat-text lg:pl-[8vw] inline-block">design systems,</b>,
+          <span key="c">product thinking</span>,
+          <span key="d" className="lg:pl-[8vw] inline-block">&amp; side projects.</span>,
+        ]}
+        lede={<>Design is my craft, but I make time to explore new tools, mentor designers, and build things that push creative boundaries. Currently shaping enterprise access control at Genea.</>}
+      />
 
       {/* ── Masonry grid — scroll-triggered stagger ── */}
       <div className="px-6 md:px-10">
@@ -500,7 +482,7 @@ export default function FunContent() {
                 href={project.url}
                 target={project.url === "#" ? undefined : "_blank"}
                 rel={project.url !== "#" ? "noreferrer" : undefined}
-                className="block group hover:opacity-90 transition-opacity"
+                className="block group fun-tile"
               >
                 <FunCard project={project} />
               </Link>

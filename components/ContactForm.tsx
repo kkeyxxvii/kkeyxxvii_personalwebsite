@@ -74,7 +74,7 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="contact-btn contact-btn--solid" style={{ cursor: "pointer" }}>
+        <button type="submit" className="btn btn--heat" data-magnetic>
           Open in my email app
         </button>
         <p role="status" style={{ margin: 0, fontSize: 14, color: "var(--ink-2)" }}>

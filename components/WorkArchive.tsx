@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import ProjectTile from "@/components/ProjectTile";
+import { PageHero } from "@/components/Expressive";
 import { visibleProjects, WORK_CATEGORIES, type WorkCategory } from "@/lib/projects";
 
 const MONO    = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
-const DISPLAY = "var(--font-bdo), var(--font-inter), system-ui, sans-serif";
+const DISPLAY = "var(--font-display)";
 
 type Filter = "All" | WorkCategory;
 const FILTERS: Filter[] = ["All", ...WORK_CATEGORIES];
@@ -20,22 +21,36 @@ export default function WorkArchive() {
     f === "All" ? visibleProjects.length : visibleProjects.filter((p) => p.categories.includes(f)).length;
 
   return (
-    <div className="px-5 md:px-[42px] pt-14 md:pt-24 pb-24">
-      <header className="pb-10 md:pb-14">
-        <p style={{ margin: "0 0 18px", fontFamily: MONO, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--ink-2)" }}>
-          Work · {visibleProjects.length} case studies
-        </p>
-        <h1 style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(2rem, 6.2vw, 4.5rem)", fontWeight: 300, lineHeight: 1.04, letterSpacing: "-0.035em", color: "var(--ink)", maxWidth: "16ch" }}>
-          Complex products, made <span style={{ fontWeight: 600 }}>simpler to operate.</span>
-        </h1>
-      </header>
+    <div className="pb-24">
+      <PageHero
+        index="02"
+        label={`Work · ${visibleProjects.length} case studies`}
+        size="xxl"
+        lines={[
+          <span key="a">Complex products,</span>,
+          <span key="b" className="lg:pl-[10vw] inline-block">made <b className="heat-text">simpler</b></span>,
+          <span key="c">to operate.</span>,
+        ]}
+        aside={
+          <div className="tile spot p-6">
+            <p className="kicker" style={{ margin: "0 0 10px" }}>In the archive</p>
+            <p style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(4rem, 7vw, 6.5rem)", fontWeight: 600, lineHeight: 0.85, letterSpacing: "-0.06em" }} className="tnum">
+              {String(visibleProjects.length).padStart(2, "0")}
+            </p>
+            <p style={{ margin: "14px 0 0", fontFamily: DISPLAY, fontSize: 15, lineHeight: 1.45, color: "var(--ink-2)" }}>
+              Access control, AI agents, dashboards and public services — each with the problem, the decision and the outcome.
+            </p>
+          </div>
+        }
+      />
 
+      <div className="px-5 md:px-[42px]">
       {/* Filters scroll sideways on a phone rather than wrapping to three rows */}
       <div
         role="tablist"
         aria-label="Filter work by category"
-        className="flex items-center gap-2 overflow-x-auto pb-4"
-        style={{ borderBottom: "1px solid rgba(var(--ink-rgb),0.08)", scrollbarWidth: "none" }}
+        className="flex items-center gap-2 overflow-x-auto p-2 tile"
+        style={{ scrollbarWidth: "none", borderRadius: 999, width: "fit-content", maxWidth: "100%" }}
       >
         {FILTERS.map((f) => {
           const on = active === f;
@@ -45,7 +60,7 @@ export default function WorkArchive() {
               role="tab"
               aria-selected={on}
               onClick={() => setActive(f)}
-              className="filter-pill"
+              className="filter-pill filter-pill--xl"
               data-on={on}
             >
               {f}
@@ -56,13 +71,17 @@ export default function WorkArchive() {
       </div>
 
       {shown.length > 0 ? (
-        <div key={active} role="tabpanel" className="tab-panel--entering grid grid-cols-1 sm:grid-cols-12 gap-x-6 gap-y-14 pt-6">
+        <div key={active} role="tabpanel" className="tab-panel--entering grid grid-cols-1 sm:grid-cols-12 gap-x-8 gap-y-20 pt-14">
           {shown.map((project, i) => (
             <ProjectTile
               key={project.id}
               project={project}
               index={i}
-              className={[0, 3].includes(i % 4) ? "sm:col-span-7" : "sm:col-span-5"}
+              feature={i % 4 === 0 || i % 4 === 3}
+              className={[
+                [0, 3].includes(i % 4) ? "sm:col-span-7" : "sm:col-span-5",
+                i % 2 === 1 ? "sm:mt-36" : "",
+              ].join(" ")}
             />
           ))}
         </div>
@@ -78,11 +97,12 @@ export default function WorkArchive() {
               : "The work exists; the write-up is still to come."}
           </p>
           <div className="flex flex-wrap gap-3">
-            <button className="contact-btn contact-btn--solid" onClick={() => setActive("All")}>Show all work</button>
-            {active === "Experiments" && <Link href="/playground" className="contact-btn">Open the playground</Link>}
+            <button className="btn btn--heat" onClick={() => setActive("All")} data-magnetic>Show all work</button>
+            {active === "Experiments" && <Link href="/playground" className="btn btn--ghost" data-magnetic>Open the playground</Link>}
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

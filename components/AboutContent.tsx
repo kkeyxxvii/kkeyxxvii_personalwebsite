@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Rise, Reveal } from "@/components/Reveal";
+import type { CSSProperties } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CursorMagicSelection02Icon, HierarchySquare02Icon, AiBrain01Icon, DashboardSquare02Icon } from "@hugeicons/core-free-icons";
+import { Reveal } from "@/components/Reveal";
+import { PageHero, SectionHead, Band, Arrow } from "@/components/Expressive";
 import { PRINCIPLES, TOOLS } from "@/lib/site";
 
 /* ─── Data ──────────────────────────────────────────────── */
@@ -68,272 +72,170 @@ const SIDE_PROJECTS = [
 ];
 
 /* ─── Style constants ───────────────────────────────────── */
-const MONO = "font-[family-name:var(--font-ibm-mono,var(--font-geist-mono),monospace)]";
-
-/** Thin hairline between sections */
-const DIVIDER = "border-t border-[rgba(var(--ink-rgb),0.07)]";
-
-/* ─── Section label ─────────────────────────────────────── */
-function SectionLabel({ children }: { children: string }) {
-  return (
-    <p className={`text-[11px] tracking-[0.14em] uppercase text-[color:var(--ink-3)] mb-6 ${MONO}`}>
-      {children}
-    </p>
-  );
-}
+const DISPLAY = "var(--font-display)";
+const MONO    = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
+const CAP_ICONS = [CursorMagicSelection02Icon, HierarchySquare02Icon, AiBrain01Icon, DashboardSquare02Icon];
+const TILTS = [-4, 3, -2, 5, -3, 2];
+const SEC = "px-5 md:px-[42px] pt-24 md:pt-36";
 
 /* ══════════════════════════════════════════════════════════ */
 export default function AboutContent() {
   return (
-    /** Outer page wrapper — sets horizontal rhythm */
-    <div className="px-6 md:px-10">
+    <div>
+      <PageHero
+        index="03"
+        id="about-headline"
+        label="About · Senior Product Designer"
+        size="xl"
+        orb="left"
+        lines={[
+          <span key="a">Curiosity drives</span>,
+          <span key="b" className="lg:pl-[8vw] inline-block">the work.</span>,
+          <b key="c">Clarity drives</b>,
+          <b key="d" className="heat-text lg:pl-[8vw] inline-block">the design.</b>,
+        ]}
+        aside={
+          <figure className="tile spot float overflow-hidden" style={{ margin: 0, padding: 10, "--rot": "3deg" } as CSSProperties}>
+            <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4 / 5", borderRadius: 20 }}>
+              <Image src={aboutImages[0].src} alt="Kartikey Panchal" fill className="object-cover" sizes="(min-width: 1024px) 22vw, 90vw" priority />
+            </div>
+            <figcaption className="kicker flex items-center justify-between" style={{ padding: "12px 6px 4px" }}>
+              <span>Ahmedabad, IN</span><span>GMT+5:30</span>
+            </figcaption>
+          </figure>
+        }
+        lede={
+          <>
+            Senior Product Designer, 9 years in enterprise SaaS and security. Currently at{" "}
+            <strong style={{ fontWeight: 600, color: "var(--ink)" }}>Genea</strong>, designing access control software
+            trusted by enterprise teams across North America. Previously Ripple Design, TriCore InfoTech, DesignNBuy.
+          </>
+        }
+      />
 
-      {/** ── Max-width container — centres all content ── */}
-      <div className="max-w-2xl">
-
-        {/* ════════════════════════════════════════════
-            § HERO
-        ════════════════════════════════════════════ */}
-        <section aria-labelledby="about-headline">
-          <Rise className="pt-24 pb-3">
-            <h1
-              id="about-headline"
-              className="text-[clamp(1.75rem,3.5vw,3.25rem)] leading-[1.15] font-normal text-[color:var(--ink)] font-[family-name:var(--font-geist-sans)]"
+      {/* ── Photo strip: off-axis, straightens under the pointer ── */}
+      <section aria-label="Photos" className="photo-strip">
+        <div className="flex gap-6 overflow-x-auto px-5 md:px-[42px] py-10" style={{ scrollbarWidth: "none" }}>
+          {aboutImages.slice(1).map((img, i) => (
+            <div
+              key={img.src}
+              className="photo-card relative shrink-0 overflow-hidden"
+              style={{ width: "clamp(200px, 22vw, 300px)", aspectRatio: "4 / 5", "--tilt": `${TILTS[i % TILTS.length]}deg` } as CSSProperties}
             >
-              Curiosity drives the work. <span style={{ fontWeight: 600 }}>Clarity drives the design.</span>
-            </h1>
-          </Rise>
+              <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="300px" />
+            </div>
+          ))}
+        </div>
+      </section>
 
-          <Rise className="pb-14" delay={120}>
-            <p className="text-sm text-[color:var(--ink-2)] leading-relaxed mb-3">
-              Senior Product Designer, 9 years in enterprise SaaS and security. Currently at <strong className="font-medium text-[color:var(--ink)]">Genea</strong>, designing
-              access control software trusted by enterprise teams across North America.
-              Previously Ripple Design, TriCore InfoTech, DesignNBuy.
+      {/* ── Story ─────────────────────────────────────────── */}
+      <section aria-labelledby="story-heading" className={SEC}>
+        <SectionHead num="01" id="story-heading" kicker="The story" title={<>From graphics to <b>systems</b></>} />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 pt-14">
+          <p className="display lg:col-span-7" style={{ margin: 0, fontSize: "var(--display-m)", lineHeight: 1.18, letterSpacing: "-0.03em", maxWidth: "24ch" }}>
+            I take high-stakes operational workflows — access control, compliance, analytics — and make them{" "}
+            <b className="heat-text">safe to run at speed.</b>
+          </p>
+          <Reveal targets="children" className="lg:col-span-5 flex flex-col gap-5" style={{ fontFamily: DISPLAY, fontSize: 17, lineHeight: 1.6, color: "var(--ink-2)" }}>
+            <p style={{ margin: 0 }}>
+              Over the last 9+ years, I&apos;ve evolved from graphic design to UX, product design, and systems
+              thinking — helping transform complex workflows into experiences that feel simple, intuitive, and scalable.
             </p>
-            <p className={`text-xs tracking-[0.14em] uppercase text-[color:var(--ink-3)] ${MONO}`}>
-              Ahmedabad, India · GMT+5:30 · open to remote
+            <p style={{ margin: 0 }}>
+              Recent work cut misconfiguration errors 62%, support tickets 34%, and delete misclicks 90%.
             </p>
-          </Rise>
-        </section>
-
-        {/* ════════════════════════════════════════════
-            § ABOUT
-        ════════════════════════════════════════════ */}
-        <section aria-label="About Kartikey" className={`${DIVIDER} py-14`}>
-          <SectionLabel>About</SectionLabel>
-          <Reveal targets="children" className="space-y-4">
-              <p className="text-sm text-[color:var(--ink-2)] leading-relaxed">
-                Senior Product Designer at{" "}
-                <strong className="font-medium text-[color:var(--ink)]">Genea</strong>,
-                building access control and security products trusted by enterprise teams across North America.
-              </p>
-              <p className="text-sm text-[color:var(--ink-2)] leading-relaxed">
-                Over the last 9+ years, I&apos;ve evolved from graphic design to UX, product design, and systems
-                thinking — helping transform complex workflows into experiences that feel simple, intuitive, and scalable.
-              </p>
-              <p className="text-sm text-[color:var(--ink-2)] leading-relaxed">
-                I take high-stakes operational workflows — access control, compliance, analytics — and make them
-                safe to run at speed. Recent work cut misconfiguration errors 62%, support tickets 34%, and
-                delete misclicks 90%.
-              </p>
-              <p className="text-sm text-[color:var(--ink-2)] leading-relaxed">
-                Looking for senior and staff product design roles at AI-forward product companies —
-                ideally enterprise SaaS, security, or developer tooling.
-              </p>
-
+            <p style={{ margin: 0 }}>
+              Looking for senior and staff product design roles at AI-forward product companies —
+              ideally enterprise SaaS, security, or developer tooling.
+            </p>
           </Reveal>
-        </section>
+        </div>
+      </section>
 
-        {/* ════════════════════════════════════════════
-            § WHERE I'VE WORKED
-        ════════════════════════════════════════════ */}
-        <Reveal>
-          <section aria-label="Experience" className={`${DIVIDER} py-14`}>
-            <SectionLabel>Where I&apos;ve Worked</SectionLabel>
-            <div className="flex flex-col gap-4">
-              {TIMELINE.map(({ date, org, role }) => (
-                <div
-                  key={org}
-                  className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-3"
-                  style={{ borderBottom: "1px solid rgba(var(--ink-rgb),0.07)" }}
-                >
-                  <span className={`text-[12px] uppercase text-[color:var(--ink-3)] shrink-0 ${MONO}`}>{date}</span>
-                  <p className="text-[15px] font-light text-[color:var(--ink)] leading-snug">
-                    {org} <span className="text-[color:var(--ink-3)]">/ {role}</span>
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-
-        {/* ════════════════════════════════════════════
-            § AT A GLANCE
-        ════════════════════════════════════════════ */}
-        <Reveal>
-          <section aria-label="At a Glance" className={`${DIVIDER} py-14`}>
-            <SectionLabel>At a Glance</SectionLabel>
-            <div className="flex flex-wrap gap-2">
-              {GLANCE_BADGES.map((badge) => (
-                <span
-                  key={badge}
-                  className={`text-[12px] text-[color:var(--ink-2)] font-light px-3 py-1.5 rounded-full ${MONO}`}
-                  style={{
-                    border:     "0.5px solid rgba(var(--ink-rgb),0.12)",
-                    background: "var(--surface-2)",
-                    letterSpacing: "0.01em",
-                  }}
-                >
-                  {badge}
-                </span>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-
-        {/* ════════════════════════════════════════════
-            § FOCUS
-        ════════════════════════════════════════════ */}
-        <Reveal>
-          <section aria-label="Focus areas" className={`${DIVIDER} py-14`}>
-            <SectionLabel>Focus</SectionLabel>
-            <div className="flex flex-col gap-5">
-              {CAPABILITIES.map(({ label, sub }) => (
-                <div key={label}>
-                  <p className={`text-[11px] tracking-[0.1em] uppercase text-[color:var(--ink)] font-medium mb-1 ${MONO}`}>
-                    {label}
-                  </p>
-                  <p className="text-[13px] text-[color:var(--ink-3)] font-light leading-relaxed">{sub}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-
-        {/* ════════════════════════════════════════════
-            § KNOWN FOR
-        ════════════════════════════════════════════ */}
-        <Reveal>
-          <section aria-label="Known For" className={`${DIVIDER} py-14`}>
-            <SectionLabel>Known For</SectionLabel>
-            <div className="flex flex-col gap-3">
-              {KNOWN_FOR.map((item, i) => (
-                <div key={item} className="flex items-start gap-3">
-                  <span className={`text-[10px] text-[color:var(--ink-4)] pt-[3px] shrink-0 tabular-nums ${MONO}`}>
-                    0{i + 1}
-                  </span>
-                  <span className="text-[14px] text-[color:var(--ink-2)] font-light leading-snug">{item}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-
-        {/* ════════════════════════════════════════════
-            § PRINCIPLES + TOOLS
-        ════════════════════════════════════════════ */}
-        <Reveal>
-          <section aria-label="Design principles" className={`${DIVIDER} py-14`}>
-            <SectionLabel>Design Principles</SectionLabel>
-            <ol className="flex flex-col gap-3">
-              {PRINCIPLES.map((item, i) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className={`text-[10px] text-[color:var(--ink-3)] pt-[3px] shrink-0 tabular-nums ${MONO}`}>0{i + 1}</span>
-                  <span className="text-[15px] text-[color:var(--ink)] leading-snug">{item}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section aria-label="Tools" className={`${DIVIDER} py-14`}>
-            <SectionLabel>Tools</SectionLabel>
-            <ul className="flex flex-wrap gap-2">
-              {TOOLS.map((t) => (
-                <li key={t} className={`text-[12px] text-[color:var(--ink)] px-3 py-1.5 rounded-full ${MONO}`} style={{ border: "1px solid rgba(var(--ink-rgb),0.12)" }}>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </section>
-        </Reveal>
-
-        {/* ════════════════════════════════════════════
-            § SIDE PROJECTS
-        ════════════════════════════════════════════ */}
-        <Reveal>
-          <section aria-label="Side Projects" className={`${DIVIDER} py-14`}>
-            <SectionLabel>Side Projects</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {SIDE_PROJECTS.map(({ name, desc }) => (
-                <div
-                  key={name}
-                  className="px-4 py-3.5 rounded-xl"
-                  style={{ border: "0.5px solid rgba(var(--ink-rgb),0.10)", background: "var(--surface-2)" }}
-                >
-                  <p className="text-[13px] font-medium text-[color:var(--ink)] mb-1">{name}</p>
-                  <p className="text-[12px] text-[color:var(--ink-3)] font-light leading-snug">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-
-      </div>{/* /max-w container */}
-
-      {/* ════════════════════════════════════════════
-          § PHOTO GALLERY  (full-bleed, outside container)
-      ════════════════════════════════════════════ */}
-      <Reveal>
-        <section aria-label="Photos" className={`${DIVIDER} py-14`}>
-          <div className="max-w-2xl mb-6">
-            <SectionLabel>Photos</SectionLabel>
-          </div>
-          <div className="flex gap-4 overflow-x-auto pb-2 -mx-6 px-6 md:-mx-10 md:px-10">
-            {aboutImages.map((img, i) => (
-              <div
-                key={i}
-                className="relative shrink-0 w-[200px] h-[240px] rounded-lg overflow-hidden bg-[var(--surface-2)]"
-              >
-                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="200px" />
-              </div>
-            ))}
-          </div>
-        </section>
-      </Reveal>
-
-      {/* ════════════════════════════════════════════
-          § CONTACT
-      ════════════════════════════════════════════ */}
-      <div className="max-w-2xl">
-        <Reveal>
-          <section aria-label="Contact" className={`${DIVIDER} py-14 pb-24`}>
-            <SectionLabel>Contact</SectionLabel>
-            <p className="text-sm text-[color:var(--ink-2)] leading-relaxed mb-3">
-              Open to senior and staff design roles at product-led, AI-forward companies.
-              Based in Ahmedabad, India (GMT+5:30), open to remote.
-            </p>
-            <div className="flex flex-col gap-1">
-              <Link
-                href="mailto:kkeyxxvii@gmail.com"
-                className="text-sm underline underline-offset-2 font-medium text-[color:var(--ink)] hover:text-[#FF2929] transition-colors w-fit"
-              >
-                kkeyxxvii@gmail.com
-              </Link>
-              <Link
-                href="https://www.linkedin.com/in/kkeyxxvii"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm underline underline-offset-2 font-medium text-[color:var(--ink)] hover:text-[#FF2929] transition-colors w-fit"
-              >
-                linkedin.com/in/kkeyxxvii
-              </Link>
-            </div>
-          </section>
-        </Reveal>
+      {/* ── At a glance, as the band ───────────────────────── */}
+      <div className="pt-16 md:pt-24">
+        <Band items={GLANCE_BADGES} ghost={KNOWN_FOR} />
       </div>
 
+      {/* ── Focus: bento ──────────────────────────────────── */}
+      <section aria-labelledby="focus-heading" className={SEC}>
+        <SectionHead num="02" id="focus-heading" kicker="Focus" title={<>Where I go <b>deep</b></>} />
+        <Reveal as="ul" targets="children" className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-12" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {CAPABILITIES.map(({ label, sub }, i) => (
+            <li key={label} className={`tile spot tile--lift p-8 flex flex-col gap-12 ${i === 2 ? "tile--heat" : ""}`} style={{ minHeight: 230 }}>
+              <div className="flex items-start justify-between">
+                <span className="icon-disc"><HugeiconsIcon icon={CAP_ICONS[i]} size={22} strokeWidth={1.8} aria-hidden="true" /></span>
+                <span className="tnum" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em", opacity: 0.7 }}>{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <div>
+                <h3 style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1 }}>{label}</h3>
+                <p style={{ margin: "12px 0 0", fontFamily: DISPLAY, fontSize: 15, lineHeight: 1.5, color: i === 2 ? "inherit" : "var(--ink-2)", opacity: i === 2 ? 0.86 : 1 }}>{sub}</p>
+              </div>
+            </li>
+          ))}
+        </Reveal>
+      </section>
+
+      {/* ── Known for + principles ───────────────────────── */}
+      <section aria-labelledby="known-heading" className={SEC}>
+        <SectionHead num="03" id="known-heading" kicker="Known for, and how" title={<>What people <b>count on</b></>} />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-14 pt-12">
+          {[{ t: "Known for", list: KNOWN_FOR }, { t: "Design principles", list: PRINCIPLES }].map(({ t, list }) => (
+            <div key={t}>
+              <h3 className="kicker" style={{ margin: "0 0 10px" }}>{t}</h3>
+              <Reveal as="ol" targets="children" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                {list.map((item, i) => (
+                  <li key={item} className="principle flex items-baseline gap-5 py-5" style={{ borderTop: "1px solid var(--line)" }}>
+                    <span className="tnum principle__n" style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.12em" }}>{String(i + 1).padStart(2, "0")}</span>
+                    <span style={{ fontFamily: DISPLAY, fontSize: "clamp(19px, 1.7vw, 24px)", fontWeight: 500, letterSpacing: "-0.022em", lineHeight: 1.2, color: "var(--ink)" }}>{item}</span>
+                  </li>
+                ))}
+              </Reveal>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Where I've worked ────────────────────────────── */}
+      <section aria-labelledby="worked-heading" className={SEC}>
+        <SectionHead
+          num="04" id="worked-heading" kicker="Experience" title={<>Where I&apos;ve <b>worked</b></>}
+          action={<Link href="/resume" className="btn btn--ghost" style={{ minHeight: 44, padding: "10px 18px" }} data-magnetic>Full résumé <Arrow size={14} /></Link>}
+        />
+        <Reveal as="ol" targets="children" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {TIMELINE.map(({ date, org, role }) => (
+            <li key={org} className="xp-row">
+              <Link href="/resume" className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-1 items-baseline px-2 md:px-5 py-6" aria-label={`${role} at ${org}, ${date} — see résumé`}>
+                <span className="md:col-span-2 tnum" style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.08em", color: "var(--ink-2)" }}>{date}</span>
+                <span className="md:col-span-6"><span className="xp-co" style={{ fontFamily: DISPLAY, fontSize: "clamp(1.8rem, 3.8vw, 3.4rem)", fontWeight: 500, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--ink)" }}>{org}</span></span>
+                <span className="md:col-span-4" style={{ fontFamily: DISPLAY, fontSize: 16, color: "var(--ink-2)" }}>{role}</span>
+              </Link>
+            </li>
+          ))}
+        </Reveal>
+        <div style={{ borderTop: "1px solid var(--line)" }} />
+      </section>
+
+      {/* ── Tools + side projects ────────────────────────── */}
+      <section aria-labelledby="side-heading" className={`${SEC} pb-8`}>
+        <SectionHead num="05" id="side-heading" kicker="After hours" title={<>Side projects &amp; <b>tools</b></>} />
+        <Reveal as="ul" targets="children" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-12" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {SIDE_PROJECTS.map(({ name, desc }, i) => (
+            <li key={name} className={`tile spot tile--lift p-7 flex flex-col justify-between gap-10 ${i === 0 ? "tile--ink" : ""}`} style={{ minHeight: 220 }}>
+              <span className="tnum" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em", opacity: 0.7 }}>{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 style={{ margin: 0, fontFamily: DISPLAY, fontSize: 24, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1.05 }}>{name}</h3>
+                <p style={{ margin: "10px 0 0", fontFamily: DISPLAY, fontSize: 14.5, lineHeight: 1.45, color: i === 0 ? "inherit" : "var(--ink-2)", opacity: i === 0 ? 0.78 : 1 }}>{desc}</p>
+              </div>
+            </li>
+          ))}
+        </Reveal>
+        <ul className="flex flex-wrap gap-3 pt-10" style={{ listStyle: "none", margin: 0, padding: 0 }} aria-label="Tools">
+          {TOOLS.map((t) => (
+            <li key={t} className="tile tile--lift" style={{ fontFamily: DISPLAY, fontSize: 17, fontWeight: 500, letterSpacing: "-0.02em", color: "var(--ink)", padding: "12px 20px", borderRadius: 999 }}>{t}</li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
