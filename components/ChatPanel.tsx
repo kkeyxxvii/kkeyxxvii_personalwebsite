@@ -37,7 +37,7 @@ const IconSend = () => (
   <HugeiconsIcon icon={ArrowUp01Icon} size={14} strokeWidth={2.4} color="white" aria-hidden="true" />
 );
 const StarIcon = () => (
-  <HugeiconsIcon icon={SparklesIcon} size={13} strokeWidth={1.5} color="#FF2929" aria-hidden="true" />
+  <HugeiconsIcon icon={SparklesIcon} size={13} strokeWidth={1.5} color="#2b59ff" aria-hidden="true" />
 );
 
 /* ── Reply formatting ──────────────────────────────
@@ -262,7 +262,7 @@ export default function ChatPanel() {
                         msg.role === "user" ? "text-white" : "text-[color:var(--ink-2)]"
                       }`}
                       style={msg.role === "user"
-                        ? { background: "linear-gradient(135deg, #FF2929, #FFD029)", boxShadow: "0 4px 14px rgba(255,41,41,0.25)" }
+                        ? { background: "var(--heat)", boxShadow: "0 4px 14px rgba(43,89,255,0.25)" }
                         : { background: "rgba(var(--surface-rgb),0.82)", backdropFilter: "blur(20px) saturate(160%)", WebkitBackdropFilter: "blur(20px) saturate(160%)", border: "0.5px solid rgba(var(--ink-rgb),0.07)", boxShadow: "0 2px 8px rgba(0,0,0,0.05), inset 0 1px 0 rgba(var(--surface-rgb),0.8)" }
                       }
                     >
@@ -301,7 +301,7 @@ export default function ChatPanel() {
                 type="submit"
                 disabled={!input.trim() || loading}
                 className="w-8 h-8 rounded-lg flex items-center justify-center disabled:opacity-25 transition-opacity shrink-0 cursor-pointer"
-                style={{ background: "linear-gradient(135deg, #FF2929, #FFD029)" }}
+                style={{ background: "var(--heat)" }}
               >
                 <IconSend />
               </button>

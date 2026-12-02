@@ -51,7 +51,7 @@ function ReadingProgress() {
         height: 2,
         transformOrigin: "0% 50%",
         transform: "scaleX(0)",
-        background: "linear-gradient(90deg, #FF2929, #FFD029)",
+        background: "var(--heat)",
         zIndex: 60,
         pointerEvents: "none",
       }}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EDUCATION, EMAIL, EXPERIENCE, LINKEDIN, LOCATION, RESUME_PDF, TOOLS } from "@/lib/site";
 import { visibleProjects } from "@/lib/projects";
 import { PageHero, Arrow } from "@/components/Expressive";
+import SectionRail from "@/components/SectionRail";
 
 export const metadata: Metadata = {
   title: "Résumé — Kartikey Panchal",
@@ -14,11 +15,22 @@ const MONO    = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 const DISPLAY = "var(--font-display)";
 const line    = { borderTop: "1px solid rgba(var(--ink-rgb),0.08)" } as const;
 
+const SECTIONS = [
+  { n: "01", id: "summary",    label: "Summary" },
+  { n: "02", id: "experience", label: "Experience" },
+  { n: "03", id: "projects",   label: "Selected projects" },
+  { n: "04", id: "tools",      label: "Tools" },
+  { n: "05", id: "volunteering", label: "Volunteering" },
+  { n: "06", id: "education",  label: "Education" },
+  { n: "07", id: "contact",    label: "Contact" },
+];
+const idFor = (n: string) => SECTIONS.find((s) => s.n === n)!.id;
+
 function Block({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-6 py-14 md:py-20" style={line}>
+    <section id={idFor(n)} data-rail-section className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-6 py-14 md:py-20" style={line}>
       <div className="md:col-span-3">
-        <div className="md:sticky md:top-28 flex md:flex-col items-baseline md:items-start gap-4">
+        <div className="md:sticky md:top-40 xl:top-28 flex md:flex-col items-baseline md:items-start gap-4">
           <span className="sec-num outline-text" aria-hidden="true" style={{ fontSize: "clamp(3rem, 6vw, 5.5rem)" }}>{n}</span>
           <h2 style={{ margin: 0, fontFamily: DISPLAY, fontSize: 22, fontWeight: 600, letterSpacing: "-0.025em", color: "var(--ink)" }}>
             {title}
@@ -51,7 +63,13 @@ export default function ResumePage() {
           </div>
         }
       />
-      <div className="px-5 md:px-[42px]">
+      {/* Split view: the section index is a sticky toolbar on compact
+          screens and becomes a side panel once there is room for one. */}
+      <div className="px-5 md:px-[42px] xl:grid xl:grid-cols-[232px_minmax(0,1fr)] xl:gap-12">
+      <aside className="contents xl:block xl:pt-14">
+        <SectionRail split label="Résumé sections" status="On this page" items={SECTIONS} />
+      </aside>
+      <div className="pt-6 xl:pt-0">
       <Block n="01" title="Summary">
         <p className="display" style={{ margin: 0, fontSize: "clamp(1.5rem, 2.6vw, 2.25rem)", lineHeight: 1.22, letterSpacing: "-0.025em", maxWidth: "30ch" }}>
           Senior Product Designer at Genea, leading the evolution of enterprise access control experiences.
@@ -122,6 +140,7 @@ export default function ResumePage() {
           <Link href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="u-mark">linkedin.com/in/kkeyxxvii</Link>
         </p>
       </Block>
+      </div>
       </div>
     </div>
   );

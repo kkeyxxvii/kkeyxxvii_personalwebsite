@@ -13,6 +13,7 @@ type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 export default function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [opened, setOpened] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,12 +35,14 @@ export default function ContactForm() {
     }
 
     const body = `${v("message")}\n\n— ${v("name")}\n${v("email")}`;
+    /* Busy while the hand-off to the mail app happens, so a second press
+       does not open a second draft. */
+    setBusy(true);
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(v("subject"))}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
+    window.setTimeout(() => { setBusy(false); setOpened(true); }, 900);
   }
 
   const label = { display: "block", marginBottom: 8, fontFamily: MONO, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--ink-2)" } as const;
-  const err = { margin: "6px 0 0", fontSize: 13, color: "var(--danger)" } as const;
   const field = (name: keyof Errors, text: string, type = "text", auto?: string) => (
     <div>
       <label htmlFor={`c-${name}`} style={label}>{text}</label>
@@ -47,7 +50,7 @@ export default function ContactForm() {
         id={`c-${name}`} name={name} type={type} autoComplete={auto} className="field"
         aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `c-${name}-err` : undefined}
       />
-      {errors[name] && <p id={`c-${name}-err`} role="alert" style={err}>{errors[name]}</p>}
+      {errors[name] && <p id={`c-${name}-err`} role="alert" className="field-error">{errors[name]}</p>}
     </div>
   );
 
@@ -64,7 +67,7 @@ export default function ContactForm() {
           id="c-message" name="message" rows={6} className="field" style={{ resize: "vertical" }}
           aria-invalid={!!errors.message} aria-describedby={errors.message ? "c-message-err" : undefined}
         />
-        {errors.message && <p id="c-message-err" role="alert" style={err}>{errors.message}</p>}
+        {errors.message && <p id="c-message-err" role="alert" className="field-error">{errors.message}</p>}
       </div>
 
       {/* Hidden from people and assistive tech; only automated fillers reach it. */}
@@ -74,11 +77,13 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn btn--heat" data-magnetic>
+        <button type="submit" className="btn btn--heat" data-magnetic aria-busy={busy} aria-disabled={busy}>
           Open in my email app
         </button>
         <p role="status" style={{ margin: 0, fontSize: 14, color: "var(--ink-2)" }}>
-          {opened
+          {busy
+            ? "Opening your email app…"
+            : opened
             ? `Your email app should now have the draft ready — press send there. Nothing opened? Write to ${EMAIL}.`
             : "This prepares the email in your own mail app; nothing is sent from this page."}
         </p>

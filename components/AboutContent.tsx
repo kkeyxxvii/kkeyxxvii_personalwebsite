@@ -8,8 +8,17 @@ import { CursorMagicSelection02Icon, HierarchySquare02Icon, AiBrain01Icon, Dashb
 import { Reveal } from "@/components/Reveal";
 import { PageHero, SectionHead, Band, Arrow } from "@/components/Expressive";
 import { PRINCIPLES, TOOLS } from "@/lib/site";
+import SectionRail from "@/components/SectionRail";
 
 /* ─── Data ──────────────────────────────────────────────── */
+const ABOUT_SECTIONS = [
+  { n: "01", id: "story-heading",  label: "Story" },
+  { n: "02", id: "focus-heading",  label: "Focus" },
+  { n: "03", id: "known-heading",  label: "Known for" },
+  { n: "04", id: "worked-heading", label: "Experience" },
+  { n: "05", id: "side-heading",   label: "After hours" },
+];
+
 const aboutImages = [
   { src: "/about/about1.png", alt: "About image 1" },
   { src: "/about/about2.png", alt: "About image 2" },
@@ -127,6 +136,9 @@ export default function AboutContent() {
           ))}
         </div>
       </section>
+
+      {/* Contextual toolbar: follows the reader through the long page */}
+      <SectionRail label="About sections" items={ABOUT_SECTIONS} className="ctx-toolbar--inset" />
 
       {/* ── Story ─────────────────────────────────────────── */}
       <section aria-labelledby="story-heading" className={SEC}>

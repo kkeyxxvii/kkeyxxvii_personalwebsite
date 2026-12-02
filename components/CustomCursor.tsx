@@ -255,7 +255,7 @@ export default function CustomCursor() {
       {cursorLabel}
     </div>
   ) : (
-    <DefaultCursorSVG color={isHovering ? "#FF2929" : "var(--ink)"} />
+    <DefaultCursorSVG color={isHovering ? "#2b59ff" : "var(--ink)"} />
   );
 
   return <SmoothCursor cursor={cursorNode} />;

@@ -3,7 +3,7 @@
    the shape and keep the ink colour; .di sit inside it and flip to the
    cut-out colour once the shape fills. Filling is a fill-opacity
    transition, so outline → filled is one continuous change rather than
-   a swap between two icons. Styles live in app/expressive.css (.gi). */
+   a swap between two icons. Styles live in app/liquid.css (.gi). */
 
 export type GlassIconName = "home" | "work" | "play" | "resume" | "about" | "contact";
 
@@ -61,10 +61,10 @@ export function GlassIconDefs() {
   return (
     <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute", pointerEvents: "none" }}>
       <defs>
-        <linearGradient id="gi-ember" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff4d5a" />
-          <stop offset="0.55" stopColor="#ff7b54" />
-          <stop offset="1" stopColor="#ffb45c" />
+        <linearGradient id="gi-aurora" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#0e7490" />
+          <stop offset="0.5" stopColor="#2b59ff" />
+          <stop offset="1" stopColor="#6d3df0" />
         </linearGradient>
       </defs>
     </svg>

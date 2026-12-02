@@ -360,6 +360,29 @@ export default function AboutModal() {
     return () => window.removeEventListener("keydown", h);
   }, [closeAbout, expanded]);
 
+  /* Focus: move into the dialog when it opens (and when it switches
+     between modal and full screen), keep Tab inside it, and hand focus
+     back to whatever opened it on close. */
+  useEffect(() => {
+    if (!aboutOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const focusables = () => {
+      const d = document.querySelector<HTMLElement>("[data-about-dialog]");
+      return { d, items: d ? Array.from(d.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])')) : [] };
+    };
+    const t = window.setTimeout(() => { const { d } = focusables(); d?.focus({ preventScroll: true }); }, 30);
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const { d, items } = focusables();
+      if (!d || !items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === d)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", trap);
+    return () => { window.clearTimeout(t); document.removeEventListener("keydown", trap); opener?.focus?.({ preventScroll: true }); };
+  }, [aboutOpen, expanded]);
+
   /* Reset expanded state when modal closes */
   useEffect(() => { if (!aboutOpen) setExpanded(false); }, [aboutOpen]);
 
@@ -371,6 +394,11 @@ export default function AboutModal() {
             /* ── EXPANDED — fullscreen ──────────────────── */
             <motion.div
               key="about-expanded"
+              data-about-dialog
+              role="dialog"
+              aria-modal="true"
+              aria-label="About Kartikey Panchal"
+              tabIndex={-1}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -460,6 +488,8 @@ export default function AboutModal() {
             >
               <motion.section
                 key="about-modal"
+                data-about-dialog
+                tabIndex={-1}
                 role="dialog"
                 aria-modal="true"
                 aria-label="About Kartikey Panchal"

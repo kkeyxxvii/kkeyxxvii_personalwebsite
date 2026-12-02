@@ -266,7 +266,7 @@ export default function PasswordGate({
             <motion.div
               className="shrink-0 flex items-center gap-1.5 px-4 py-2.5"
               style={{
-                background:   "linear-gradient(135deg, #FF2929, #FFD029)",
+                background:   "var(--heat)",
                 borderRadius: 999,
               }}
               whileHover={{ scale: 1.04 }}

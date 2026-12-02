@@ -21,16 +21,16 @@
   --primary-light:  rgba(var(--ink-rgb), 0.06);
 
   /* ── Accent ─────────────────────────────────── */
-  --accent:        #FF2929;   /* Primary   */
+  --accent:        #2b59ff;   /* Primary   */
   --blue:          #2972FF;   /* Info      */
   --accent-yellow: #FFD029;   /* Warning   */
   --grey:          #2A2A2A;   /* Neutral   */
   --success:       #428B55;   /* Success — new */
 
   /* ── Gradient ───────────────────────────────── */
-  --gradient-start: #FF2929;
-  --gradient-end:   #FFD029;
-  --gradient:       linear-gradient(135deg, #FF2929, #FFD029);
+  --gradient-start: #0e7490;
+  --gradient-end:   #6d3df0;
+  --gradient:       linear-gradient(115deg, #0e7490, #2b59ff, #6d3df0);
 
   /* ── Color scales ──────────────────────────────────────── */
   /* Red (primary) · brand: #FF2929 · text-default: #EE0015 */
@@ -144,7 +144,7 @@
   --on-ink:       #ffffff;                 /* text on an ink-filled control */
   --line:         rgba(var(--ink-rgb), 0.08);
   --line-strong:  rgba(var(--ink-rgb), 0.16);
-  --danger:       var(--danger);
+  --danger:       #c62828;
   --focus:        #2972ff;
   --shadow-rgb:   0, 0, 0;
   --lift-shadow:  0 12px 32px -8px rgba(var(--shadow-rgb), 0.14), 0 2px 6px rgba(var(--shadow-rgb), 0.05);
@@ -501,7 +501,7 @@ html {
   background:       var(--gradient);
   transform:        translateY(8px);
   transition:       transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow:       0 4px 14px rgba(255,41,41,0.35);
+  box-shadow:       0 4px 14px rgba(43,89,255,0.35);
 }
 .group:hover .project-card-btn { transform: translateY(0); }
 
@@ -565,7 +565,7 @@ html {
 
 /* Idle: tri-colour (red → yellow → blue → red) spinning ring */
 .kkey-ring {
-  background: linear-gradient(var(--kkey-angle), #FF2929, #FFD029, #2972FF, #FF2929);
+  background: linear-gradient(var(--kkey-angle), #2b59ff, #22d3ee, #8b5cf6, #2b59ff);
   animation:
     kkey-ring-spin 3s linear infinite,
     agentGlow      3s ease-in-out infinite;
@@ -573,7 +573,7 @@ html {
 
 /* Open: same tri-colour, slightly faster, brighter glow */
 .kkey-ring-open {
-  background: linear-gradient(var(--kkey-angle), #FF2929, #2972FF, #FFD029, #FF2929);
+  background: linear-gradient(var(--kkey-angle), #2b59ff, #8b5cf6, #22d3ee, #2b59ff);
   animation:
     kkey-ring-spin 2.5s linear infinite,
     agentGlowOpen  2.5s ease-in-out infinite;
@@ -583,28 +583,28 @@ html {
 @keyframes agentGlow {
   0%, 100% {
     box-shadow:
-      0 0 6px  rgba(255, 41,  41,  0.10),
-      0 0 12px rgba(255, 208, 41,  0.06),
-      0 0 18px rgba(41,  114, 255, 0.05);
+      0 0 6px  rgba(43, 89, 255,  0.10),
+      0 0 12px rgba(34, 211, 238,  0.06),
+      0 0 18px rgba(139, 92, 246, 0.05);
   }
   50% {
     box-shadow:
-      0 0 10px rgba(255, 41,  41,  0.16),
-      0 0 18px rgba(255, 208, 41,  0.10),
-      0 0 26px rgba(41,  114, 255, 0.08);
+      0 0 10px rgba(43, 89, 255,  0.16),
+      0 0 18px rgba(34, 211, 238,  0.10),
+      0 0 26px rgba(139, 92, 246, 0.08);
   }
 }
 
 @keyframes agentGlowOpen {
   0%, 100% {
     box-shadow:
-      0 0 6px  rgba(255, 41,  41,  0.14),
-      0 0 12px rgba(41,  114, 255, 0.08);
+      0 0 6px  rgba(43, 89, 255,  0.14),
+      0 0 12px rgba(139, 92, 246, 0.08);
   }
   50% {
     box-shadow:
-      0 0 12px rgba(255, 41,  41,  0.22),
-      0 0 20px rgba(41,  114, 255, 0.14);
+      0 0 12px rgba(43, 89, 255,  0.22),
+      0 0 20px rgba(139, 92, 246, 0.14);
   }
 }
 

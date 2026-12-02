@@ -32,7 +32,7 @@ export default function WorkArchive() {
           <span key="c">to operate.</span>,
         ]}
         aside={
-          <div className="tile spot p-6">
+          <div className="tile glass spot p-6">
             <p className="kicker" style={{ margin: "0 0 10px" }}>In the archive</p>
             <p style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(4rem, 7vw, 6.5rem)", fontWeight: 600, lineHeight: 0.85, letterSpacing: "-0.06em" }} className="tnum">
               {String(visibleProjects.length).padStart(2, "0")}
@@ -45,13 +45,9 @@ export default function WorkArchive() {
       />
 
       <div className="px-5 md:px-[42px]">
-      {/* Filters scroll sideways on a phone rather than wrapping to three rows */}
-      <div
-        role="tablist"
-        aria-label="Filter work by category"
-        className="flex items-center gap-2 overflow-x-auto p-2 tile"
-        style={{ scrollbarWidth: "none", borderRadius: 999, width: "fit-content", maxWidth: "100%" }}
-      >
+      {/* A contextual toolbar: it follows you down the archive so the
+          filter is always one tap away, and scrolls sideways on a phone. */}
+      <div role="tablist" aria-label="Filter work by category" className="ctx-toolbar">
         {FILTERS.map((f) => {
           const on = active === f;
           return (
@@ -64,11 +60,12 @@ export default function WorkArchive() {
               data-on={on}
             >
               {f}
-              <span data-metric style={{ fontSize: 9, opacity: 0.6 }}>{count(f)}</span>
+              <span data-metric style={{ fontSize: 9, opacity: 0.7 }}>{count(f)}</span>
             </button>
           );
         })}
       </div>
+      <p className="sr-only" aria-live="polite">{shown.length} {shown.length === 1 ? "case study" : "case studies"} shown</p>
 
       {shown.length > 0 ? (
         <div key={active} role="tabpanel" className="tab-panel--entering grid grid-cols-1 sm:grid-cols-12 gap-x-8 gap-y-20 pt-14">
