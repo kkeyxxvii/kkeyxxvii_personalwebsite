@@ -58,7 +58,7 @@ export default function ShiftLayout({ children }: { children: ReactNode }) {
         minHeight:      "100vh",
         display:        "flex",
         flexDirection:  "column",
-        background:     "var(--page)",
+        background:     "transparent",   /* lets the ambient field show through */
       }}
     >
       {children}

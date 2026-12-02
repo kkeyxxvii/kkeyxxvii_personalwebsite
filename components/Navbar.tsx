@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
+import { GlassIcon, type GlassIconName } from "./GlassIcons";
 import { useChatContext } from "./ChatContext";
 import ThemeSwitch from "./ThemeSwitch";
 import { PANEL_WIDTH, EASE, DURATION } from "@/lib/panelConstants";
@@ -226,6 +227,95 @@ function NavBtn({
   );
 }
 
+/* ── LiquidTabs — primary nav with a sliding glass lens ──────────
+   The lens rests under the active page and glides to whatever the
+   pointer is over; icons fill on hover and fill with ember when active. */
+type TabItem = { key: string; label: string; path: string; icon: GlassIconName };
+const TAB_ITEMS: TabItem[] = [
+  { key: "work",   label: "Work",       path: "/work",       icon: "work"   },
+  { key: "play",   label: "Playground", path: "/playground", icon: "play"   },
+  { key: "resume", label: "Résumé",     path: "/resume",     icon: "resume" },
+  { key: "about",  label: "About",      path: "#about",      icon: "about"  },
+];
+
+function LiquidTabs({
+  isActive, aboutOpen, onAbout,
+}: { isActive: (p: string) => boolean; aboutOpen: boolean; onAbout: () => void }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [hover, setHover] = useState<string | null>(null);
+  const lens = useRef<HTMLSpanElement>(null);
+  const pathname = usePathname();
+
+  const activeKey = TAB_ITEMS.find((t) => (t.key === "about" ? aboutOpen || pathname === "/about" : isActive(t.path)))?.key ?? null;
+  const target = hover ?? activeKey;
+
+  /* Measured, then written straight to the lens: no re-render per move. */
+  const place = useCallback(() => {
+    const l = lens.current;
+    if (!l) return;
+    const el = target ? wrap.current?.querySelector<HTMLElement>(`[data-k="${target}"]`) : null;
+    if (el) {
+      l.style.width = `${el.offsetWidth}px`;
+      l.style.transform = `translateX(${el.offsetLeft}px)`;
+      l.style.opacity = "1";
+    } else {
+      l.style.opacity = "0";
+    }
+  }, [target]);
+
+  useLayoutEffect(() => { place(); }, [place, pathname]);
+  useEffect(() => {
+    const ro = new ResizeObserver(place);
+    if (wrap.current) ro.observe(wrap.current);
+    return () => ro.disconnect();
+  }, [place]);
+
+  return (
+    <div ref={wrap} className="ltabs" onMouseLeave={() => setHover(null)}>
+      <span ref={lens} className="lens" aria-hidden="true" style={{ opacity: 0 }} />
+      {TAB_ITEMS.map((t) => {
+        const on = t.key === activeKey;
+        const common = {
+          "data-k": t.key, "data-on": on, className: "ltab",
+          onMouseEnter: () => setHover(t.key), onFocus: () => setHover(t.key), onBlur: () => setHover(null),
+        };
+        return t.key === "about" ? (
+          <button key={t.key} type="button" {...common} onClick={onAbout} aria-pressed={on}>
+            <GlassIcon name={t.icon} size={18} />{t.label}
+          </button>
+        ) : (
+          <Link key={t.key} href={t.path} {...common} aria-current={on ? "page" : undefined}>
+            <GlassIcon name={t.icon} size={18} />{t.label}
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ── TabBar — iOS-style floating bar on phones and tablets ───── */
+function TabBar({
+  isActive, aboutOpen, onAbout, pathname,
+}: { isActive: (p: string) => boolean; aboutOpen: boolean; onAbout: () => void; pathname: string }) {
+  const items: TabItem[] = [{ key: "home", label: "Home", path: "/", icon: "home" }, ...TAB_ITEMS];
+  return (
+    <nav aria-label="Primary" className="tabbar lg:hidden">
+      {items.map((t) => {
+        const on = t.key === "about" ? aboutOpen || pathname === "/about" : t.key === "home" ? pathname === "/" && !aboutOpen : isActive(t.path) && !aboutOpen;
+        return t.key === "about" ? (
+          <button key={t.key} type="button" className="tab-m" data-on={on} onClick={onAbout} aria-pressed={on}>
+            <GlassIcon name={t.icon} size={22} />{t.label}
+          </button>
+        ) : (
+          <Link key={t.key} href={t.path} className="tab-m" data-on={on} aria-current={on ? "page" : undefined}>
+            <GlassIcon name={t.icon} size={22} />{t.key === "play" ? "Play" : t.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
 /* Close × icon */
 const CloseIcon = () => (
   <HugeiconsIcon
@@ -384,7 +474,7 @@ export default function Navbar() {
 
         {/* ── Desktop ──────────────────────────────── */}
         <div
-          className="hidden lg:grid items-center px-6 xl:px-[42px] py-[10px]"
+          className="liquid-bar hidden lg:grid items-center pl-4 pr-2 py-1.5"
           style={{ gridTemplateColumns: "minmax(0,1fr) auto minmax(0,1fr)" }}
         >
           {/* LEFT — brand + inline subtitle. Brand goes home (convention). */}
@@ -411,18 +501,8 @@ export default function Navbar() {
             </span>
           </div>
 
-          {/* CENTER — nav links */}
-          <div className="flex items-center gap-3">
-            {navLinks.map((l) => (
-              <NavBtn key={l.path} href={l.path} external={l.external} active={isActive(l.path)}>
-                {l.label}
-              </NavBtn>
-            ))}
-            {/* About — opens fullscreen modal */}
-            <NavBtn href="#" onClick={handleOpenAbout} active={aboutOpen}>
-              About
-            </NavBtn>
-          </div>
+          {/* CENTER — primary tabs */}
+          <LiquidTabs isActive={isActive} aboutOpen={aboutOpen} onAbout={handleOpenAbout} />
 
           {/* RIGHT — Available pill + KKEYXXVIIAI */}
           <div className="flex items-center justify-end gap-2">
@@ -454,7 +534,7 @@ export default function Navbar() {
         </div>
 
         {/* ── Mobile header ────────────────────────── */}
-        <div className="flex lg:hidden items-center justify-between px-5 py-[13px]">
+        <div className="liquid-bar flex lg:hidden items-center justify-between pl-5 pr-1 py-1">
           <Link href="/" onClick={() => setMenuOpen(false)}>
             <span style={{
               fontFamily: MONO, fontSize: 12, letterSpacing: "0.12em",
@@ -503,8 +583,7 @@ export default function Navbar() {
         {/* ── Mobile drawer ────────────────────────── */}
         <div className={`lg:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}>
           <div
-            className="px-5 pb-8 pt-3 flex flex-col gap-4 border-t border-[rgba(var(--ink-rgb),0.08)]"
-            style={{ background: "rgba(var(--surface-rgb),0.92)", backdropFilter: "blur(24px) saturate(180%)", WebkitBackdropFilter: "blur(24px) saturate(180%)" } as React.CSSProperties}
+            className="liquid-sheet px-5 pb-6 pt-3 flex flex-col gap-4"
           >
             {/* Nav links — left-aligned */}
             <nav className="flex flex-col gap-1 pt-1">
@@ -565,6 +644,8 @@ export default function Navbar() {
           </div>
         </div>
       </nav>
+
+      <TabBar isActive={isActive} aboutOpen={aboutOpen} onAbout={handleOpenAbout} pathname={pathname} />
 
       {/* Mobile FAB */}
       <button

@@ -12,6 +12,8 @@ import ShiftLayout   from "@/components/ShiftLayout";
 import AboutModal    from "@/components/AboutModal";
 import { InteractionRoot } from "@/components/Expressive";
 import "./expressive.css";
+import "./liquid.css";
+import { GlassIconDefs } from "@/components/GlassIcons";
 import { ChatProvider } from "@/components/ChatContext";
 
 /* ── BDO Grotesk — display and UI ───────────────
@@ -82,6 +84,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           attributes before hydration; only attribute-level mismatches are suppressed */}
       <body className="h-full overflow-x-hidden" style={{ background: "var(--bg)" }} suppressHydrationWarning>
 
+        {/* Ambient light field — the colour every glass surface refracts */}
+        <div className="ambient" aria-hidden="true">
+          <span className="a1" /><span className="a2" /><span className="a3" /><span className="a4" />
+        </div>
+
         {/* Who this site is about, in a form search engines read directly */}
         <script
           type="application/ld+json"
@@ -123,7 +130,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {/* Shell — everything that slides LEFT */}
           <ShiftLayout>
             <Navbar />
-            <main id="main-content" className="flex-1 pt-14">{children}</main>
+            <main id="main-content" className="flex-1 pt-[72px]">{children}</main>
             <Footer />
           </ShiftLayout>
 
@@ -133,6 +140,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {/* About — full-screen modal overlay */}
           <AboutModal />
           <InteractionRoot />
+          <GlassIconDefs />
 
         </ChatProvider>
 
