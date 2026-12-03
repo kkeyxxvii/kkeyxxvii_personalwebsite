@@ -379,7 +379,7 @@ export default function HouseOfAgentsCaseStudy() {
 
             <FadeUp delay={0.1} className="mt-8">
               <div className="rounded-lg p-6" style={{ background: "rgba(232,67,46,0.04)", border: "1px solid rgba(232,67,46,0.12)" }}>
-                <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 12, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "0.06em", background: "linear-gradient(135deg, #FF2929, #FFD029)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 12, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "0.06em", background: "var(--heat-text)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
                   Core tension
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -387,7 +387,7 @@ export default function HouseOfAgentsCaseStudy() {
                     <div style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR, marginBottom: 8 }}>The configuration problem</div>
                     {["No self-serve agent setup — required engineering support", "2–3 day deployment time per AI agent", "Non-technical managers fully blocked", "Each configuration was custom, not scalable"].map((t) => (
                       <div key={t} className="flex items-start gap-2 mb-2">
-                        <span style={{ fontSize: 14, lineHeight: 1.2, background: "linear-gradient(135deg, #FF2929, #FFD029)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>×</span>
+                        <span style={{ fontSize: 14, lineHeight: 1.2, background: "var(--heat-text)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>×</span>
                         <span style={{ fontSize: 13, color: FADED, lineHeight: 1.5 }}>{t}</span>
                       </div>
                     ))}
@@ -741,7 +741,7 @@ export default function HouseOfAgentsCaseStudy() {
                 </div>
                 <motion.div
                   className="shrink-0 flex items-center gap-1.5 px-5 py-2.5 rounded-full"
-                  style={{ background: "linear-gradient(135deg, #FF2929, #FFD029)", whiteSpace: "nowrap" }}
+                  style={{ background: "var(--heat)", whiteSpace: "nowrap" }}
                   whileHover={{ scale: 1.04 }}
                   transition={{ duration: 0.15 }}
                 >

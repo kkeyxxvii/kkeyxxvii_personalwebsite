@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { EMAIL } from "@/lib/site";
+import { Check } from "@/components/Progress";
 
 const MONO = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
@@ -80,7 +81,8 @@ export default function ContactForm() {
         <button type="submit" className="btn btn--heat" data-magnetic aria-busy={busy} aria-disabled={busy}>
           Open in my email app
         </button>
-        <p role="status" style={{ margin: 0, fontSize: 14, color: "var(--ink-2)" }}>
+        <p role="status" className={opened && !busy ? "pg-success" : undefined} style={{ margin: 0, fontSize: 14, color: "var(--ink-2)", display: "flex", gap: 10, alignItems: "flex-start", flex: "1 1 260px" }}>
+          {opened && !busy && <span className="pg-success__badge"><Check size={14} draw /></span>}
           {busy
             ? "Opening your email app…"
             : opened

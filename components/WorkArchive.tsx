@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import ProjectTile from "@/components/ProjectTile";
 import { PageHero } from "@/components/Expressive";
+import { ReadingTally } from "@/components/Progress";
 import { visibleProjects, WORK_CATEGORIES, type WorkCategory } from "@/lib/projects";
 
-const MONO    = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 const DISPLAY = "var(--font-display)";
 
 type Filter = "All" | WorkCategory;
@@ -40,6 +40,7 @@ export default function WorkArchive() {
             <p style={{ margin: "14px 0 0", fontFamily: DISPLAY, fontSize: 15, lineHeight: 1.45, color: "var(--ink-2)" }}>
               Access control, AI agents, dashboards and public services — each with the problem, the decision and the outcome.
             </p>
+            <ReadingTally />
           </div>
         }
       />

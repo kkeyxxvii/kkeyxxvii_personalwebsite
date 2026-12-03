@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Check } from "@/components/Progress";
 
 export type RailItem = { id: string; label: string; n?: string };
 
@@ -56,19 +57,24 @@ export default function SectionRail({
   return (
     <nav ref={nav} aria-label={label} className={`ctx-toolbar ${split ? "rail--split" : ""} no-print ${className}`}>
       {status && <span className="ctx-status">{status}</span>}
-      {items.map((i) => (
+      {items.map((i, idx) => {
+        const passed = idx < items.findIndex((x) => x.id === current);
+        return (
         <a
           key={i.id}
           href={`#${i.id}`}
           data-id={i.id}
           className="rail-link"
           aria-current={current === i.id ? "true" : undefined}
+          data-passed={passed}
           onClick={() => setCurrent(i.id)}
         >
-          {i.n && <span className="rail-n" aria-hidden="true">{i.n}</span>}
+          {i.n && <span className="rail-n" aria-hidden="true">{passed ? <Check size={12} /> : i.n}</span>}
           {i.label}
+          {passed && <span className="sr-only">, read</span>}
         </a>
-      ))}
+        );
+      })}
     </nav>
   );
 }

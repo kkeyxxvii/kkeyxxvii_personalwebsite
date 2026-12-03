@@ -256,7 +256,7 @@ export default function SchlageIPCaseStudy() {
                 className="rounded-lg p-6"
                 style={{ background: "rgba(200,16,46,0.04)", border: "1px solid rgba(200,16,46,0.12)" }}
               >
-                <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 12, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "0.06em", background: "linear-gradient(135deg, #FF2929, #FFD029)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 12, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "0.06em", background: "var(--heat-text)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
                   The gap
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -264,7 +264,7 @@ export default function SchlageIPCaseStudy() {
                     <div style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR, marginBottom: 8 }}>Before — RS-485 only</div>
                     {["Mercury controller required ($800–$2,400/unit)", "RS-485 daisy-chain wiring", "No real-time IP events", "Separate legacy provisioning flow"].map((t) => (
                       <div key={t} className="flex items-start gap-2 mb-2">
-                        <span style={{ fontSize: 14, lineHeight: 1.2, background: "linear-gradient(135deg, #FF2929, #FFD029)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>×</span>
+                        <span style={{ fontSize: 14, lineHeight: 1.2, background: "var(--heat-text)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>×</span>
                         <span style={{ fontSize: 13, color: FADED, lineHeight: 1.5 }}>{t}</span>
                       </div>
                     ))}
@@ -416,7 +416,7 @@ export default function SchlageIPCaseStudy() {
                   href="https://www.linkedin.com/in/kkeyxxvii"
                   target="_blank" rel="noopener noreferrer"
                   className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full transition-opacity hover:opacity-90"
-                  style={{ background: "linear-gradient(135deg, #FF2929, #FFD029)", color: "white", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", textDecoration: "none" }}
+                  style={{ background: "var(--heat)", color: "white", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", textDecoration: "none" }}
                 >
                   Reach out on LinkedIn
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>

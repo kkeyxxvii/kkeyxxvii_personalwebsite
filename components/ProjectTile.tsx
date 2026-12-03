@@ -13,6 +13,8 @@ import IRDAICard             from "@/components/IRDAICard";
 import RentalMarketplaceCard from "@/components/RentalMarketplaceCard";
 import HouseOfAgentsCard     from "@/components/HouseOfAgentsCard";
 import type { Project } from "@/lib/projects";
+import { ReadMarker } from "@/components/Progress";
+import { useReadList } from "@/lib/progress";
 
 const MONO    = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 const DISPLAY = "var(--font-bdo), var(--font-inter), system-ui, sans-serif";
@@ -172,8 +174,9 @@ function ProjectCard({ project }: { project: Project }) {
 export default function ProjectTile({
   project, index, className = "", feature = false,
 }: { project: Project; index: number; className?: string; feature?: boolean }) {
+  const read = useReadList().includes(project.slug);
   return (
-    <Link href={project.slug} className={`ptile group block ${className}`} aria-label={`${project.title} — case study`}>
+    <Link href={project.slug} className={`ptile group block ${className}`} aria-label={`${project.title} — case study${read ? ", read" : ""}`}>
       <div className="ptile-frame spot" style={{ boxShadow: "var(--tile-shadow)" }}>
         <ProjectCard project={project} />
         <span className="ptile-cta btn btn--ink" style={{ minHeight: 40, padding: "9px 18px", fontSize: 13 }} aria-hidden="true">
@@ -203,6 +206,7 @@ export default function ProjectTile({
             {project.metric && <span data-metric className="chip chip--heat">{project.metric}</span>}
             <span className="chip">{project.subtitle}</span>
             <span className="chip tnum">{project.year}</span>
+            <ReadMarker slug={project.slug} />
           </div>
         </div>
       </div>
