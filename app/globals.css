@@ -21,16 +21,16 @@
   --primary-light:  rgba(var(--ink-rgb), 0.06);
 
   /* ── Accent ─────────────────────────────────── */
-  --accent:        #2b59ff;   /* Primary   */
+  --accent:        #ff2929;   /* Primary   */
   --blue:          #2972FF;   /* Info      */
   --accent-yellow: #FFD029;   /* Warning   */
   --grey:          #2A2A2A;   /* Neutral   */
   --success:       #428B55;   /* Success — new */
 
   /* ── Gradient ───────────────────────────────── */
-  --gradient-start: #0e7490;
-  --gradient-end:   #6d3df0;
-  --gradient:       linear-gradient(115deg, #0e7490, #2b59ff, #6d3df0);
+  --gradient-start: #d41414;
+  --gradient-end:   #d41414;
+  --gradient:       #d41414;
 
   /* ── Color scales ──────────────────────────────────────── */
   /* Red (primary) · brand: #FF2929 · text-default: #EE0015 */
@@ -501,7 +501,7 @@ html {
   background:       var(--gradient);
   transform:        translateY(8px);
   transition:       transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow:       0 4px 14px rgba(43,89,255,0.35);
+  box-shadow:       0 4px 14px rgba(0,0,0,0.18);
 }
 .group:hover .project-card-btn { transform: translateY(0); }
 
@@ -563,48 +563,42 @@ html {
   to   { --kkey-angle: 360deg; }
 }
 
-/* Idle: tri-colour (red → yellow → blue → red) spinning ring */
+/* Idle: a single-colour brand ring, turning slowly */
 .kkey-ring {
-  background: linear-gradient(var(--kkey-angle), #2b59ff, #22d3ee, #8b5cf6, #2b59ff);
+  background: linear-gradient(var(--kkey-angle), #ff2929, rgba(255,41,41,0.18) 50%, #ff2929);
   animation:
-    kkey-ring-spin 3s linear infinite,
+    kkey-ring-spin 6s linear infinite,
     agentGlow      3s ease-in-out infinite;
 }
 
-/* Open: same tri-colour, slightly faster, brighter glow */
+/* Open: same ring, slightly faster */
 .kkey-ring-open {
-  background: linear-gradient(var(--kkey-angle), #2b59ff, #8b5cf6, #22d3ee, #2b59ff);
+  background: linear-gradient(var(--kkey-angle), #ff2929, rgba(255,41,41,0.3) 50%, #ff2929);
   animation:
     kkey-ring-spin 2.5s linear infinite,
     agentGlowOpen  2.5s ease-in-out infinite;
 }
 
-/* Glow — now picks up all three accent colours */
+/* Glow — kept faint so the ring reads as a status, not decoration */
 @keyframes agentGlow {
   0%, 100% {
     box-shadow:
-      0 0 6px  rgba(43, 89, 255,  0.10),
-      0 0 12px rgba(34, 211, 238,  0.06),
-      0 0 18px rgba(139, 92, 246, 0.05);
+      0 0 6px  rgba(255, 41, 41, 0.06);
   }
   50% {
     box-shadow:
-      0 0 10px rgba(43, 89, 255,  0.16),
-      0 0 18px rgba(34, 211, 238,  0.10),
-      0 0 26px rgba(139, 92, 246, 0.08);
+      0 0 10px rgba(255, 41, 41, 0.10);
   }
 }
 
 @keyframes agentGlowOpen {
   0%, 100% {
     box-shadow:
-      0 0 6px  rgba(43, 89, 255,  0.14),
-      0 0 12px rgba(139, 92, 246, 0.08);
+      0 0 6px  rgba(255, 41, 41, 0.08);
   }
   50% {
     box-shadow:
-      0 0 12px rgba(43, 89, 255,  0.22),
-      0 0 20px rgba(139, 92, 246, 0.14);
+      0 0 12px rgba(255, 41, 41, 0.13);
   }
 }
 
