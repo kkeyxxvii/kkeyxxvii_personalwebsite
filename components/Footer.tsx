@@ -44,7 +44,7 @@ export default function Footer() {
           <span>Designed + Coded with</span>
           <button onClick={() => setLiked(!liked)} className="cursor-pointer transition-colors">
             {liked ? (
-              <span style={{ background: "var(--heat)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>♥</span>
+              <span style={{ background: "var(--brand-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>♥</span>
             ) : (
               <span style={{ color: "var(--ink-3)" }}>♡</span>
             )}

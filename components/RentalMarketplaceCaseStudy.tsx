@@ -1236,7 +1236,7 @@ export default function RentalMarketplaceCaseStudy() {
                   href="https://www.linkedin.com/in/kkeyxxvii"
                   target="_blank" rel="noopener noreferrer"
                   className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full transition-opacity hover:opacity-90"
-                  style={{ background: "var(--heat)", color: "white", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}
+                  style={{ background: "var(--brand-gradient)", color: "var(--on-brand)", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}
                 >
                   Reach out on LinkedIn
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>

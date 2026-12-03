@@ -80,7 +80,7 @@ function ReadingProgress({ title }: { title: string }) {
         style={{
           position: "fixed", top: 0, left: 0, right: 0, height: 2,
           transformOrigin: "0% 50%", transform: "scaleX(0)",
-          background: "var(--yellow)", zIndex: 60, pointerEvents: "none",
+          background: "var(--brand-gradient)", zIndex: 60, pointerEvents: "none",
         }}
       />
       {/* Visual only: the same information is in the breadcrumb ("N min

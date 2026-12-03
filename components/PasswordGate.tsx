@@ -266,16 +266,16 @@ export default function PasswordGate({
             <motion.div
               className="shrink-0 flex items-center gap-1.5 px-4 py-2.5"
               style={{
-                background:   "var(--heat)",
+                background:   "var(--brand-gradient)",
                 borderRadius: 999,
               }}
               whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.15 }}
             >
-              <span style={{ fontSize: 13, fontWeight: 600, color: "white", whiteSpace: "nowrap" }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--on-brand)", whiteSpace: "nowrap" }}>
                 Reach out on LinkedIn
               </span>
-              <HugeiconsIcon icon={ArrowUpRight01Icon} size={12} strokeWidth={2.4} color="white" aria-hidden="true" />
+              <HugeiconsIcon icon={ArrowUpRight01Icon} size={12} strokeWidth={2.4} color="#171717" aria-hidden="true" />
             </motion.div>
           </motion.div>
         </Link>

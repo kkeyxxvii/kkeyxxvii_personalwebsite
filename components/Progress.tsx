@@ -36,7 +36,7 @@ export function ProgressRing({ value, size = 28, label }: { value: number; size?
 export function Segments({ done, total, label }: { done: number; total: number; label: string }) {
   return (
     <span className="pg-segs" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-valuetext={`${done} of ${total}`}>
-      {Array.from({ length: total }, (_, i) => <span key={i} className="pg-seg" data-on={i < done} />)}
+      {Array.from({ length: total }, (_, i) => <span key={i} className="pg-seg" data-on={i < done} style={{ "--i": i, "--n": total } as React.CSSProperties} />)}
     </span>
   );
 }

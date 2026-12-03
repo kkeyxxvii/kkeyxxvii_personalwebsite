@@ -55,18 +55,22 @@ export function GlassIcon({ name, size = 20 }: { name: GlassIconName; size?: num
   );
 }
 
-/* One shared gradient for every active icon. Rendered once in the root
-   layout; kept out of display:none so browsers still resolve it. */
+/* The brand gradient as an SVG paint server, for strokes that show
+   progress (reading rings). Rendered once in the root layout; kept out
+   of display:none so browsers still resolve it. Mirrors
+   --brand-gradient in app/liquid.css. */
 export function GlassIconDefs() {
   return (
     <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute", pointerEvents: "none" }}>
       <defs>
-        <linearGradient id="gi-aurora" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="brand-grad" x1="0" y1="1" x2="1" y2="0">
           <stop offset="0" stopColor="#ff2929" />
-          <stop offset="0.5" stopColor="#ff2929" />
-          <stop offset="1" stopColor="#ff2929" />
+          <stop offset="0.38" stopColor="#ff572d" />
+          <stop offset="0.72" stopColor="#ff9829" />
+          <stop offset="1" stopColor="#ffd029" />
         </linearGradient>
       </defs>
     </svg>
   );
 }
+
