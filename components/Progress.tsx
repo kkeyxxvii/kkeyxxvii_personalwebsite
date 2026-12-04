@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
-import { useReadList, countRead, TOTAL_STUDIES } from "@/lib/progress";
+import { useReadList, countRead, TOTAL_STUDIES, usePlaces, useUnfinished } from "@/lib/progress";
 
 /* Progress and reward primitives. One accent (brand blue) for progress,
    green only for "complete". Every indicator carries text or an
@@ -44,11 +45,67 @@ export function Segments({ done, total, label }: { done: number; total: number; 
 /* ── Marker on a project tile once its study has been read ── */
 export function ReadMarker({ slug }: { slug: string }) {
   const read = useReadList().includes(slug);
-  if (!read) return null;
+  const place = usePlaces()[slug];
+  if (read) {
+    return (
+      <span className="chip pg-read">
+        <Check size={12} /> Read
+      </span>
+    );
+  }
+  if (!place) return null;
+  /* Started but unfinished: a small ring and the percentage, so the
+     open loop is visible where the visitor browses. */
+  const pct = Math.round(place.p * 100);
   return (
-    <span className="chip pg-read">
-      <Check size={12} /> Read
+    <span className="chip pg-read pg-read--part tnum">
+      <MiniRing value={place.p} /> {pct}% read
     </span>
+  );
+}
+
+function MiniRing({ value }: { value: number }) {
+  return (
+    <svg className="pg-mini" viewBox="0 0 36 36" width="12" height="12" aria-hidden="true">
+      <circle className="pg-ring__track" cx="18" cy="18" r="14" />
+      <circle className="pg-ring__bar" cx="18" cy="18" r="14" pathLength={1} style={{ strokeDashoffset: 1 - value }} />
+    </svg>
+  );
+}
+
+/* ── "Pick up where you left off" ─────────────────────────────
+   Shown only to returning visitors with an unfinished study, so
+   first-time visitors see nothing extra. Links back with ?resume,
+   which scrolls the study to the saved place. */
+export function ContinueReading({ variant = "card" }: { variant?: "card" | "inline" }) {
+  const next = useUnfinished();
+  if (!next) return null;
+  const pct = Math.round(next.place.p * 100);
+  const href = `${next.project.slug}?resume=1`;
+  if (variant === "inline") {
+    return (
+      <Link href={href} className="pg-continue pg-continue--inline">
+        <MiniRing value={next.place.p} />
+        <span className="min-w-0"><span className="pg-continue__k">Continue</span> <span className="pg-continue__t">{next.project.title}</span></span>
+        <span className="pg-continue__pct tnum">{pct}%</span>
+      </Link>
+    );
+  }
+  return (
+    <Link href={href} className="pg-continue tile glass">
+      <span className="pg-continue__ring">
+        <ProgressRing value={next.place.p} size={44} label={`${pct}% read`} />
+        <span className="pg-continue__num tnum" aria-hidden="true">{pct}</span>
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="pg-continue__k">Pick up where you left off</span>
+        <span className="pg-continue__t">{next.project.title}</span>
+        <span className="pg-continue__s">{next.project.subtitle} · {pct}% read</span>
+      </span>
+      <span className="pg-continue__go" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </span>
+    </Link>
   );
 }
 
@@ -68,6 +125,7 @@ export function ReadingTally() {
       </div>
       <Segments done={n} total={TOTAL_STUDIES} label="Case studies read" />
       {n === 0 && <p className="pg-tally__hint">Finish a case study and it is ticked off here.</p>}
+      <ContinueReading variant="inline" />
     </div>
   );
 }

@@ -14,7 +14,7 @@ import RentalMarketplaceCard from "@/components/RentalMarketplaceCard";
 import HouseOfAgentsCard     from "@/components/HouseOfAgentsCard";
 import type { Project } from "@/lib/projects";
 import { ReadMarker } from "@/components/Progress";
-import { useReadList } from "@/lib/progress";
+import { useReadList, usePlaces } from "@/lib/progress";
 
 const MONO    = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 const DISPLAY = "var(--font-bdo), var(--font-inter), system-ui, sans-serif";
@@ -175,8 +175,9 @@ export default function ProjectTile({
   project, index, className = "", feature = false,
 }: { project: Project; index: number; className?: string; feature?: boolean }) {
   const read = useReadList().includes(project.slug);
+  const place = usePlaces()[project.slug];
   return (
-    <Link href={project.slug} className={`ptile group block ${className}`} aria-label={`${project.title} — case study${read ? ", read" : ""}`}>
+    <Link href={project.slug} className={`ptile group block ${className}`} aria-label={`${project.title} — case study${read ? ", read" : place ? `, ${Math.round(place.p * 100)}% read` : ""}`}>
       <div className="ptile-frame spot" style={{ boxShadow: "var(--tile-shadow)" }}>
         <ProjectCard project={project} />
         <span className="ptile-cta btn btn--ink" style={{ minHeight: 40, padding: "9px 18px", fontSize: 13 }} aria-hidden="true">

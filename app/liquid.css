@@ -589,7 +589,61 @@ html[data-motion] .pg-burst i { animation: pg-burst 900ms var(--ease-fluid) 200m
 html[data-motion] .pg-success__badge { animation: pg-pop 420ms var(--ease-spring) both; }
 @keyframes pg-pop { from { transform: scale(0.6); opacity: 0; } }
 
+/* Partly read: mini ring on tiles */
+.pg-mini { flex: none; transform: rotate(-90deg); }
+.pg-mini .pg-ring__track, .pg-mini .pg-ring__bar { stroke-width: 5; }
+.pg-read--part { font-weight: 500; }
+
+/* "Pick up where you left off" */
+.pg-continue {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px 12px 12px; border-radius: var(--r-md);
+  color: var(--ink); text-decoration: none;
+  transition: transform 420ms var(--ease-fluid), box-shadow var(--dur) var(--ease-out);
+}
+.pg-continue:hover { transform: translateY(-2px); box-shadow: var(--glass-spec), 0 0 0 0.5px var(--glass-rim), var(--elev-3); }
+.pg-continue:active { transform: translateY(0) scale(0.99); }
+.pg-continue__ring { position: relative; flex: none; display: grid; place-items: center; }
+.pg-continue__num { position: absolute; font-family: var(--font-ibm-mono, monospace); font-size: 11px; font-weight: 500; color: var(--ink); }
+.pg-continue__k { display: block; font-family: var(--font-ibm-mono, monospace); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.pg-continue__t { display: block; margin-top: 3px; font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-continue__s { display: block; margin-top: 2px; font-family: var(--font-display); font-size: 12.5px; color: var(--ink-2); }
+.pg-continue__go { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--brand-gradient); color: var(--on-brand); transition: transform 420ms var(--ease-fluid); }
+.pg-continue__go path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pg-continue:hover .pg-continue__go { transform: translateX(3px); }
+.pg-continue--inline {
+  gap: 10px; padding: 10px 12px; margin-top: 2px;
+  border-radius: var(--r-sm); background: rgba(var(--ink-rgb), 0.04); border: 1px solid var(--line);
+  font-family: var(--font-display); font-size: 13.5px;
+}
+.pg-continue--inline:hover { box-shadow: none; background: rgba(var(--ink-rgb), 0.07); }
+.pg-continue--inline > span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-continue--inline .pg-continue__k { display: inline; font-size: 10.5px; }
+.pg-continue--inline .pg-continue__t { display: inline; font-size: 13.5px; }
+.pg-continue__pct { flex: none; font-family: var(--font-ibm-mono, monospace); font-size: 12px; color: var(--ink-2); }
+html[data-motion] .pg-continue { animation: pg-toast-in-soft 520ms var(--ease-fluid) both; }
+@keyframes pg-toast-in-soft { from { opacity: 0; transform: translateY(8px); } }
+
+/* Resume prompt reuses the toast frame */
+.pg-resume { align-items: center; }
+.pg-resume__go { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+
+/* Contact: intent chips (one tap fills the subject) */
+.intent-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.intent {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px;
+  border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--card);
+  font-family: var(--font-display); font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform 300ms var(--ease-fluid);
+}
+.intent:hover { background: rgba(var(--ink-rgb), 0.05); border-color: rgba(var(--ink-rgb), 0.35); }
+.intent:active { transform: scale(0.96); }
+.intent[aria-pressed="true"] { background: var(--red-600); border-color: var(--red-600); color: #fff; font-weight: 600; }
+.intent__tick { display: none; }
+.intent[aria-pressed="true"] .intent__tick { display: inline-block; }
+
 @media (prefers-reduced-motion: reduce) {
+  .pg-continue, .intent { animation: none !important; transition: none !important; }
   .pg-pill, .pg-seg, .pg-ring__bar { transition: none !important; }
   .pg-toast, .pg-seg, .pg-success__badge { animation: none !important; }
   .pg-burst { display: none; }

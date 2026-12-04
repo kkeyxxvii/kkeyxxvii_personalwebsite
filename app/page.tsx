@@ -8,6 +8,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { Reveal } from "@/components/Reveal";
 import ProjectTile from "@/components/ProjectTile";
+import { ContinueReading } from "@/components/Progress";
 import { Lines, SectionHead, Band, CountUp, LocalClock, Arrow } from "@/components/Expressive";
 import { visibleProjects } from "@/lib/projects";
 import { EXPERIENCE, PRINCIPLES, TOOLS } from "@/lib/site";
@@ -105,6 +106,9 @@ export default function Home() {
                 <Link href="#work" className="btn btn--heat" data-magnetic>See the work <Arrow /></Link>
                 <Link href="/resume" className="btn btn--ghost" data-magnetic>Résumé</Link>
               </div>
+              {/* Returning visitors only: the unfinished study comes first,
+                  where attention already is. */}
+              <div className="mt-8" style={{ maxWidth: 460 }}><ContinueReading /></div>
             </div>
 
             <dl className="lg:col-span-6 lg:col-start-7 grid grid-cols-2 gap-x-6 gap-y-8 rise-children" style={{ margin: 0, "--rise-delay": "700ms" } as CSSProperties}>

@@ -1,11 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { EMAIL } from "@/lib/site";
 import { Check } from "@/components/Progress";
 
 const MONO = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
+
+/* Parkinson's law: the shortest path to a useful first message. One tap
+   picks the reason for writing, fills the subject and turns the message
+   prompt into a specific question. Everything stays editable. */
+const INTENTS = [
+  { id: "role",    label: "A full-time role",    subject: "Senior Product Designer role", hint: "The team, the product, and what this role would own." },
+  { id: "project", label: "A project",           subject: "Design project enquiry",       hint: "What you are building, where it is stuck, and the timeline." },
+  { id: "talk",    label: "Mentoring or a talk", subject: "Mentoring / speaking",         hint: "The audience, the topic, and a date if you have one." },
+  { id: "hello",   label: "Just saying hello",   subject: "Hello",                        hint: "Anything — a question about a case study is a good start." },
+] as const;
 
 /* There is no mail service behind this site, so the form does the honest
    thing: it validates, then hands a finished draft to the visitor's own
@@ -15,6 +25,20 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [opened, setOpened] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [intent, setIntent] = useState<string | null>(null);
+  const subject = useRef<HTMLInputElement>(null);
+  const message = useRef<HTMLTextAreaElement>(null);
+  const hint = INTENTS.find((i) => i.id === intent)?.hint ?? "What you have in mind, in a sentence or two.";
+
+  function pick(i: (typeof INTENTS)[number]) {
+    const on = intent !== i.id;
+    setIntent(on ? i.id : null);
+    if (subject.current && on) {
+      subject.current.value = i.subject;
+      setErrors((e) => ({ ...e, subject: undefined }));
+    }
+    if (on) message.current?.focus();
+  }
 
   function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -44,11 +68,11 @@ export default function ContactForm() {
   }
 
   const label = { display: "block", marginBottom: 8, fontFamily: MONO, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--ink-2)" } as const;
-  const field = (name: keyof Errors, text: string, type = "text", auto?: string) => (
+  const field = (name: keyof Errors, text: string, type = "text", auto?: string, ref?: React.Ref<HTMLInputElement>) => (
     <div>
       <label htmlFor={`c-${name}`} style={label}>{text}</label>
       <input
-        id={`c-${name}`} name={name} type={type} autoComplete={auto} className="field"
+        id={`c-${name}`} name={name} type={type} autoComplete={auto} className="field" ref={ref}
         aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `c-${name}-err` : undefined}
       />
       {errors[name] && <p id={`c-${name}-err`} role="alert" className="field-error">{errors[name]}</p>}
@@ -57,15 +81,26 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={send} noValidate className="flex flex-col gap-5">
+      <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
+        <legend style={label}>I&apos;m writing about</legend>
+        <div className="intent-row">
+          {INTENTS.map((i) => (
+            <button key={i.id} type="button" className="intent" aria-pressed={intent === i.id} onClick={() => pick(i)}>
+              <span className="intent__tick"><Check size={13} /></span>{i.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {field("name", "Name", "text", "name")}
         {field("email", "Email", "email", "email")}
       </div>
-      {field("subject", "Subject")}
+      {field("subject", "Subject", "text", undefined, subject)}
       <div>
         <label htmlFor="c-message" style={label}>Message</label>
         <textarea
           id="c-message" name="message" rows={6} className="field" style={{ resize: "vertical" }}
+          ref={message} placeholder={hint}
           aria-invalid={!!errors.message} aria-describedby={errors.message ? "c-message-err" : undefined}
         />
         {errors.message && <p id="c-message-err" role="alert" className="field-error">{errors.message}</p>}
