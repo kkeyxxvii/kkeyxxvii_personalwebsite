@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════
    EXPRESSIVE LAYER — "Heat"
-   One idea carried everywhere: the brand red burning into yellow.
+   One idea carried everywhere: sapphire blue meeting scarlet red.
    It appears as a gradient on the few words that matter, as a glow
    behind each hero, as a band that cuts across the page, and as the
    light a card gives off under the pointer. Everything else stays
@@ -8,9 +8,9 @@
    Motion is CSS first; every animation stops for reduced motion.
 ══════════════════════════════════════════════════ */
 :root {
-  --heat-1: #ff2929;
+  --heat-1: #ff2400;
   --heat-2: #ff6a1f;
-  --heat-3: #ffd029;
+  --heat-3: #0f52ba;
   --heat:   linear-gradient(100deg, var(--heat-1) 0%, var(--heat-2) 48%, var(--heat-3) 100%);
   /* Text-safe heat: darker stops keep ≥3:1 for display sizes on paper */
   --heat-text: linear-gradient(100deg, #d9001b 0%, #e84a00 55%, #b06a00 100%);
@@ -92,8 +92,8 @@ html[data-motion] .kl > span {
   border-radius: 50%;
   pointer-events: none;
   background:
-    radial-gradient(closest-side at 35% 40%, rgba(255, 41, 41, 0.95), transparent 70%),
-    radial-gradient(closest-side at 68% 62%, rgba(255, 208, 41, 0.85), transparent 72%);
+    radial-gradient(closest-side at 35% 40%, rgba(255, 36, 0, 0.95), transparent 70%),
+    radial-gradient(closest-side at 68% 62%, rgba(15, 82, 186, 0.85), transparent 72%);
   filter: blur(70px);
   opacity: var(--orb-opacity);
   will-change: transform;

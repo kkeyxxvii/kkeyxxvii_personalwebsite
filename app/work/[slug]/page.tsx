@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: PageProps) {
     return (
       <div className="px-6 md:px-10 pt-24 pb-16">
         <h1 className="text-2xl font-light text-[#181617] mb-4">Project not found</h1>
-        <Link href="/" className="text-sm text-[#9ca3af] hover:text-[#FF2929] underline">
+        <Link href="/" className="text-sm text-[#9ca3af] hover:text-[#d81e0e] underline">
           ← Back to work
         </Link>
       </div>

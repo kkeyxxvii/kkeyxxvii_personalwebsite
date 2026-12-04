@@ -64,10 +64,10 @@ export function GlassIconDefs() {
     <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute", pointerEvents: "none" }}>
       <defs>
         <linearGradient id="brand-grad" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#ff2929" />
-          <stop offset="0.38" stopColor="#ff572d" />
-          <stop offset="0.72" stopColor="#ff9829" />
-          <stop offset="1" stopColor="#ffd029" />
+          <stop offset="0" stopColor="#0f52ba" />
+          <stop offset="0.36" stopColor="#5a3db0" />
+          <stop offset="0.7" stopColor="#b0286a" />
+          <stop offset="1" stopColor="#d81e0e" />
         </linearGradient>
       </defs>
     </svg>

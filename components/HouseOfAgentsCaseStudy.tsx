@@ -746,7 +746,7 @@ export default function HouseOfAgentsCaseStudy() {
                   transition={{ duration: 0.15 }}
                 >
                   <span style={{ fontSize: 13, fontWeight: 600, color: "var(--on-brand)" }}>Reach out on LinkedIn</span>
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" color="#171717" strokeWidth="2.5" strokeLinecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" color="#f5f3ee" strokeWidth="2.5" strokeLinecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
                 </motion.div>
               </motion.div>
             </Link>

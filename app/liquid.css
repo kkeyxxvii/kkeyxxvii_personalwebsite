@@ -3,14 +3,16 @@
    Sits on top of expressive.css and re-points its tokens. Four ideas:
 
    1. Neutral first. Paper, off-white, light grey and charcoal carry
-      80–90% of every screen. The brand is one gradient,
-        #FF2929 → #FF572D → #FF9829 → #FFD029  (115°)
+      80–90% of every screen, on Whisper White (#F5F3EE). The brand is
+      Sapphire Blue and Scarlet Red, joined in one gradient,
+        #0F52BA → #5A3DB0 → #B0286A → #D81E0E  (115°)
       used only for primary CTAs, progress, achievements and one focal
-      surface per page. Text on it is always charcoal #171717, which
-      clears 4.78:1 at the reddest stop and 12:1 at the yellow end.
-      Solid red (#D41414 + white, 5.4:1) marks selection; solid yellow
-      (+ charcoal) marks secondary highlights. Gradient words use darker,
-      text-safe stops on light (≥4.9:1) and the true brand stops on dark.
+      surface per page. Text on it is always Whisper White, which clears
+      4.61:1 at the scarlet end and 6.45:1 at the sapphire end.
+      Solid scarlet (#D81E0E + white, 5.1:1) marks action and selection;
+      solid sapphire (+ white, 7.2:1) marks progress and achievements.
+      Gradient words use the same stops on light (≥4.6:1) and lighter,
+      text-safe stops on dark (≥5.5:1).
    2. Two materials, used deliberately:
         glass   translucent + blurred. Only for things that float over
                 content: nav, tab bar, toolbars, side rails, sheets.
@@ -24,19 +26,32 @@
 ══════════════════════════════════════════════════ */
 :root {
   /* ── Brand accents ───────────────────────────── */
-  --red:        #ff2929;  --red-rgb: 255, 41, 41;   /* graphics ≥3:1 */
-  --red-600:    #d41414;                            /* fills under white text, 5.4:1 */
-  --red-700:    #b30f0f;                            /* pressed / hover on fills */
-  --red-ink:    #d41414;                            /* red as text */
-  --yellow:     #ffd029;  --yellow-rgb: 255, 208, 41;
-  --yellow-ink: #8a6400;                            /* yellow meaning, as text on light */
-  --yellow-edge: #a87900;                           /* outline that lifts yellow to 3:1 on light */
-  --on-yellow:  #171717;
+  /* Scarlet Red: action, selection, critical emphasis */
+  --scarlet:    #ff2400;  --scarlet-rgb: 255, 36, 0; /* graphics, 3.4:1 on whisper */
+  --scarlet-600: #d81e0e;                           /* fills under white text, 5.1:1 */
+  --scarlet-700: #b5180a;                           /* pressed / hover on fills */
+  /* Sapphire Blue: progress, achievements, secondary highlights */
+  --sapphire:   #0f52ba;  --sapphire-rgb: 15, 82, 186; /* + white text 7.2:1 */
+  --sapphire-ink: #0f52ba;                          /* as text on light, 6.4:1 */
+  --on-sapphire: #ffffff;
+  /* Whisper White: the page and text on brand fills */
+  --whisper:    #f5f3ee;  --whisper-rgb: 245, 243, 238;
+
+  /* Older names other sheets still read, pointed at the new colours */
+  --red:        var(--scarlet);  --red-rgb: var(--scarlet-rgb);
+  --red-600:    var(--scarlet-600);
+  --red-700:    var(--scarlet-700);
+  --red-ink:    #d81e0e;                            /* scarlet as text, 4.6:1 */
+  --yellow:     var(--sapphire);  --yellow-rgb: var(--sapphire-rgb);
+  --yellow-ink: var(--sapphire-ink);
+  --yellow-edge: transparent;
+  --on-yellow:  var(--on-sapphire);
 
   /* ── Brand gradient ──────────────────────────── */
-  --brand-gradient: linear-gradient(115deg, #ff2929 0%, #ff572d 38%, #ff9829 72%, #ffd029 100%);
-  --on-brand: #171717;                              /* ≥4.78:1 across every stop */
-  --brand-text-light: linear-gradient(100deg, #c81010 0%, #b93a00 45%, #9a5800 75%, #8a6400 100%);
+  --brand-gradient: linear-gradient(115deg, #0f52ba 0%, #5a3db0 36%, #b0286a 70%, #d81e0e 100%);
+  --on-brand: var(--whisper);                       /* ≥4.61:1 across every stop */
+  --brand-text-light: linear-gradient(100deg, #0f52ba 0%, #5a3db0 36%, #b0286a 70%, #d81e0e 100%);
+  --brand-text-dark:  linear-gradient(100deg, #7aa2f0 0%, #a58cf2 36%, #ee7fb4 70%, #ff5a45 100%);
 
   /* expressive.css reads these names. --heat is the SOLID red used
      under white text (chat bubbles, small fills); gradient surfaces use
@@ -54,7 +69,7 @@
   --accent-ink: var(--red-ink);
   --progress:   var(--yellow);  --progress-ink: var(--yellow-ink);
   --success: #15803d; --success-rgb: 21, 128, 61;    /* status only (live dot) */
-  --warning: var(--yellow-ink); --warning-rgb: 138, 100, 0;
+  --warning: #8a6400; --warning-rgb: 138, 100, 0;
   --danger:  #c62828; --danger-rgb:  198, 40, 40;
   --info:    var(--ink);
   --focus:   var(--ink);        /* neutral, so focus never reads as error */
@@ -63,7 +78,7 @@
   /* ── Glass material ──────────────────────────── */
   --glass-tint:    rgba(255, 255, 255, 0.66);
   --glass-tint-hi: rgba(255, 255, 255, 0.84);
-  --glass-tint-bar: rgba(250, 250, 250, 0.9);
+  --glass-tint-bar: rgba(248, 246, 241, 0.9);
   --glass-sheen:   linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 50%);
   --glass-edge:    rgba(255, 255, 255, 0.8);
   --glass-rim:     rgba(24, 22, 23, 0.08);
@@ -97,12 +112,11 @@
 }
 
 [data-theme="dark"] {
-  --heat-text:  var(--brand-gradient);   /* every stop ≥4.59:1 on dark cards */
-  --red-ink:    #ff5252;   /* 6:1 on charcoal */
-  --yellow-ink: var(--yellow);
-  --yellow-edge: transparent;
+  --heat-text:  var(--brand-text-dark);  /* every stop ≥5.5:1 on dark cards */
+  --red-ink:    #ff5a45;   /* 5.6:1 on charcoal */
+  --sapphire-ink: #7aa2f0; /* 6.8:1 on charcoal */
   --success: #4ade80; --success-rgb: 74, 222, 128;
-  --warning: var(--yellow); --warning-rgb: var(--yellow-rgb);
+  --warning: #ffd029; --warning-rgb: 255, 208, 41;
   --danger:  #ff7a85; --danger-rgb:  255, 122, 133;
 
   --glass-tint:    rgba(30, 30, 32, 0.6);
@@ -154,7 +168,7 @@ a.tile:not(.tile--heat):not(.tile--ink):hover,
   box-shadow: var(--elev-3);
 }
 a.tile:active, .tile--lift:active { transform: translateY(-2px) scale(0.995); transition-duration: 160ms; }
-/* The one focal tile on a page: the brand gradient, charcoal text */
+/* The one focal tile on a page: the brand gradient, whisper-white text */
 .tile--heat {
   background: var(--brand-gradient);
   color: var(--on-brand);
@@ -234,7 +248,7 @@ button[disabled]:not(.btn) { cursor: not-allowed; opacity: 0.55; }
 
 /* Chips, fields, pills */
 .chip { background: var(--card); border-color: var(--card-edge); box-shadow: none; }
-/* Secondary highlight chip: brand yellow with a charcoal label (12:1) */
+/* Secondary highlight chip: sapphire with a white label (7.2:1) */
 .chip--heat { background: var(--yellow); color: var(--on-yellow); border-color: var(--yellow-edge); box-shadow: none; font-weight: 600; }
 
 .field {
@@ -261,7 +275,7 @@ button[disabled]:not(.btn) { cursor: not-allowed; opacity: 0.55; }
 .band--ghost { background: var(--card); color: var(--ink); opacity: 1; box-shadow: 0 0 0 1px var(--card-edge); }
 .icon-disc { border-radius: var(--r-sm); background: rgba(var(--ink-rgb), 0.05); border-color: rgba(var(--ink-rgb), 0.08); color: var(--ink); box-shadow: none; }
 .tile:hover .icon-disc { transform: none; background: rgba(var(--red-rgb), 0.1); border-color: rgba(var(--red-rgb), 0.24); color: var(--red-ink); }
-.tile--heat .icon-disc, .tile--heat:hover .icon-disc { background: rgba(23,23,23,0.08); border-color: rgba(23,23,23,0.2); color: var(--on-brand); }
+.tile--heat .icon-disc, .tile--heat:hover .icon-disc { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); color: var(--on-brand); }
 .tile--ink:hover .icon-disc { color: var(--bg); }
 .live-dot, html[data-motion] .live-dot::after { background: var(--success); border-color: var(--success); }
 html[data-motion] .live-dot::after { background: transparent; }
@@ -375,6 +389,12 @@ html[data-motion] .tabbar { animation: bar-in 600ms var(--ease-fluid) both; }
 }
 .tab-m:active { transform: scale(0.94); }
 /* Unlayered CSS outranks Tailwind's layered lg:hidden, so hide it here */
+.tabbar { transition: opacity 280ms var(--ease-fluid), transform 380ms var(--ease-fluid), visibility 0s linear 0s; }
+.tabbar[data-hidden="true"] {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translate(-50%, calc(100% + 24px));
+  transition: opacity 200ms var(--ease-fluid), transform 320ms var(--ease-fluid), visibility 0s linear 320ms;
+}
 @media (min-width: 1024px) { .tabbar { display: none; } }
 @media (max-width: 1023px) {
   :root { --nav-h: 64px; }
@@ -461,7 +481,7 @@ html[data-motion] .page-enter { animation: page-in 720ms var(--ease-fluid) backw
     --card-edge: rgba(var(--ink-rgb), 0.55); --glass-edge: rgba(var(--ink-rgb), 0.55);
     --line: rgba(var(--ink-rgb), 0.4); --line-strong: rgba(var(--ink-rgb), 0.7);
   }
-  :root { --red-ink: #b30f0f; --heat-text: linear-gradient(#a30c0c, #a30c0c); }
+  :root { --red-ink: #b5180a; --heat-text: linear-gradient(#0a3f92, #0a3f92); }
   [data-theme="dark"] { --heat-text: linear-gradient(#ff7a7a, #ff7a7a); }
   .btn--heat, .nav-cta, .band--heat, .tile--heat { outline: 1px solid var(--on-brand); outline-offset: -1px; }
   .chip--heat, .tile--heat { outline: 1px solid currentColor; }
@@ -480,7 +500,7 @@ html[data-motion] .page-enter { animation: page-in 720ms var(--ease-fluid) backw
    PROGRESS & REWARDS
    Restraint: the brand gradient is the only progress and achievement
    colour, and it is always paired with text or a check, never colour
-   alone. Text on it is charcoal. No points, streaks or ranks — only the
+   alone. Text on it is Whisper White. No points, streaks or ranks — only the
    reader's own progress through work that exists. Motion is one short
    draw or settle, and none at all under reduced motion.
 ══════════════════════════════════════════════════ */
@@ -573,7 +593,7 @@ html[data-motion] .pg-toast { animation: pg-toast-in 560ms var(--ease-fluid) bot
 .pg-burst i { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 1px var(--yellow-edge); opacity: 0; }
 html[data-motion] .pg-burst i { animation: pg-burst 900ms var(--ease-fluid) 200ms both; }
 .pg-burst i:nth-child(even) { width: 3px; height: 3px; margin: -1.5px; background: var(--red); box-shadow: none; }
-.pg-burst i:nth-child(3n) { background: #ff9829; box-shadow: none; }
+.pg-burst i:nth-child(3n) { background: #b0286a; box-shadow: none; }
 @keyframes pg-burst {
   0%   { opacity: 0; transform: rotate(calc(var(--i) * 36deg)) translateY(0) scale(0.4); }
   30%  { opacity: 1; }

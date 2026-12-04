@@ -275,7 +275,7 @@ export default function PasswordGate({
               <span style={{ fontSize: 13, fontWeight: 600, color: "var(--on-brand)", whiteSpace: "nowrap" }}>
                 Reach out on LinkedIn
               </span>
-              <HugeiconsIcon icon={ArrowUpRight01Icon} size={12} strokeWidth={2.4} color="#171717" aria-hidden="true" />
+              <HugeiconsIcon icon={ArrowUpRight01Icon} size={12} strokeWidth={2.4} color="#f5f3ee" aria-hidden="true" />
             </motion.div>
           </motion.div>
         </Link>

@@ -47,7 +47,7 @@ function Sidebar({ active }: { active: string }) {
                 color: active === s.id ? BODY_COLOR : "rgba(var(--cs-ink-rgb),var(--cs-faded))",
                 background: "transparent",
                 border: "none",
-                borderLeft: active === s.id ? "2px solid #FF2929" : "2px solid transparent",
+                borderLeft: active === s.id ? "2px solid var(--red)" : "2px solid transparent",
                 marginLeft: -1,
                 borderRadius: "0 6px 6px 0",
                 padding: "6px 14px",
@@ -219,7 +219,7 @@ export default function SchlageIPCaseStudy() {
                   { label: "Year",     value: "2026"                  },
                   { label: "Type",     value: "Feature Design"        },
                 ].map((m) => (
-                  <div key={m.label} style={{ borderTop: "2px solid #FF2929", paddingTop: 12 }}>
+                  <div key={m.label} style={{ borderTop: "2px solid var(--red)", paddingTop: 12 }}>
                     <div style={{ fontSize: 12, color: FADED, marginBottom: 4, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "0.06em" }}>{m.label}</div>
                     <div style={{ fontSize: 14, color: BODY_COLOR, fontWeight: 500 }}>{m.value}</div>
                   </div>

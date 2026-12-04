@@ -51,7 +51,7 @@ function Sidebar({ active }: { active: string }) {
                 color: active === s.id ? BODY_COLOR : "rgba(var(--cs-ink-rgb),var(--cs-faded))",
                 background: "transparent",
                 border: "none",
-                borderLeft: active === s.id ? "2px solid #FF2929" : "2px solid transparent",
+                borderLeft: active === s.id ? "2px solid var(--red)" : "2px solid transparent",
                 marginLeft: -1,
                 borderRadius: "0 6px 6px 0",
                 padding: "6px 14px",

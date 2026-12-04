@@ -21,19 +21,19 @@
   --primary-light:  rgba(var(--ink-rgb), 0.06);
 
   /* ── Accent ─────────────────────────────────── */
-  --accent:        #ff2929;   /* Primary   */
+  --accent:        #ff2400;   /* Primary   */
   --blue:          #2972FF;   /* Info      */
-  --accent-yellow: #FFD029;   /* Warning   */
+  --accent-yellow: #0F52BA;   /* Warning   */
   --grey:          #2A2A2A;   /* Neutral   */
   --success:       #428B55;   /* Success — new */
 
   /* ── Gradient ───────────────────────────────── */
-  --gradient-start: #d41414;
-  --gradient-end:   #d41414;
-  --gradient:       #d41414;
+  --gradient-start: #d81e0e;
+  --gradient-end:   #d81e0e;
+  --gradient:       #d81e0e;
 
   /* ── Color scales ──────────────────────────────────────── */
-  /* Red (primary) · brand: #FF2929 · text-default: #EE0015 */
+  /* Red scale (legacy, unused by components) */
   --red-50:  #FFE9E5; --red-100: #FFC8C0; --red-200: #FFA59A;
   --red-300: #FF7D70; --red-400: #FF4840; --red-500: #FF2929;
   --red-600: #EE0015; --red-700: #A50008; --red-800: #830007;
@@ -45,7 +45,7 @@
   --blue-600: #0051DF; --blue-700: #003FB3; --blue-800: #002E68;
   --blue-900: #001E61; --blue-950: #000F3C;
 
-  /* Yellow (warning) · brand: #FFD029 · text-default: #806600 */
+  /* Yellow scale (legacy, unused by components) */
   --yellow-50:  #FFEEBC; --yellow-100: #FFDC71; --yellow-200: #FFD029;
   --yellow-300: #E7B800; --yellow-400: #C49800; --yellow-500: #A07800;
   --yellow-600: #7E5C00; --yellow-700: #5E4400; --yellow-800: #422E00;
@@ -130,7 +130,7 @@
 :root {
   color-scheme: light;
   --ink-rgb:      24, 22, 23;
-  --bg-rgb:       245, 245, 247;
+  --bg-rgb:       245, 243, 238;
   --surface-rgb:  255, 255, 255;
   --ink:          rgb(var(--ink-rgb));
   --ink-2:        #5c5c5c;                 /* secondary text */
@@ -167,7 +167,7 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --ink-rgb:      238, 237, 233;
+  --ink-rgb:      245, 243, 238;
   --bg-rgb:       15, 15, 16;
   --surface-rgb:  27, 27, 29;
   --ink-2:        #b5b3ad;
@@ -565,7 +565,7 @@ html {
 
 /* Idle: a single-colour brand ring, turning slowly */
 .kkey-ring {
-  background: linear-gradient(var(--kkey-angle), #ff2929, rgba(255,41,41,0.18) 50%, #ff2929);
+  background: linear-gradient(var(--kkey-angle), #ff2400, rgba(255,36,0,0.18) 50%, #ff2400);
   animation:
     kkey-ring-spin 6s linear infinite,
     agentGlow      3s ease-in-out infinite;
@@ -573,7 +573,7 @@ html {
 
 /* Open: same ring, slightly faster */
 .kkey-ring-open {
-  background: linear-gradient(var(--kkey-angle), #ff2929, rgba(255,41,41,0.3) 50%, #ff2929);
+  background: linear-gradient(var(--kkey-angle), #ff2400, rgba(255,36,0,0.3) 50%, #ff2400);
   animation:
     kkey-ring-spin 2.5s linear infinite,
     agentGlowOpen  2.5s ease-in-out infinite;
@@ -583,22 +583,22 @@ html {
 @keyframes agentGlow {
   0%, 100% {
     box-shadow:
-      0 0 6px  rgba(255, 41, 41, 0.06);
+      0 0 6px  rgba(255, 36, 0, 0.06);
   }
   50% {
     box-shadow:
-      0 0 10px rgba(255, 41, 41, 0.10);
+      0 0 10px rgba(255, 36, 0, 0.10);
   }
 }
 
 @keyframes agentGlowOpen {
   0%, 100% {
     box-shadow:
-      0 0 6px  rgba(255, 41, 41, 0.08);
+      0 0 6px  rgba(255, 36, 0, 0.08);
   }
   50% {
     box-shadow:
-      0 0 12px rgba(255, 41, 41, 0.13);
+      0 0 12px rgba(255, 36, 0, 0.13);
   }
 }
 

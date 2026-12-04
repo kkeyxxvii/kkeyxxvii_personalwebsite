@@ -295,11 +295,13 @@ function LiquidTabs({
 
 /* ── TabBar — iOS-style floating bar on phones and tablets ───── */
 function TabBar({
-  isActive, aboutOpen, onAbout, pathname,
-}: { isActive: (p: string) => boolean; aboutOpen: boolean; onAbout: () => void; pathname: string }) {
+  isActive, aboutOpen, onAbout, pathname, hidden,
+}: { isActive: (p: string) => boolean; aboutOpen: boolean; onAbout: () => void; pathname: string; hidden: boolean }) {
   const items: TabItem[] = [{ key: "home", label: "Home", path: "/", icon: "home" }, ...TAB_ITEMS];
   return (
-    <nav aria-label="Primary" className="tabbar lg:hidden">
+    /* Steps aside while the chat sheet is open, so it never covers the
+       message field; inert keeps it out of the tab order meanwhile. */
+    <nav aria-label="Primary" className="tabbar lg:hidden" data-hidden={hidden} inert={hidden}>
       {items.map((t) => {
         const on = t.key === "about" ? aboutOpen || pathname === "/about" : t.key === "home" ? pathname === "/" && !aboutOpen : isActive(t.path) && !aboutOpen;
         return t.key === "about" ? (
@@ -645,7 +647,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <TabBar isActive={isActive} aboutOpen={aboutOpen} onAbout={handleOpenAbout} pathname={pathname} />
+      <TabBar isActive={isActive} aboutOpen={aboutOpen} onAbout={handleOpenAbout} pathname={pathname} hidden={chatOpen} />
 
       {/* Mobile FAB */}
       <button

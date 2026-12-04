@@ -37,7 +37,7 @@ const IconSend = () => (
   <HugeiconsIcon icon={ArrowUp01Icon} size={14} strokeWidth={2.4} color="white" aria-hidden="true" />
 );
 const StarIcon = () => (
-  <HugeiconsIcon icon={SparklesIcon} size={13} strokeWidth={1.5} color="#ff2929" aria-hidden="true" />
+  <HugeiconsIcon icon={SparklesIcon} size={13} strokeWidth={1.5} color="#ff2400" aria-hidden="true" />
 );
 
 /* ── Reply formatting ──────────────────────────────
@@ -195,7 +195,7 @@ export default function ChatPanel() {
           position:   "fixed",
           top:        0,
           right:      0,
-          height:     "100%",
+          height:     "100dvh",                 /* stays above the mobile browser toolbar */
           zIndex:     100,
           display:    "flex",
           transform:  panelTranslate,
@@ -276,7 +276,7 @@ export default function ChatPanel() {
           </div>
 
           {/* Input */}
-          <div className="px-4 pb-5 pt-2" style={{ background: "transparent" }}>
+          <div className="px-4 pt-2" style={{ background: "transparent", paddingBottom: "max(20px, env(safe-area-inset-bottom))" }}>
             <form
               onSubmit={(e) => { e.preventDefault(); sendMessage(input); }}
               className="flex items-center gap-2 rounded-xl px-4 py-3"
