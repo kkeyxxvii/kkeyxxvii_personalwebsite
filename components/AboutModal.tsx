@@ -1,40 +1,27 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "@/lib/motion";
 import { useEffect, useState } from "react";
 import { useChatContext } from "./ChatContext";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Cancel01Icon, ArrowExpand01Icon, ArrowShrink01Icon } from "@hugeicons/core-free-icons";
+import { Cancel01Icon, ArrowExpand01Icon, ArrowShrink01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 
-/* ── Tokens (mirror isabelshic.com exactly) ─────────────── */
-const MONO    = "var(--font-ibm-mono,'IBM Plex Mono',monospace)";
-const DISPLAY = "var(--font-bdo), var(--font-inter), sans-serif";
-const SERIF   = "Georgia,'Times New Roman',serif";
-const BODY    = "var(--font-inter,'Inter',sans-serif)";
+/* About — same system as the rest of the site: golden columns,
+   hairline rules, Geist display + mono labels, square outline
+   controls, one easing curve. Styles live in editorial.css (.abt*). */
 
-const C = {
-  black:  "var(--ink)",
-  gray1:  "var(--ink-2)",
-  gray2:  "var(--ink-3)",
-  gray3:  "var(--line-strong)",
-  gray4:  "var(--surface-2)",
-  white:  "#ffffff",
-};
+const EASE: number[] = [0.22, 1, 0.36, 1];
 
-/* ── Experience timeline ────────────────────────────────── */
 const TIMELINE = [
-  { date: "2022 — Now",  org: "Genea",                       role: "Senior Product Designer"  },
-  { date: "2020 — 2022", org: "Ripple Design",               role: "Senior UI/UX Designer"    },
-  { date: "2018 — 2020", org: "TriCore InfoTech",            role: "UI / UX Designer"         },
-  { date: "2017 — 2018", org: "DesignNBuy",                  role: "Graphic Designer"         },
-  { date: "2016 — 2017", org: "Mangalam IT",                 role: "Associate"                },
-  { date: "2012 — 2015", org: "Gujarat Technological Uni.", role: "Computer Engineering",    edu: true },
+  { date: "2022 — Now",  org: "Genea",                      role: "Senior Product Designer" },
+  { date: "2020 — 2022", org: "Ripple Design",              role: "Senior UI/UX Designer" },
+  { date: "2018 — 2020", org: "TriCore InfoTech",           role: "UI / UX Designer" },
+  { date: "2017 — 2018", org: "DesignNBuy",                 role: "Graphic Designer" },
+  { date: "2016 — 2017", org: "Mangalam IT",                role: "Associate" },
+  { date: "2012 — 2015", org: "Gujarat Technological Uni.", role: "Computer Engineering", edu: true },
 ];
 
-/* ── Bio — level+years, then companies, then what the work proves,
-      then what's next. Four lines, in the order reviewers read them. ── */
 const BIO = [
   "Senior Product Designer, 9 years in enterprise SaaS and security.",
   "At Genea since 2022, designing access control software trusted by enterprise teams across North America. Previously Ripple Design, TriCore InfoTech, DesignNBuy.",
@@ -42,22 +29,19 @@ const BIO = [
   "Looking for senior and staff product design roles at AI-forward product companies.",
 ];
 
-/* ── Capability areas ───────────────────────────────────── */
-const CAPABILITIES: { label: string; sub: string }[] = [
-  { label: "UX Craft",         sub: "Interaction · Systems · A11y"  },
-  { label: "Systems Thinking", sub: "SaaS · IA · Product Strategy"  },
-  { label: "Human × AI",       sub: "Prompts · Workflows · Tools"   },
-  { label: "Design Ops",       sub: "Process · Collab · Scale"      },
+const CAPABILITIES = [
+  { label: "UX Craft",         sub: "Interaction · Systems · A11y" },
+  { label: "Systems Thinking", sub: "SaaS · IA · Product Strategy" },
+  { label: "Human × AI",       sub: "Prompts · Workflows · Tools" },
+  { label: "Design Ops",       sub: "Process · Collab · Scale" },
 ];
 
-/* ── At a Glance ────────────────────────────────────────── */
 const GLANCE = [
-  { value: "9+", label: "Years"       },
-  { value: "5",  label: "Companies"   },
+  { value: "9+", label: "Years" },
+  { value: "5",  label: "Companies" },
   { value: "3",  label: "Disciplines" },
 ];
 
-/* ── Known For ──────────────────────────────────────────── */
 const KNOWN_FOR = [
   "Simplifying complex enterprise workflows",
   "Building scalable design systems",
@@ -67,310 +51,123 @@ const KNOWN_FOR = [
   "Turning ambiguity into direction",
 ];
 
-/* ── Icons ──────────────────────────────────────────────── */
-const IconClose = () => (
-  <HugeiconsIcon icon={Cancel01Icon} size={22} strokeWidth={1.8} aria-hidden="true" />
-);
-const IconExpand = () => (
-  <HugeiconsIcon icon={ArrowExpand01Icon} size={22} strokeWidth={1.8} aria-hidden="true" />
-);
-const IconCollapse = () => (
-  <HugeiconsIcon icon={ArrowShrink01Icon} size={22} strokeWidth={1.8} aria-hidden="true" />
-);
-const IconDot = () => (
-  <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#3ad759", display: "inline-block", flexShrink: 0 }} />
+const Icon = ({ icon }: { icon: typeof Cancel01Icon }) => (
+  <HugeiconsIcon icon={icon} size={18} strokeWidth={1.6} color="currentColor" aria-hidden="true" />
 );
 
-/* ── Viewport hook — this modal is styled inline, so breakpoints
-      have to come from JS rather than CSS media queries. ─────── */
-function useIsNarrow(query = "(max-width: 760px)") {
-  const [narrow, setNarrow] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    setNarrow(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setNarrow(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [query]);
-  return narrow;
-}
-
-/* ── Ctrl button (circle) ───────────────────────────────── */
-function CtrlBtn({ onClick, label, children }: { onClick: () => void; label: string; children: React.ReactNode }) {
-  const [hov, setHov] = useState(false);
+function Ctrl({ onClick, label, icon, className = "" }: { onClick: () => void; label: string; icon: typeof Cancel01Icon; className?: string }) {
   return (
-    <button
-      onClick={onClick}
-      aria-label={label}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      style={{
-        width: 48, height: 48, borderRadius: 999, border: "0.5px solid rgba(var(--ink-rgb),0.08)",
-        background: hov ? "rgba(var(--ink-rgb),0.08)" : "rgba(var(--ink-rgb),0.04)",
-        backdropFilter: "blur(12px) saturate(160%)",
-        WebkitBackdropFilter: "blur(12px) saturate(160%)" as any,
-        cursor: "pointer", display: "grid", placeItems: "center",
-        color: C.black, transition: "background .18s ease",
-        boxShadow: "0 1px 4px rgba(0,0,0,0.05)",
-        flexShrink: 0,
-      }}
-    >
-      {children}
+    <button type="button" onClick={onClick} aria-label={label} title={label} className={`abt__ctrl ${className}`}>
+      <Icon icon={icon} />
     </button>
   );
 }
 
-/* ── Sidebar ────────────────────────────────────────────── */
-function Sidebar({ narrow = false }: { narrow?: boolean }) {
+function AboutBody({ size }: { size: "modal" | "full" }) {
   return (
-    <aside
-      style={{
-        width:         narrow ? "100%" : 101,
-        flexShrink:    0,
-        display:       "flex",
-        flexDirection: "column",
-        gap:           narrow ? 16 : 20,
-      }}
-    >
-      {/* Portrait — sits beside the name on narrow screens */}
-      <div
-        style={{
-          display:       "flex",
-          flexDirection: narrow ? "row" : "column",
-          alignItems:    narrow ? "center" : "stretch",
-          gap:           narrow ? 14 : 8,
-        }}
-      >
-        <div style={{ position: "relative", width: narrow ? 72 : 101, height: narrow ? 72 : 101, flexShrink: 0, borderRadius: 12, overflow: "hidden", background: C.gray4 }}>
-          <Image src="/about/about1.png" alt="Kartikey Panchal" fill style={{ objectFit: "cover", objectPosition: "center top" }} sizes={narrow ? "72px" : "101px"} />
-        </div>
-        <div style={{ minWidth: 0 }}>
-          <p style={{ margin: 0, fontFamily: DISPLAY, fontSize: 13, fontWeight: 400, color: C.black, lineHeight: 1.35 }}>
-            Kartikey Panchal<br />
-            <span style={{ color: C.gray1, fontWeight: 300, fontSize: 12 }}>Senior Product Designer</span><br />
-            <span style={{ color: C.gray2, fontWeight: 300, fontSize: 11 }}>Enterprise SaaS · Human × AI</span>
+    <div className={`abt abt--${size}`}>
+      {/* Aside — portrait, name, focus (column 1 of the golden grid) */}
+      <aside className="abt__aside">
+        <div className="abt__id">
+          <div className="abt__portrait">
+            <Image src="/about/about1.png" alt="Kartikey Panchal" fill sizes="(max-width: 899px) 72px, 220px" style={{ objectFit: "cover", objectPosition: "center top" }} />
+          </div>
+          <p className="abt__name">
+            Kartikey Panchal
+            <span>Senior Product Designer</span>
+            <span>Enterprise SaaS · Human × AI</span>
           </p>
         </div>
-      </div>
-
-      {/* Capability areas — labels wrap rather than truncate */}
-      <div style={{ display: "flex", flexDirection: "column", gap: narrow ? 8 : 10 }}>
-        <p style={{ margin: 0, fontFamily: MONO, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em", color: C.gray2 }}>
-          Focus
-        </p>
-        <div style={{ display: "flex", flexDirection: narrow ? "row" : "column", flexWrap: narrow ? "wrap" : "nowrap", gap: narrow ? 6 : 10 }}>
-          {CAPABILITIES.map(({ label, sub }) => (
-            <div
-              key={label}
-              style={
-                narrow
-                  ? {
-                      padding:      "4px 10px",
-                      borderRadius: 999,
-                      border:       `0.5px solid ${C.gray3}`,
-                      background:   C.gray4,
-                    }
-                  : { minWidth: 0 }
-              }
-            >
-              <p style={{ margin: 0, fontFamily: MONO, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", color: C.black, lineHeight: 1.4, whiteSpace: "nowrap" }}>
-                {label}
-              </p>
-              {!narrow && (
-                <p style={{ margin: "2px 0 0", fontFamily: BODY, fontSize: 11, fontWeight: 300, color: C.gray2, lineHeight: 1.4 }}>
-                  {sub}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </aside>
-  );
-}
-
-/* ── Body (shared between modal + expanded) ─────────────── */
-function AboutBody({ size = "modal", narrow = false }: { size?: "modal" | "expanded"; narrow?: boolean }) {
-  const headlineSize = size === "expanded" ? 24 : 20;
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: size === "expanded" ? 30 : 24 }}>
-
-      {/* Header: label + headline */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <IconDot />
-          <span style={{ fontFamily: MONO, fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", color: C.gray1 }}>
-            Available for work
-          </span>
-        </div>
-        <h2 style={{
-          margin: 0,
-          fontFamily: DISPLAY,
-          fontSize: headlineSize,
-          fontWeight: 400,
-          color: C.black,
-          lineHeight: 1.2,
-        }}>
-          I design enterprise software that feels{" "}
-          <em style={{
-            fontFamily: SERIF,
-            fontStyle: "italic",
-            textDecoration: "underline",
-            textDecorationColor: C.gray2,
-            textDecorationThickness: 1,
-            textUnderlineOffset: 2,
-          }}>
-            inevitable
-          </em>{" "}
-          — Human × AI.
-        </h2>
-
-        {/* Supporting statement */}
-        <p style={{ margin: 0, fontFamily: MONO, fontSize: 11, letterSpacing: "0.08em", color: C.gray2, textTransform: "uppercase" }}>
-          Human judgment. AI acceleration. Better products.
-        </p>
-      </div>
-
-      {/* Grid: bio copy (left) | timeline (right) */}
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: narrow ? "minmax(0,1fr)" : "minmax(0,1.35fr) minmax(0,.65fr)",
-        gap: narrow ? 28 : 16,
-      }}>
-        {/* Left: bio */}
-        <div style={{ fontFamily: DISPLAY, fontSize: 16, fontWeight: 300, color: C.gray1, paddingRight: narrow ? 0 : 16 }}>
-          {BIO.map((p, i) => (
-            <p key={i} style={{ margin: 0, marginBottom: i < BIO.length - 1 ? 20 : 0, lineHeight: 1.45 }}>{p}</p>
-          ))}
-        </div>
-
-        {/* Right: timeline + contacts */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 0, minHeight: "100%" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {TIMELINE.map(({ date, org, role, edu }, i) => (
-              <div
-                key={i}
-                style={{
-                  borderBottom: `1px solid ${C.gray3}`,
-                  paddingBottom: 14,
-                  display: "flex",
-                  flexDirection: size === "expanded" || narrow ? "row" : "column",
-                  justifyContent: size === "expanded" || narrow ? "space-between" : undefined,
-                  alignItems: narrow ? "baseline" : undefined,
-                  flexWrap: narrow ? "wrap" : undefined,
-                  gap: 4,
-                  marginTop: edu ? 32 : 0,
-                  minWidth: 0,
-                }}
-              >
-                <span style={{ fontFamily: MONO, fontSize: 12, textTransform: "uppercase", color: C.gray1 }}>{date}</span>
-                <p style={{
-                  margin: 0,
-                  fontFamily: DISPLAY,
-                  fontSize: 16,
-                  fontWeight: 300,
-                  color: C.black,
-                  lineHeight: 1.2,
-                  whiteSpace: size === "modal" && !narrow ? "nowrap" : undefined,
-                  overflow: size === "modal" && !narrow ? "hidden" : undefined,
-                  textOverflow: size === "modal" && !narrow ? "ellipsis" : undefined,
-                }}>
-                  {org}{" "}
-                  <span style={{ color: C.gray2, fontFamily: DISPLAY, fontSize: "inherit", fontWeight: "inherit" }}>
-                    / {role}
-                  </span>
-                </p>
-              </div>
+        <div>
+          <p className="ed-label abt__k">Focus</p>
+          <ul className="abt__focus">
+            {CAPABILITIES.map(({ label, sub }) => (
+              <li key={label}><b>{label}</b><span>{sub}</span></li>
             ))}
+          </ul>
+        </div>
+      </aside>
+
+      {/* Main */}
+      <div className="abt__main">
+        <header className="abt__head">
+          <p className="ed-label abt__avail"><i aria-hidden="true" />Available for work</p>
+          <h2 className="abt__h">
+            I design enterprise software that feels <span>inevitable</span> — Human × AI.
+          </h2>
+          <p className="ed-label">Human judgment. AI acceleration. Better products.</p>
+        </header>
+
+        <div className="abt__split">
+          <div className="abt__bio">
+            {BIO.map((p, i) => <p key={i}>{p}</p>)}
           </div>
 
-          {/* Contacts — location included; 66% of reviewers look for it */}
-          <div style={{ marginTop: narrow ? 24 : 32, display: "flex", flexDirection: "column", gap: 2 }}>
-            <p style={{ margin: "0 0 6px", fontFamily: DISPLAY, fontSize: 12, fontWeight: 300, color: C.gray1 }}>
-              Ahmedabad, India · GMT+5:30 · open to remote
-            </p>
-            <Link href="mailto:kkeyxxvii@gmail.com"
-              style={{ fontFamily: DISPLAY, fontSize: 12, fontWeight: 300, color: C.gray2, textDecorationThickness: "0.5px", textUnderlineOffset: 2 }}>
-              kkeyxxvii@gmail.com
-            </Link>
-            <Link href="https://linkedin.com/in/kkeyxxvii" target="_blank" rel="noreferrer"
-              style={{ fontFamily: DISPLAY, fontSize: 12, fontWeight: 300, color: C.gray2, textDecorationThickness: "0.5px", textUnderlineOffset: 2 }}>
-              linkedin.com/in/kkeyxxvii
-            </Link>
+          <div>
+            <p className="ed-label abt__k">Experience</p>
+            <ol className="abt__xp">
+              {TIMELINE.map(({ date, org, role, edu }) => (
+                <li key={date} className={edu ? "is-edu" : undefined}>
+                  <span className="abt__date">{date}</span>
+                  <span className="abt__org">{org} <em>/ {role}</em></span>
+                </li>
+              ))}
+            </ol>
+            <div className="abt__contact">
+              <p>Ahmedabad, India · GMT+5:30 · open to remote</p>
+              <a className="ed-link" href="mailto:kkeyxxvii@gmail.com">kkeyxxvii@gmail.com</a>
+              <a className="ed-link" href="https://linkedin.com/in/kkeyxxvii" target="_blank" rel="noreferrer">
+                LinkedIn <Icon icon={ArrowUpRight01Icon} />
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* ── At a Glance ──────────────────────────────── */}
-      <div style={{ display: "flex", gap: 24, paddingTop: 4, borderTop: `1px solid ${C.gray3}` }}>
-        {GLANCE.map(({ value, label }) => (
-          <div key={label}>
-            <p style={{ margin: 0, fontFamily: DISPLAY, fontSize: size === "expanded" ? 22 : 18, fontWeight: 300, color: C.black, lineHeight: 1 }}>{value}</p>
-            <p style={{ margin: "3px 0 0", fontFamily: MONO, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em", color: C.gray2 }}>{label}</p>
-          </div>
-        ))}
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}>
-          <span style={{ fontFamily: MONO, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em", color: C.gray2 }}>
-            Enterprise SaaS · Security · Fintech
-          </span>
-        </div>
-      </div>
-
-      {/* ── Known For ────────────────────────────────── */}
-      <div>
-        <p style={{ margin: "0 0 10px", fontFamily: MONO, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.1em", color: C.gray2 }}>
-          Known For
-        </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-          {KNOWN_FOR.map((item) => (
-            <span key={item} style={{
-              fontFamily: DISPLAY, fontSize: 12, fontWeight: 300,
-              color: C.gray1,
-              padding: "4px 10px",
-              borderRadius: 999,
-              border: `0.5px solid ${C.gray3}`,
-              background: C.gray4,
-            }}>
-              {item}
-            </span>
+        <dl className="abt__glance">
+          {GLANCE.map(({ value, label }) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
           ))}
+          <p className="ed-label abt__sectors">Enterprise SaaS · Security · Fintech</p>
+        </dl>
+
+        <div>
+          <p className="ed-label abt__k">Known for</p>
+          <ol className="abt__known">
+            {KNOWN_FOR.map((item, i) => (
+              <li key={item}><span>{String(i + 1).padStart(2, "0")}</span>{item}</li>
+            ))}
+          </ol>
         </div>
       </div>
-
     </div>
   );
 }
 
-/* ════════════════════════════════════════════════════════════ */
 export default function AboutModal() {
   const { aboutOpen, closeAbout } = useChatContext();
   const [expanded, setExpanded] = useState(false);
-  const narrow = useIsNarrow();
 
-  /* Lock scroll */
   useEffect(() => {
     document.body.style.overflow = aboutOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [aboutOpen]);
 
-  /* Escape key */
   useEffect(() => {
-    const h = (e: KeyboardEvent) => { if (e.key === "Escape") { expanded ? setExpanded(false) : closeAbout(); } };
+    const h = (e: KeyboardEvent) => { if (e.key === "Escape") { if (expanded) setExpanded(false); else closeAbout(); } };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [closeAbout, expanded]);
 
-  /* Focus: move into the dialog when it opens (and when it switches
-     between modal and full screen), keep Tab inside it, and hand focus
-     back to whatever opened it on close. */
+  /* Focus: move into the dialog on open / mode switch, trap Tab,
+     return focus to the opener on close. */
   useEffect(() => {
     if (!aboutOpen) return;
     const opener = document.activeElement as HTMLElement | null;
     const focusables = () => {
       const d = document.querySelector<HTMLElement>("[data-about-dialog]");
-      return { d, items: d ? Array.from(d.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])')) : [] };
+      return { d, items: d ? Array.from(d.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null) : [] };
     };
-    const t = window.setTimeout(() => { const { d } = focusables(); d?.focus({ preventScroll: true }); }, 30);
+    const t = window.setTimeout(() => { focusables().d?.focus({ preventScroll: true }); }, 30);
     const trap = (e: KeyboardEvent) => {
       if (e.key !== "Tab") return;
       const { d, items } = focusables();
@@ -383,161 +180,87 @@ export default function AboutModal() {
     return () => { window.clearTimeout(t); document.removeEventListener("keydown", trap); opener?.focus?.({ preventScroll: true }); };
   }, [aboutOpen, expanded]);
 
-  /* Reset expanded state when modal closes */
-  useEffect(() => { if (!aboutOpen) setExpanded(false); }, [aboutOpen]);
+  /* Reset to the modal view whenever About closes (adjust-state-on-prop-change pattern). */
+  const [wasOpen, setWasOpen] = useState(aboutOpen);
+  if (wasOpen !== aboutOpen) { setWasOpen(aboutOpen); if (!aboutOpen) setExpanded(false); }
 
   return (
     <AnimatePresence>
-      {aboutOpen && (
-        <>
-          {expanded ? (
-            /* ── EXPANDED — fullscreen ──────────────────── */
-            <motion.div
-              key="about-expanded"
-              data-about-dialog
-              role="dialog"
-              aria-modal="true"
-              aria-label="About Kartikey Panchal"
-              tabIndex={-1}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.26, ease: "easeOut" }}
-              style={{
-                position: "fixed", inset: 0, background: "var(--bg)",
-                zIndex: 1000, overflowY: "auto",
-              }}
-            >
-              {/* Sticky nav */}
-              <div style={{
-                position: "sticky", top: 0, zIndex: 2,
-                background: "rgba(var(--bg-rgb),0.82)",
-                backdropFilter: "blur(24px) saturate(180%)",
-                WebkitBackdropFilter: "blur(24px) saturate(180%)",
-                borderBottom: "0.5px solid rgba(var(--ink-rgb),0.08)",
-                display: "grid",
-                gridTemplateColumns: narrow ? "minmax(0,1fr) auto" : "minmax(0,1fr) auto minmax(0,1fr)",
-                alignItems: "center",
-                gap: 12,
-                padding: narrow ? "10px 18px" : "12px 42px",
-              }}>
-                <div style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: C.gray2, display: "flex", alignItems: "center", gap: 8 }}>
-                  <button onClick={closeAbout}
-                    style={{ background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "inherit", letterSpacing: "inherit", textTransform: "inherit", color: C.gray2, padding: 0, transition: "color .22s" }}
-                    onMouseEnter={e => (e.currentTarget.style.color = C.black)}
-                    onMouseLeave={e => (e.currentTarget.style.color = C.gray2)}
-                  >Work</button>
-                  <span>/</span>
-                  <span style={{ color: C.black }}>About</span>
-                </div>
-                {!narrow && (
-                  <div style={{ justifySelf: "center", fontFamily: MONO, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: C.gray2 }}>
-                    Kartikey Panchal
-                  </div>
-                )}
-                <div style={{ justifySelf: "end", display: "flex", gap: 12 }}>
-                  <CtrlBtn onClick={() => setExpanded(false)} label="Collapse">
-                    <IconCollapse />
-                  </CtrlBtn>
-                  <CtrlBtn onClick={closeAbout} label="Close about">
-                    <IconClose />
-                  </CtrlBtn>
-                </div>
+      {aboutOpen && (expanded ? (
+        /* Full screen — reads as a page of the site: nav-height bar, site margins */
+        <motion.div
+          key="about-full"
+          data-about-dialog
+          role="dialog"
+          aria-modal="true"
+          aria-label="About Kartikey Panchal"
+          tabIndex={-1}
+          className="abt-full"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4, ease: EASE }}
+        >
+          <div className="abt-full__bar">
+            <p className="abt-full__crumb">
+              <button type="button" onClick={closeAbout}>Work</button>
+              <span aria-hidden="true">/</span>
+              <span className="is-on">About</span>
+            </p>
+            <p className="abt-full__mid">02 — About</p>
+            <div className="abt__ctrls">
+              <Ctrl onClick={() => setExpanded(false)} label="Exit full screen" icon={ArrowShrink01Icon} />
+              <Ctrl onClick={closeAbout} label="Close about" icon={Cancel01Icon} />
+            </div>
+          </div>
+          <motion.div
+            className="abt-full__body"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.56, ease: EASE }}
+          >
+            <AboutBody size="full" />
+          </motion.div>
+        </motion.div>
+      ) : (
+        /* Modal — flat panel, hairline frame, no glass */
+        <motion.div
+          key="about-overlay"
+          role="presentation"
+          className="abt-overlay"
+          onClick={closeAbout}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3, ease: EASE }}
+        >
+          <motion.section
+            key="about-modal"
+            data-about-dialog
+            role="dialog"
+            aria-modal="true"
+            aria-label="About Kartikey Panchal"
+            tabIndex={-1}
+            className="abt-modal"
+            onClick={(e) => e.stopPropagation()}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: 0.4, ease: EASE }}
+          >
+            <div className="abt-modal__bar">
+              <p className="ed-label">02 — About</p>
+              <div className="abt__ctrls">
+                <Ctrl onClick={() => setExpanded(true)} label="Expand to full screen" icon={ArrowExpand01Icon} className="abt__ctrl--wide" />
+                <Ctrl onClick={closeAbout} label="Close about" icon={Cancel01Icon} />
               </div>
-
-              {/* Content */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.52, ease: [0.2, 0.9, 0.25, 1] }}
-                style={{
-                  width: narrow ? "100%" : "80%", maxWidth: 1400, margin: "0 auto",
-                  padding: narrow ? "20px 18px 56px" : "24px 0 64px",
-                  display: "flex", flexDirection: "column", gap: 24,
-                }}
-              >
-                <div style={{
-                  display: "grid",
-                  gridTemplateColumns: narrow ? "minmax(0,1fr)" : "101px minmax(0,1fr)",
-                  gap: narrow ? 28 : 36,
-                  minHeight: narrow ? undefined : "calc(100vh - 170px)",
-                }}>
-                  <Sidebar narrow={narrow} />
-                  <AboutBody size="expanded" narrow={narrow} />
-                </div>
-              </motion.div>
-            </motion.div>
-          ) : (
-            /* ── MODAL — centered dialog ────────────────── */
-            <motion.div
-              key="about-overlay"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.26, ease: "easeOut" }}
-              role="presentation"
-              onClick={closeAbout}
-              style={{
-                position: "fixed", inset: 0, zIndex: 999,
-                display: "grid", placeItems: "center",
-                background: "rgba(0,0,0,0.18)",
-                backdropFilter: "blur(24px) saturate(160%)",
-                WebkitBackdropFilter: "blur(24px) saturate(160%)",
-                padding: 20,
-              }}
-            >
-              <motion.section
-                key="about-modal"
-                data-about-dialog
-                tabIndex={-1}
-                role="dialog"
-                aria-modal="true"
-                aria-label="About Kartikey Panchal"
-                onClick={e => e.stopPropagation()}
-                initial={{ opacity: 0, y: 8, scale: 0.995 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 4, scale: 0.997 }}
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                style={{
-                  width: "min(1024px, 96vw)",
-                  maxHeight: "92vh",
-                  overflowY: "auto",
-                  borderRadius: 24,
-                  background: "rgba(var(--surface-rgb),0.92)",
-                  backdropFilter: "blur(48px) saturate(180%)",
-                  WebkitBackdropFilter: "blur(48px) saturate(180%)",
-                  border: "0.5px solid rgba(var(--surface-rgb),0.8)",
-                  boxShadow: "0 32px 80px rgba(0,0,0,0.18), 0 8px 24px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(var(--ink-rgb),0.06), inset 0 1px 0 rgba(var(--surface-rgb),0.9)",
-                  padding: narrow ? "56px 20px 28px" : 56,
-                  position: "relative",
-                }}
-              >
-                {/* Controls — absolute top-right */}
-                <div style={{ position: "absolute", top: narrow ? 12 : 20, right: narrow ? 14 : 22, display: "flex", gap: narrow ? 8 : 12, zIndex: 3 }}>
-                  {!narrow && (
-                    <CtrlBtn onClick={() => setExpanded(true)} label="Expand to full screen">
-                      <IconExpand />
-                    </CtrlBtn>
-                  )}
-                  <CtrlBtn onClick={closeAbout} label="Close about">
-                    <IconClose />
-                  </CtrlBtn>
-                </div>
-
-                {/* Layout: sidebar | content — stacks on narrow screens */}
-                <div style={{
-                  display: "grid",
-                  gridTemplateColumns: narrow ? "minmax(0,1fr)" : "101px minmax(0,1fr)",
-                  gap: narrow ? 28 : 36,
-                }}>
-                  <Sidebar narrow={narrow} />
-                  <AboutBody size="modal" narrow={narrow} />
-                </div>
-              </motion.section>
-            </motion.div>
-          )}
-        </>
-      )}
+            </div>
+            <div className="abt-modal__body">
+              <AboutBody size="modal" />
+            </div>
+          </motion.section>
+        </motion.div>
+      ))}
     </AnimatePresence>
   );
 }

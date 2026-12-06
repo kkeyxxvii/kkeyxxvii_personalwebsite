@@ -17,10 +17,12 @@ import { InformationCircleIcon, RefreshIcon, Cancel01Icon, ArrowUp01Icon, Sparkl
 
 type Message = { role: "user" | "assistant"; content: string };
 
+/* Discovery prompts: what he designs, expertise, featured work, philosophy. */
 const STARTER_QUESTIONS = [
-  "What's your favorite project and why?",
-  "How do you approach product design strategy?",
-  "Tell me about your experience at Genea",
+  { k: "01", label: "What I design",  q: "What does Kartikey design?" },
+  { k: "02", label: "Expertise",      q: "What are Kartikey's main areas of expertise?" },
+  { k: "03", label: "Featured work",  q: "Walk me through Kartikey's featured projects." },
+  { k: "04", label: "Philosophy",     q: "What is Kartikey's design philosophy?" },
 ];
 
 /* ── Icon helpers ────────────────────────────────── */
@@ -34,10 +36,10 @@ const IconClose = () => (
   <HugeiconsIcon icon={Cancel01Icon} size={14} strokeWidth={2} aria-hidden="true" />
 );
 const IconSend = () => (
-  <HugeiconsIcon icon={ArrowUp01Icon} size={14} strokeWidth={2.4} color="white" aria-hidden="true" />
+  <HugeiconsIcon icon={ArrowUp01Icon} size={14} strokeWidth={2.4} color="currentColor" aria-hidden="true" />
 );
 const StarIcon = () => (
-  <HugeiconsIcon icon={SparklesIcon} size={13} strokeWidth={1.5} color="#ff2400" aria-hidden="true" />
+  <HugeiconsIcon icon={SparklesIcon} size={13} strokeWidth={1.5} color="#42c8b7" aria-hidden="true" />
 );
 
 /* ── Reply formatting ──────────────────────────────
@@ -189,7 +191,7 @@ export default function ChatPanel() {
       {/* ── Panel — fixed to right viewport edge ─────────── */}
       <div
         role="dialog"
-        aria-label="KKEYXXVIIAI chat"
+        aria-label="KKEY.AI"
         aria-modal="true"
         style={{
           position:   "fixed",
@@ -215,9 +217,7 @@ export default function ChatPanel() {
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "0.5px solid rgba(var(--ink-rgb),0.08)" }}>
             <div className="flex items-center gap-2">
-              <span className="text-[12px] font-bold tracking-[0.22em] uppercase text-[color:var(--ink)]">
-                KKEYXXVIIAI
-              </span>
+              <span className="kkey-title">KKEY<b>.AI</b></span>
               <button title="AI that knows everything about Kartikey" className="text-[#b0b0b8] hover:text-[color:var(--ink-3)] transition-colors" tabIndex={-1}>
                 <IconInfo />
               </button>
@@ -230,6 +230,14 @@ export default function ChatPanel() {
               >
                 <IconRefresh />
               </button>
+              <button
+                onClick={closeChat}
+                title="Close KKEY.AI"
+                aria-label="Close KKEY.AI"
+                className="text-[color:var(--ink-3)] hover:text-[color:var(--ink)] transition-colors cursor-pointer"
+              >
+                <IconClose />
+              </button>
             </div>
           </div>
 
@@ -237,18 +245,11 @@ export default function ChatPanel() {
           <div className="flex-1 overflow-y-auto px-5 py-5 space-y-4">
             {messages.length === 0 ? (
               <div className="flex flex-col justify-end h-full pb-2">
-                <p className="text-[1.6rem] font-light text-[color:var(--ink)] leading-snug mb-6">
-                  Hey, ask away.
-                </p>
-                <div className="flex flex-col gap-3">
-                  {STARTER_QUESTIONS.map((q, i) => (
-                    <button
-                      key={i}
-                      onClick={() => sendMessage(q)}
-                      className="flex items-start gap-2 text-left text-[13px] text-[color:var(--ink-3)] hover:text-[color:var(--ink-3)] transition-colors group cursor-pointer"
-                    >
-                      <span className="mt-0.5 shrink-0 text-[color:var(--ink-4)]">↳</span>
-                      <span className="group-hover:underline underline-offset-2 leading-snug">{q}</span>
+                <p className="kkey-hello">Hi, I&apos;m KKEY.AI.<span>Kartikey&apos;s pocket guide. Pick a thread, or ask anything.</span></p>
+                <div className="kkey-prompts">
+                  {STARTER_QUESTIONS.map((s) => (
+                    <button key={s.k} type="button" onClick={() => sendMessage(s.q)} className="kkey-prompt">
+                      <span className="tnum">{s.k}</span>{s.label}
                     </button>
                   ))}
                 </div>
@@ -259,10 +260,11 @@ export default function ChatPanel() {
                   <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                     <div
                       className={`max-w-[85%] rounded-2xl px-4 py-3 text-[13px] leading-relaxed ${
-                        msg.role === "user" ? "text-white" : "text-[color:var(--ink-2)]"
+                        msg.role === "user" ? "" : "text-[color:var(--ink-2)]"
                       }`}
                       style={msg.role === "user"
-                        ? { background: "var(--heat)" }
+                        /* text follows the accent: --on-heat is the readable colour for whatever --heat is */
+                        ? { background: "var(--heat)", color: "var(--on-heat)" }
                         : { background: "rgba(var(--surface-rgb),0.82)", backdropFilter: "blur(20px) saturate(160%)", WebkitBackdropFilter: "blur(20px) saturate(160%)", border: "0.5px solid rgba(var(--ink-rgb),0.07)", boxShadow: "0 2px 8px rgba(0,0,0,0.05), inset 0 1px 0 rgba(var(--surface-rgb),0.8)" }
                       }
                     >
@@ -295,13 +297,13 @@ export default function ChatPanel() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about Kartikey..."
                 disabled={loading}
-                className="flex-1 text-[13px] text-[color:var(--ink)] placeholder-[var(--ink-4)] bg-transparent outline-none"
+                className="chat-input flex-1 text-[13px] bg-transparent outline-none"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
                 className="w-8 h-8 rounded-lg flex items-center justify-center disabled:opacity-25 transition-opacity shrink-0 cursor-pointer"
-                style={{ background: "var(--heat)" }}
+                style={{ background: "var(--heat)", color: "var(--on-heat)" }}
               >
                 <IconSend />
               </button>

@@ -57,15 +57,15 @@ export default function ResumePage() {
         ]}
         aside={
           <div className="flex flex-col gap-3 no-print">
-            <a href={RESUME_PDF} download className="btn btn--heat" data-magnetic>Download PDF <Arrow /></a>
-            <Link href={`mailto:${EMAIL}`} className="btn btn--ghost" data-magnetic>{EMAIL}</Link>
+            <a href={RESUME_PDF} download className="btn btn--heat">Download PDF <Arrow /></a>
+            <Link href={`mailto:${EMAIL}`} className="btn btn--ghost">{EMAIL}</Link>
             <p className="kicker" style={{ margin: "8px 0 0" }}>{LOCATION}</p>
           </div>
         }
       />
       {/* Split view: the section index is a sticky toolbar on compact
           screens and becomes a side panel once there is room for one. */}
-      <div className="px-5 md:px-[42px] xl:grid xl:grid-cols-[232px_minmax(0,1fr)] xl:gap-12">
+      <div className="px-5 md:px-8 xl:grid xl:grid-cols-[232px_minmax(0,1fr)] xl:gap-12">
       <aside className="contents xl:block xl:pt-14">
         <SectionRail split label="Résumé sections" status="On this page" items={SECTIONS} />
       </aside>

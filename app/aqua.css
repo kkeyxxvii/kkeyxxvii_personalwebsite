@@ -1,0 +1,198 @@
+/* ══════════════════════════════════════════════════
+   AQUA SPLASH · DARK INFRASTRUCTURE
+   Loaded last. Re-points the tokens every other sheet reads, so the
+   components keep their structure and only the identity changes.
+
+   Dark infrastructure. Aqua intelligence. Electric interactions.
+
+   70% Midnight Navy surfaces · 20% neutral type and lines · 10% accent.
+     Aqua Splash  #7CE3D2  active states, cursor, nodes, primary CTA,
+                           progress, selected highlights. Navy text on it
+                           (12.8:1). Never a large solid background.
+     Electric     #2271EA  secondary interaction, diagrams, connection
+                           lines, data highlights (#4B8FFF as text on
+                           navy, 6.2:1).
+   #7CE3D2 is a screen approximation of PANTONE 14-4812 Aqua Splash,
+   not an official Pantone-to-sRGB conversion.
+
+   Dark is the default. The light theme keeps the same roles with
+   text-safe inks: deep aqua #0A6E61 (5.7:1) and blue #1A5FD0 (5.4:1).
+══════════════════════════════════════════════════ */
+
+/* ── Fonts: Geist everywhere, under the names older sheets use ── */
+:root {
+  --font-bdo:      var(--font-geist-sans);
+  --font-inter:    var(--font-geist-sans);
+  --font-ibm-mono: var(--font-geist-mono);
+  --font-sans:     var(--font-geist-sans), system-ui, sans-serif;
+  --font-display:  var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono:     var(--font-geist-mono), ui-monospace, monospace;
+  --font-pixel:    var(--font-geist-pixel), var(--font-geist-mono), monospace;
+}
+
+/* ── Light ─────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  /* Palette (shared by both themes) */
+  --aqua:        #7ce3d2;  --aqua-rgb: 124, 227, 210;
+  --aqua-deep:   #42c8b7;
+  --aqua-ice:    #b8fff1;
+  --electric:    #2271ea;  --electric-rgb: 34, 113, 234;
+  --electric-hi: #4b8fff;
+  --navy:        #080d17;  --navy-rgb: 8, 13, 23;
+  --navy-2:      #111c2b;
+  --navy-3:      #172435;
+
+  /* Roles */
+  --aqua-ink:     #0a6e61;   /* aqua meaning as text, 5.7:1 */
+  --electric-ink: #1a5fd0;   /* blue meaning as text, 5.4:1 */
+  --aqua-border:  rgba(10, 110, 97, 0.32);
+  --node-idle:    #9aa7b8;
+  --ring-a: #0a6e61; --ring-b: #0b7f8a; --ring-c: #1a5fd0;   /* progress ring, ≥3:1 on light */
+
+  --ink-rgb:     8, 13, 23;
+  --bg-rgb:      244, 247, 250;
+  --surface-rgb: 255, 255, 255;
+  --ink-2:       #3d4a5c;
+  --ink-3:       #56657a;
+  --ink-4:       #56657a;
+  --ink-5:       #c3ccd8;
+  --surface-2:   #e9eef4;
+  --page:        #ffffff;
+  --on-ink:      #ffffff;
+  --line:        rgba(var(--ink-rgb), 0.09);
+  --line-strong: rgba(var(--ink-rgb), 0.18);
+  --focus:       var(--electric);
+  --focus-ring:  0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+
+  /* Accent roles the components already use */
+  --red:         var(--aqua);       --red-rgb: var(--aqua-rgb);
+  --red-600:     var(--aqua);       /* fills under navy text */
+  --red-700:     var(--aqua-deep);
+  --red-ink:     var(--aqua-ink);
+  --accent:      var(--aqua);       --accent-rgb: var(--aqua-rgb);
+  --accent-ink:  var(--aqua-ink);
+  --yellow:      var(--aqua);       --yellow-rgb: var(--aqua-rgb);
+  --yellow-ink:  var(--aqua-ink);
+  --yellow-edge: transparent;
+  --on-yellow:   var(--navy);
+  --sapphire:    var(--electric);   --sapphire-rgb: var(--electric-rgb);
+  --sapphire-ink: var(--electric-ink);
+  --on-sapphire: #ffffff;           /* 4.55:1 on #2271EA */
+  --progress:    var(--aqua);       --progress-ink: var(--aqua-ink);
+
+  /* Gradient: aqua only, used on a few selected elements */
+  --brand-gradient: linear-gradient(115deg, #b8fff1 0%, #7ce3d2 46%, #42c8b7 100%);
+  --on-brand:       var(--navy);    /* ≥9.4:1 across every stop */
+  --brand-text-light: linear-gradient(100deg, #0a6e61 0%, #0b6a73 50%, #1a5fd0 100%);
+  --heat-1: var(--aqua); --heat-2: var(--aqua-deep); --heat-3: var(--electric);
+  --heat:      var(--aqua);
+  --heat-text: var(--brand-text-light);
+  --gradient:  var(--brand-gradient);
+  --on-heat:   var(--navy);
+  --glow:      none;
+  --glow-hi:   none;
+
+  /* Materials */
+  --card:        #ffffff;
+  --card-hi:     #ffffff;
+  --card-edge:   rgba(var(--ink-rgb), 0.09);
+  --tile-bg:     #ffffff;
+  --tile-line:   rgba(var(--ink-rgb), 0.09);
+  --cs-bg:       #ffffff;
+  --glass-tint:     rgba(255, 255, 255, 0.7);
+  --glass-tint-hi:  rgba(255, 255, 255, 0.86);
+  --glass-tint-bar: rgba(244, 247, 250, 0.88);
+  --glass-edge:     rgba(255, 255, 255, 0.8);
+  --glass-rim:      rgba(var(--ink-rgb), 0.08);
+}
+
+/* ── Dark (default) ────────────────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --aqua-ink:     var(--aqua);       /* 12.8:1 on navy */
+  --electric-ink: var(--electric-hi);/* 6.2:1 on navy, 5.5:1 on deep navy */
+  --aqua-border:  rgba(124, 227, 210, 0.25);
+  --node-idle:    #3b4a5e;
+  --ring-a: #b8fff1; --ring-b: #7ce3d2; --ring-c: #42c8b7;
+
+  --ink-rgb:     244, 247, 250;
+  --bg-rgb:      8, 13, 23;
+  --surface-rgb: 17, 28, 43;
+  --ink-2:       #a2afbe;            /* 7.7:1 on deep navy */
+  --ink-3:       #8293a8;            /* 5.5:1 on deep navy */
+  --ink-4:       #8293a8;
+  --ink-5:       #2a3a4f;
+  --surface-2:   #172435;
+  --page:        rgb(var(--bg-rgb));
+  --on-ink:      var(--navy);
+  --line:        rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --focus:       var(--aqua);
+  --danger:      #ff8a8a;
+
+  --red-ink:     var(--aqua);
+  --yellow-ink:  var(--aqua);
+  --sapphire-ink: var(--electric-hi);
+  --brand-text-dark: linear-gradient(100deg, #b8fff1 0%, #7ce3d2 50%, #4b8fff 100%);
+  --heat-text:   var(--brand-text-dark);
+
+  --card:        #111c2b;
+  --card-hi:     #172435;
+  --card-edge:   rgba(255, 255, 255, 0.08);
+  --tile-bg:     #111c2b;
+  --tile-line:   rgba(255, 255, 255, 0.08);
+  --cs-bg:       #0d1522;
+  --glass-tint:     rgba(17, 28, 43, 0.62);
+  --glass-tint-hi:  rgba(23, 36, 53, 0.8);
+  --glass-tint-bar: rgba(8, 13, 23, 0.82);
+  --glass-sheen:    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0) 50%);
+  --glass-edge:     rgba(255, 255, 255, 0.08);
+  --glass-rim:      rgba(0, 0, 0, 0.5);
+  --glass-spec:     inset 0 1px 0 rgba(255,255,255,0.06);
+  --elev-2: 0 12px 36px -16px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.4);
+  --elev-3: 0 24px 56px -20px rgba(0,0,0,0.9), 0 2px 6px rgba(0,0,0,0.4);
+}
+
+html, body { background: var(--bg); }
+::selection { background: rgba(var(--aqua-rgb), 0.32); color: var(--ink); }
+
+/* ── Components re-tuned for aqua ─────────────────── */
+/* Filled aqua carries navy text; every place that assumed white flips. */
+.intent[aria-pressed="true"] { color: var(--navy); }
+[data-on="true"] > .gi .di { stroke: var(--navy); }
+.filter-pill--xl[data-on="true"] { color: var(--navy); }
+
+/* Primary CTA: the aqua gradient, a soft glow on hover, navy label. */
+.btn--heat, .nav-cta {
+  background: var(--brand-gradient); color: var(--on-brand);
+  box-shadow: 0 0 0 1px rgba(var(--aqua-rgb), 0.35) inset;
+  transition: box-shadow 320ms var(--ease-fluid), background-position 520ms var(--ease-fluid), transform 320ms var(--ease-fluid);
+}
+.btn--heat:hover, .nav-cta:hover {
+  color: var(--on-brand);
+  box-shadow: 0 0 0 1px rgba(var(--aqua-rgb), 0.6) inset, 0 10px 36px -10px rgba(var(--aqua-rgb), 0.55);
+}
+/* Secondary CTA: transparent, ink label, electric on hover. */
+.btn--ghost:hover { box-shadow: inset 0 0 0 1.5px var(--electric-hi); color: var(--ink); }
+:root:not([data-theme="dark"]) .btn--ghost:hover { box-shadow: inset 0 0 0 1.5px var(--electric); }
+
+/* Metric chips read as data: electric blue, white label. */
+.chip--heat { background: var(--electric); color: #fff; border-color: transparent; }
+
+/* Gradient band: subtle navy with aqua words, not a slab of colour. */
+.band--heat { background: var(--surface-2); color: var(--ink); border-block: 1px solid var(--aqua-border); }
+.band--heat .band__sep, .band--heat [aria-hidden="true"] { color: var(--aqua-ink); }
+.tile--heat { background: var(--card-hi); color: var(--ink); box-shadow: inset 0 0 0 1px var(--aqua-border); }
+.tile--heat .icon-disc, .tile--heat:hover .icon-disc { background: rgba(var(--aqua-rgb), 0.12); border-color: var(--aqua-border); color: var(--aqua-ink); }
+
+/* Focus: aqua in dark, electric in light, always two-tone. */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* Increased contrast: solid inks, visible edges. */
+@media (prefers-contrast: more) {
+  [data-theme="dark"] { --ink-2: #c9d2dc; --ink-3: #b3bfcc; --line: rgba(255,255,255,0.3); }
+  .btn--heat, .nav-cta { outline: 1px solid var(--navy); outline-offset: -1px; }
+}

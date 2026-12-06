@@ -113,7 +113,7 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn btn--heat" data-magnetic aria-busy={busy} aria-disabled={busy}>
+        <button type="submit" className="btn btn--heat" aria-busy={busy} aria-disabled={busy}>
           Open in my email app
         </button>
         <p role="status" className={opened && !busy ? "pg-success" : undefined} style={{ margin: 0, fontSize: 14, color: "var(--ink-2)", display: "flex", gap: 10, alignItems: "flex-start", flex: "1 1 260px" }}>

@@ -60,12 +60,11 @@ export const EDUCATION = {
 
 /* Written by Kartikey as his working principles. */
 export const PRINCIPLES = [
-  "Understand before designing.",
-  "Simplify complex workflows.",
-  "Design for scalability.",
-  "Build systems, not isolated screens.",
-  "Balance business and user needs.",
-  "Collaborate early and continuously.",
+  "Understand the system before designing the interface.",
+  "Simplify complexity without removing functionality.",
+  "Build consistency through scalable design systems.",
+  "Design for real-world workflows and edge cases.",
+  "Make every interaction purposeful.",
 ];
 
 /* Only tools that already appear in the case studies or side projects. */

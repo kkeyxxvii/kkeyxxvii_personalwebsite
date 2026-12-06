@@ -51,7 +51,7 @@ export function Reveal({ as = "div", targets = "self", className, style, delay =
       nodes.forEach((n, i) => {
         (n as HTMLElement).animate(
           [{ opacity: 0, transform: "translateY(var(--rise))" }, { opacity: 1, transform: "none" }],
-          { duration: 640, delay: delay + i * 60, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "backwards" },
+          { duration: 560, delay: delay + i * 60, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
         );
       });
     }, { rootMargin: "0px 0px -10% 0px" });

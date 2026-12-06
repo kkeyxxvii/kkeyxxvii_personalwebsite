@@ -13,7 +13,7 @@ const FS     = 86;
 
 const VB = VIEWBOX.split(" ").map(Number);
 const INK = "var(--ink)";
-const BLUE = "#2F6BFF";
+const BLUE = "#2271EA";
 
 type Offsets = Record<number, { dx: number; dy: number }>;
 
@@ -209,9 +209,9 @@ export default function FooterWordmark() {
             >
               <rect
                 x={0} y={-FS - 12} width={w} height={FS + 16} rx={4}
-                fill={l.accent ? "#F2E25C" : "#B5B5B0"} opacity={0.95}
+                fill={l.accent ? "#7CE3D2" : "#8293A8"} opacity={0.95}
               />
-              <text x={13} y={-6} fontFamily="ui-monospace,monospace" fontSize={FS} fill="#24241E">
+              <text x={13} y={-6} fontFamily="ui-monospace,monospace" fontSize={FS} fill="#080D17">
                 {txt}
               </text>
             </g>

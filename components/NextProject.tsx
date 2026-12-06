@@ -18,7 +18,7 @@ export default function NextProject() {
   const prev = visibleProjects[(i - 1 + visibleProjects.length) % visibleProjects.length];
 
   return (
-    <nav aria-label="More case studies" className="px-5 md:px-[42px] pb-20" style={{ background: "var(--page)" }}>
+    <nav aria-label="More case studies" className="px-5 md:px-8 pb-20" style={{ background: "var(--page)" }}>
       <div className="flex items-center justify-between gap-4 py-5" style={{ borderTop: "1px solid rgba(var(--ink-rgb),0.08)", borderBottom: "1px solid rgba(var(--ink-rgb),0.08)" }}>
         <Link href="/work" className="contact-btn" style={{ minHeight: 36, padding: "8px 14px" }}>← All work</Link>
         <Link href={prev.slug} className="hover-underline" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--ink-2)", padding: "10px 0" }}>

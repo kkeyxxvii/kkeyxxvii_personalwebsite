@@ -21,16 +21,16 @@
   --primary-light:  rgba(var(--ink-rgb), 0.06);
 
   /* ── Accent ─────────────────────────────────── */
-  --accent:        #ff2400;   /* Primary   */
+  --accent:        #7ce3d2;   /* Primary   */
   --blue:          #2972FF;   /* Info      */
-  --accent-yellow: #0F52BA;   /* Warning   */
+  --accent-yellow: #2271EA;   /* Warning   */
   --grey:          #2A2A2A;   /* Neutral   */
   --success:       #428B55;   /* Success — new */
 
   /* ── Gradient ───────────────────────────────── */
-  --gradient-start: #d81e0e;
-  --gradient-end:   #d81e0e;
-  --gradient:       #d81e0e;
+  --gradient-start: #7ce3d2;
+  --gradient-end:   #42c8b7;
+  --gradient:       #7ce3d2;
 
   /* ── Color scales ──────────────────────────────────────── */
   /* Red scale (legacy, unused by components) */
@@ -565,7 +565,7 @@ html {
 
 /* Idle: a single-colour brand ring, turning slowly */
 .kkey-ring {
-  background: linear-gradient(var(--kkey-angle), #ff2400, rgba(255,36,0,0.18) 50%, #ff2400);
+  background: linear-gradient(var(--kkey-angle), #7ce3d2, rgba(124,227,210,0.18) 50%, #7ce3d2);
   animation:
     kkey-ring-spin 6s linear infinite,
     agentGlow      3s ease-in-out infinite;
@@ -573,7 +573,7 @@ html {
 
 /* Open: same ring, slightly faster */
 .kkey-ring-open {
-  background: linear-gradient(var(--kkey-angle), #ff2400, rgba(255,36,0,0.3) 50%, #ff2400);
+  background: linear-gradient(var(--kkey-angle), #7ce3d2, rgba(124,227,210,0.3) 50%, #7ce3d2);
   animation:
     kkey-ring-spin 2.5s linear infinite,
     agentGlowOpen  2.5s ease-in-out infinite;
@@ -583,22 +583,22 @@ html {
 @keyframes agentGlow {
   0%, 100% {
     box-shadow:
-      0 0 6px  rgba(255, 36, 0, 0.06);
+      0 0 6px  rgba(124, 227, 210, 0.06);
   }
   50% {
     box-shadow:
-      0 0 10px rgba(255, 36, 0, 0.10);
+      0 0 10px rgba(124, 227, 210, 0.10);
   }
 }
 
 @keyframes agentGlowOpen {
   0%, 100% {
     box-shadow:
-      0 0 6px  rgba(255, 36, 0, 0.08);
+      0 0 6px  rgba(124, 227, 210, 0.08);
   }
   50% {
     box-shadow:
-      0 0 12px rgba(255, 36, 0, 0.13);
+      0 0 12px rgba(124, 227, 210, 0.13);
   }
 }
 

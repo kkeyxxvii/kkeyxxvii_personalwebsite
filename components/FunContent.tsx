@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PageHero } from "@/components/Expressive";
+import Lab from "@/components/infra/Lab";
 import Image from "next/image";
 import { motion } from "@/lib/motion";
 import { ScrollReveal, ScrollStaggerGrid, ScrollStaggerItem } from "@/components/Animate";
@@ -460,7 +461,7 @@ export default function FunContent() {
 
       <PageHero
         index="06"
-        label={`Playground · ${funProjects.length} experiments`}
+        label="Lab · interaction experiments and side projects"
         size="xl"
         orb="right"
         lines={[
@@ -471,6 +472,11 @@ export default function FunContent() {
         ]}
         lede={<>Design is my craft, but I make time to explore new tools, mentor designers, and build things that push creative boundaries. Currently shaping enterprise access control at Genea.</>}
       />
+
+      <Lab />
+
+      {/* ── Side projects ── */}
+      <h2 className="kicker px-6 md:px-10" style={{ margin: "0 0 20px" }}>Side projects</h2>
 
       {/* ── Masonry grid — scroll-triggered stagger ── */}
       <div className="px-6 md:px-10">

@@ -7,52 +7,45 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
-import { EMAIL, LINKEDIN, RESUME_PDF } from "@/lib/site";
+import { EMAIL, LINKEDIN, LOCATION } from "@/lib/site";
+import Portrait from "@/components/editorial/Portrait";
+import { usePathname } from "next/navigation";
 
-/* ── One listener for every .spot card and [data-magnetic] button ──
+/* ── One listener for every .spot card ─────────────
+   Feeds the pointer position to cards that light where the pointer is.
    Delegated from the document so server-rendered markup only needs a
-   class. Skips touch input and reduced motion. */
+   class. Magnetic buttons and scroll parallax were retired: the system
+   keeps one flat, consistent interaction language. */
 export function InteractionRoot() {
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let magnet: HTMLElement | null = null;
-
-    const release = () => {
-      if (magnet) { magnet.style.setProperty("--mag-x", "0px"); magnet.style.setProperty("--mag-y", "0px"); }
-      magnet = null;
-    };
-
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let mag: HTMLElement | null = null;
+    const release = () => { if (mag) { mag.style.removeProperty("--tx"); mag.style.removeProperty("--ty"); mag = null; } };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const t = e.target as Element | null;
-      if (!t || !t.closest) return;
-
-      const spot = t.closest<HTMLElement>(".spot");
-      if (spot) {
-        const r = spot.getBoundingClientRect();
-        spot.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        spot.style.setProperty("--my", `${e.clientY - r.top}px`);
+      /* Light: glass surfaces and dark rooms light where the pointer is */
+      const lit = t?.closest?.<HTMLElement>(".spot, .lg, .glow-room");
+      if (lit) {
+        const r = lit.getBoundingClientRect();
+        lit.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        lit.style.setProperty("--my", `${e.clientY - r.top}px`);
       }
-
-      if (reduce.matches) return;
-      const m = t.closest<HTMLElement>("[data-magnetic]");
-      if (m !== magnet) release();
-      if (m) {
-        magnet = m;
-        const r = m.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
-        const dy = (e.clientY - (r.top + r.height / 2)) * 0.32;
-        m.style.setProperty("--mag-x", `${dx.toFixed(1)}px`);
-        m.style.setProperty("--mag-y", `${dy.toFixed(1)}px`);
-      }
+      /* Magnetic CTAs: a small pull toward the pointer, capped at 6px */
+      if (calm) return;
+      const m = t?.closest?.<HTMLElement>("[data-magnetic]") ?? null;
+      if (m !== mag) release();
+      if (!m) return;
+      mag = m;
+      const r = m.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      m.style.setProperty("--tx", `${(dx * 6).toFixed(2)}px`);
+      m.style.setProperty("--ty", `${(dy * 4).toFixed(2)}px`);
     };
-
     document.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", release);
-    return () => {
-      document.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", release);
-    };
+    return () => { document.removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", release); };
   }, []);
   return null;
 }
@@ -85,7 +78,7 @@ export function PageHero({
     { right: "-16%", top: "-34%" };
 
   return (
-    <header className="heat-stage grain px-5 md:px-[42px] pt-14 md:pt-24 pb-14 md:pb-20">
+    <header className="heat-stage grain px-5 md:px-8 pt-14 md:pt-24 pb-14 md:pb-20">
       <div className="heat-orb" aria-hidden="true" style={orbPos} />
       <div className="relative" style={{ zIndex: 1 }}>
         <div className="flex items-center justify-between gap-4 mb-10 md:mb-14">
@@ -207,26 +200,36 @@ export function Arrow({ size = 16 }: { size?: number }) {
   return <HugeiconsIcon className="btn__arrow" icon={ArrowUpRight01Icon} size={size} strokeWidth={2.2} aria-hidden="true" />;
 }
 
-/* ── Closing call to action, shared by the main pages ── */
+/* ── Closing, shared by every page ──────────────────
+   Numbered 04 on the home page, where it closes the section run. */
 export function CTABand({ heading }: { heading?: ReactNode }) {
+  const home = usePathname() === "/";
   return (
-    <section id="contact" aria-labelledby="cta-heading" className="heat-stage grain px-5 md:px-[42px] py-24 md:py-36 scroll-mt-20">
-      <div className="heat-orb" aria-hidden="true" style={{ left: "50%", top: "-10%", marginLeft: "min(-34vw, -460px)" }} />
-      <div className="relative" style={{ zIndex: 1 }}>
-        <p className="kicker flex items-center gap-3" style={{ margin: "0 0 28px" }}>
-          <span className="live-dot" aria-hidden="true" /> Open to senior &amp; staff product design roles
-        </p>
-        <h2 id="cta-heading" className="display" style={{ margin: 0, fontSize: "var(--display-xl)", maxWidth: "13ch" }}>
-          {heading ?? <>Got a hard product problem? <b className="heat-text">Let&apos;s make it simple.</b></>}
-        </h2>
-        <div className="flex flex-wrap items-center gap-3 mt-12">
-          <Link href={`mailto:${EMAIL}`} className="btn btn--heat" data-magnetic>
-            {EMAIL} <Arrow />
-          </Link>
-          <Link href="/contact" className="btn btn--ghost" data-magnetic>Start a conversation</Link>
-          <Link href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn btn--ghost" data-magnetic>LinkedIn <Arrow size={14} /></Link>
-          <a href={RESUME_PDF} download className="btn btn--ghost" data-magnetic>Résumé PDF</a>
+    <section id="contact" data-theme="dark" aria-labelledby="cta-heading" className="closing sect-dark glow-room ed-rule ed-sec px-5 md:px-8 scroll-mt-20">
+      <div className="ed-sec__head">
+        <p className="ed-label">{home && <><span className="ed-idx">05</span> — </>}Contact</p>
+        <span className="ed-label"><span className="live-dot" aria-hidden="true" /> Available for opportunities</span>
+      </div>
+      <div className="closing__grid">
+        <div className="closing__main">
+          {heading ?? (
+            <h2 id="cta-heading" className="display closing__h">Have something interesting to design? <span>Let&apos;s talk.</span></h2>
+          )}
+          <p className="closing__p">
+            Product work, a design system, an AI idea that needs shaping, or just a hello. Write any time.
+          </p>
+          <div className="flex flex-wrap items-center gap-3 mt-10">
+            <Link href="/contact" className="btn ed-btn" data-magnetic>Get in touch <Arrow size={14} /></Link>
+            <Link href={`mailto:${EMAIL}`} className="btn ed-btn" data-magnetic>{EMAIL}</Link>
+          </div>
+          <ul className="closing__links">
+            <li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow size={14} /></a></li>
+            <li><Link href="/resume">Résumé <Arrow size={14} /></Link></li>
+            <li><a href={`mailto:${EMAIL}`}>Email <Arrow size={14} /></a></li>
+          </ul>
+          <p className="closing__loc">{LOCATION} · KKEYXXVII®</p>
         </div>
+        <Portrait pose="Contact · friendly closing portrait" ratio="4 / 5" tone="dark" className="closing__portrait" />
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ export const metadata = { title: "Page not found | Kartikey Panchal" };
 
 export default function NotFound() {
   return (
-    <div className="heat-stage grain px-5 md:px-[42px] pt-16 md:pt-24 pb-28">
+    <div className="heat-stage grain px-5 md:px-8 pt-16 md:pt-24 pb-28">
       <div className="heat-orb" aria-hidden="true" style={{ left: "10%", top: "-20%" }} />
       <div className="relative" style={{ zIndex: 1 }}>
         <p className="kicker flex items-center gap-3" style={{ margin: "0 0 28px" }}>
@@ -25,8 +25,8 @@ export default function NotFound() {
               The link may be old, or the case study may have moved. The work itself is one click away.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/work" className="btn btn--heat" data-magnetic>See the work <Arrow /></Link>
-              <Link href="/" className="btn btn--ghost" data-magnetic>Back to home</Link>
+              <Link href="/work" className="btn btn--heat">See the work <Arrow /></Link>
+              <Link href="/" className="btn btn--ghost">Back to home</Link>
             </div>
           </div>
         </div>

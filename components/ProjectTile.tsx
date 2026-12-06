@@ -110,7 +110,7 @@ function LazyVideo({ src, title }: { src: string; title: string }) {
    darkens and the caption arrow slides in. The site already has one
    custom cursor — a second cursor-tracking element per card would be
    two things competing for the same glance. */
-function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: Project }) {
   return (
     <div
       className="relative w-full overflow-hidden project-card-frame"

@@ -36,7 +36,7 @@ export default function ContactPage() {
         lede={<>Tell me about the product, the problem, and where it is stuck. The fastest route is a direct email.</>}
       />
 
-      <div className="px-5 md:px-[42px] grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10">
+      <div className="px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10">
         <div className="lg:col-span-5 flex flex-col gap-4">
           {CHANNELS.map((c) => (
             <Link

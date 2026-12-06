@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ChatContext — single source of truth for the KKEYXXVIIAI panel.
+ * ChatContext — single source of truth for the KKEY.AI panel.
  * Both Navbar (opens) and ShiftLayout (shifts content) read from here.
  */
 

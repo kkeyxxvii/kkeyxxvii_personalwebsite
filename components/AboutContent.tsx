@@ -85,7 +85,7 @@ const DISPLAY = "var(--font-display)";
 const MONO    = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 const CAP_ICONS = [CursorMagicSelection02Icon, HierarchySquare02Icon, AiBrain01Icon, DashboardSquare02Icon];
 const TILTS = [-4, 3, -2, 5, -3, 2];
-const SEC = "px-5 md:px-[42px] pt-24 md:pt-36";
+const SEC = "px-5 md:px-8 pt-24 md:pt-36";
 
 /* ══════════════════════════════════════════════════════════ */
 export default function AboutContent() {
@@ -98,10 +98,10 @@ export default function AboutContent() {
         size="xl"
         orb="left"
         lines={[
-          <span key="a">Curiosity drives</span>,
-          <span key="b" className="lg:pl-[8vw] inline-block">the work.</span>,
-          <b key="c">Clarity drives</b>,
-          <b key="d" className="heat-text lg:pl-[8vw] inline-block">the design.</b>,
+          <span key="a">Design is not just</span>,
+          <span key="b" className="lg:pl-[8vw] inline-block">how it looks.</span>,
+          <b key="c">It&apos;s how</b>,
+          <b key="d" className="heat-text lg:pl-[8vw] inline-block">it works.</b>,
         ]}
         aside={
           <figure className="tile spot float overflow-hidden" style={{ margin: 0, padding: 10, "--rot": "3deg" } as CSSProperties}>
@@ -124,7 +124,7 @@ export default function AboutContent() {
 
       {/* ── Photo strip: off-axis, straightens under the pointer ── */}
       <section aria-label="Photos" className="photo-strip">
-        <div className="flex gap-6 overflow-x-auto px-5 md:px-[42px] py-10" style={{ scrollbarWidth: "none" }}>
+        <div className="flex gap-6 overflow-x-auto px-5 md:px-8 py-10" style={{ scrollbarWidth: "none" }}>
           {aboutImages.slice(1).map((img, i) => (
             <div
               key={img.src}
@@ -212,7 +212,7 @@ export default function AboutContent() {
       <section aria-labelledby="worked-heading" className={SEC}>
         <SectionHead
           num="04" id="worked-heading" kicker="Experience" title={<>Where I&apos;ve <b>worked</b></>}
-          action={<Link href="/resume" className="btn btn--ghost" style={{ minHeight: 44, padding: "10px 18px" }} data-magnetic>Full résumé <Arrow size={14} /></Link>}
+          action={<Link href="/resume" className="btn btn--ghost" style={{ minHeight: 44, padding: "10px 18px" }}>Full résumé <Arrow size={14} /></Link>}
         />
         <Reveal as="ol" targets="children" style={{ listStyle: "none", margin: 0, padding: 0 }}>
           {TIMELINE.map(({ date, org, role }) => (

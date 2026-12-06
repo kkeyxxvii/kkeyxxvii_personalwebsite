@@ -45,7 +45,7 @@ export default function WorkArchive() {
         }
       />
 
-      <div className="px-5 md:px-[42px]">
+      <div className="px-5 md:px-8">
       {/* A contextual toolbar: it follows you down the archive so the
           filter is always one tap away, and scrolls sideways on a phone. */}
       <div role="tablist" aria-label="Filter work by category" className="ctx-toolbar">
@@ -95,8 +95,8 @@ export default function WorkArchive() {
               : "The work exists; the write-up is still to come."}
           </p>
           <div className="flex flex-wrap gap-3">
-            <button className="btn btn--heat" onClick={() => setActive("All")} data-magnetic>Show all work</button>
-            {active === "Experiments" && <Link href="/playground" className="btn btn--ghost" data-magnetic>Open the playground</Link>}
+            <button className="btn btn--heat" onClick={() => setActive("All")}>Show all work</button>
+            {active === "Experiments" && <Link href="/playground" className="btn btn--ghost">Open the playground</Link>}
           </div>
         </div>
       )}

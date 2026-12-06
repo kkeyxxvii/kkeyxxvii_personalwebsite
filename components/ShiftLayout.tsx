@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ShiftLayout — responsive push layout for the KKEYXXVIIAI panel.
+ * ShiftLayout — responsive push layout for the KKEY.AI panel.
  *
  * Desktop (≥768 px):
  *   Uses margin-right instead of translateX so the content area actually
