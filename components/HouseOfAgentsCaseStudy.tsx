@@ -23,7 +23,7 @@ const BRAND      = "#E8432E";
 const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
 const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
 const BORDER     = "rgba(var(--cs-ink-rgb),0.10)";
-const SERIF      = "Georgia,'Times New Roman',serif";
+const SERIF      = "var(--font-display)";
 const MONO       = "var(--font-geist-mono),monospace";
 
 /* ─── Sidebar ──────────────────────────────────────── */
@@ -31,7 +31,7 @@ function Sidebar({ active }: { active: string }) {
   return (
     <aside className="hidden lg:block w-[188px] shrink-0">
       <div className="sticky top-[72px]">
-        <p style={{ fontFamily: MONO, fontSize: 12, textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)", marginBottom: 10, paddingLeft: 14 }}>
+        <p style={{ fontFamily: MONO, fontSize: 12, textTransform: "uppercase", letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)", marginBottom: 10, paddingLeft: 14 }}>
           Contents
         </p>
         <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(var(--cs-ink-rgb),0.12)" }}>
@@ -98,7 +98,7 @@ function Counter({ value, suffix = "" }: { value: string; suffix?: string }) {
 function SectionLabel({ children }: { children: string }) {
   return (
     <div className="flex items-center gap-4 mb-5">
-      <span className="uppercase shrink-0" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.1em" }}>{children}</span>
+      <span className="uppercase shrink-0" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}>{children}</span>
       <div style={{ flex: 1, height: "0.5px", background: BORDER }} />
     </div>
   );
@@ -258,7 +258,7 @@ export default function HouseOfAgentsCaseStudy() {
               {/* Orange glow */}
               <div style={{ position: "absolute", top: "30%", left: "50%", transform: "translateX(-50%)", width: 200, height: 100, background: `radial-gradient(ellipse, ${BRAND}18 0%, transparent 70%)`, filter: "blur(20px)" }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center gap-4">
-                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.35)", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.35)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
                   Website · Web App · AI Agent Builder
                 </p>
                 <motion.p
@@ -338,7 +338,7 @@ export default function HouseOfAgentsCaseStudy() {
                         <Counter value={v} />
                       </p>
                       <p style={{ fontSize: 13, color: FADED, marginTop: 4 }}>{l}</p>
-                      <p style={{ fontFamily: MONO, fontSize: 11, color: "rgba(232,67,46,0.6)", marginTop: 2, textTransform: "uppercase", letterSpacing: "0.06em" }}>{s}</p>
+                      <p style={{ fontFamily: MONO, fontSize: 11, color: "rgba(232,67,46,0.6)", marginTop: 2, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{s}</p>
                     </div>
                   ))}
                 </div>
@@ -379,7 +379,7 @@ export default function HouseOfAgentsCaseStudy() {
 
             <FadeUp delay={0.1} className="mt-8">
               <div className="rounded-lg p-6" style={{ background: "rgba(232,67,46,0.04)", border: "1px solid rgba(232,67,46,0.12)" }}>
-                <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 12, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "0.06em", background: "var(--heat-text)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 12, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "-0.01em", background: "var(--heat-text)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
                   Core tension
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -460,7 +460,7 @@ export default function HouseOfAgentsCaseStudy() {
                   <HoverCard key={r.type}>
                     <div className="p-5 rounded-xl" style={{ background: r.pC, border: `1px solid ${r.pT}22` }}>
                       <div className="flex items-center justify-between mb-2">
-                        <span style={{ fontFamily: MONO, fontSize: 10, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{r.type}</span>
+                        <span style={{ fontFamily: MONO, fontSize: 10, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{r.type}</span>
                         <span className="px-2 py-0.5 rounded text-xs font-medium" style={{ background: `${r.pT}18`, color: r.pT }}>{r.pri}</span>
                       </div>
                       <p style={{ fontSize: 13, color: FADED, lineHeight: 1.6, fontStyle: "italic" }}>&ldquo;{r.finding}&rdquo;</p>
@@ -582,7 +582,7 @@ export default function HouseOfAgentsCaseStudy() {
                         { l: "Decision", t: s.decision },
                       ].map(({ l, t }) => (
                         <div key={l} className="p-4 rounded-xl" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
-                          <p style={{ fontFamily: MONO, fontSize: 11, color: BRAND, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>{l}</p>
+                          <p style={{ fontFamily: MONO, fontSize: 11, color: BRAND, textTransform: "uppercase", letterSpacing: "-0.01em", marginBottom: 6 }}>{l}</p>
                           <p style={{ fontSize: 13, color: FADED, lineHeight: 1.6 }}>{t}</p>
                         </div>
                       ))}
@@ -626,11 +626,11 @@ export default function HouseOfAgentsCaseStudy() {
                 <FadeUp key={i}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="p-6 rounded-xl" style={{ background: "rgba(232,67,46,0.04)", border: "1px solid rgba(232,67,46,0.10)" }}>
-                      <p style={{ fontFamily: MONO, fontSize: 11, color: BRAND, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>Before</p>
+                      <p style={{ fontFamily: MONO, fontSize: 11, color: BRAND, textTransform: "uppercase", letterSpacing: "-0.01em", marginBottom: 8 }}>Before</p>
                       <p style={{ fontSize: 14, color: FADED, lineHeight: 1.65 }}>{ba.before}</p>
                     </div>
                     <div className="p-6 rounded-xl" style={{ background: "rgba(58,145,72,0.04)", border: "1px solid rgba(58,145,72,0.12)" }}>
-                      <p style={{ fontFamily: MONO, fontSize: 11, color: "#3A9148", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>After</p>
+                      <p style={{ fontFamily: MONO, fontSize: 11, color: "#3A9148", textTransform: "uppercase", letterSpacing: "-0.01em", marginBottom: 8 }}>After</p>
                       <p style={{ fontSize: 14, color: FADED, lineHeight: 1.65 }}>{ba.after}</p>
                     </div>
                   </div>
@@ -736,7 +736,7 @@ export default function HouseOfAgentsCaseStudy() {
                 transition={{ duration: 0.2 }}
               >
                 <div>
-                  <p style={{ fontSize: 15, fontWeight: 600, color: "#181617", marginBottom: 4 }}>Schedule a case study walkthrough</p>
+                  <p style={{ fontSize: 15, fontWeight: 600, color: "#17191B", marginBottom: 4 }}>Schedule a case study walkthrough</p>
                   <p style={{ fontSize: 13, color: "rgba(24,22,23,0.45)" }}>Reach out on LinkedIn to book a call — I&apos;ll walk you through every screen and share the Figma file.</p>
                 </div>
                 <motion.div

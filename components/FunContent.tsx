@@ -69,11 +69,11 @@ function PanoramaThumb() {
         />
         <span style={{
           fontFamily: MONO, fontSize: 8, color: "rgba(255,255,255,0.72)",
-          letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 600,
+          letterSpacing: "-0.01em", textTransform: "uppercase", fontWeight: 600,
         }}>
           Panorama
         </span>
-        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: 7, color: "rgba(255,255,255,0.22)", letterSpacing: "0.05em" }}>
+        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: 7, color: "rgba(255,255,255,0.22)", letterSpacing: "-0.01em" }}>
           Life in Weeks
         </span>
       </div>
@@ -134,7 +134,7 @@ function PanoramaThumb() {
 
       {/* Timeline bar */}
       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-        <span style={{ fontFamily: MONO, fontSize: 6.5, color: "rgba(255,255,255,0.18)", letterSpacing: "0.04em" }}>2000</span>
+        <span style={{ fontFamily: MONO, fontSize: 6.5, color: "rgba(255,255,255,0.18)", letterSpacing: "-0.01em" }}>2000</span>
         <div style={{
           flex: 1, height: 2.5, background: "rgba(99,102,241,0.12)",
           borderRadius: 2, position: "relative", overflow: "visible",
@@ -154,7 +154,7 @@ function PanoramaThumb() {
             transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
           />
         </div>
-        <span style={{ fontFamily: MONO, fontSize: 6.5, color: "rgba(255,255,255,0.18)", letterSpacing: "0.04em" }}>2100</span>
+        <span style={{ fontFamily: MONO, fontSize: 6.5, color: "rgba(255,255,255,0.18)", letterSpacing: "-0.01em" }}>2100</span>
       </div>
 
       {/* Make-a-thon badge */}
@@ -168,7 +168,7 @@ function PanoramaThumb() {
         animate={{ borderColor: ["rgba(99,102,241,0.25)", "rgba(99,102,241,0.55)", "rgba(99,102,241,0.25)"] }}
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
       >
-        <span style={{ fontFamily: MONO, fontSize: 6.5, color: "rgba(129,140,248,0.9)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+        <span style={{ fontFamily: MONO, fontSize: 6.5, color: "rgba(129,140,248,0.9)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
           Make-a-thon
         </span>
       </motion.div>
@@ -182,7 +182,7 @@ function PanoramaThumb() {
         ].map(({ color, label }) => (
           <div key={label} style={{ display: "flex", alignItems: "center", gap: 3.5 }}>
             <div style={{ width: 5, height: 5, borderRadius: 1, background: color, flexShrink: 0 }} />
-            <span style={{ fontFamily: MONO, fontSize: 6, color: "rgba(255,255,255,0.28)", letterSpacing: "0.06em" }}>
+            <span style={{ fontFamily: MONO, fontSize: 6, color: "rgba(255,255,255,0.28)", letterSpacing: "-0.01em" }}>
               {label}
             </span>
           </div>
@@ -215,10 +215,10 @@ function BloomBondThumb() {
           animate={{ scale: [1, 1.25, 1] }}
           transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
         />
-        <span style={{ fontFamily: MONO, fontSize: 7.5, color: "#6b4555", letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 600 }}>
+        <span style={{ fontFamily: MONO, fontSize: 7.5, color: "#6b4555", letterSpacing: "-0.01em", textTransform: "uppercase", fontWeight: 600 }}>
           Bloom &amp; Bond
         </span>
-        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: 6.5, color: "rgba(107,69,85,0.38)", letterSpacing: "0.05em" }}>
+        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: 6.5, color: "rgba(107,69,85,0.38)", letterSpacing: "-0.01em" }}>
           Week 24
         </span>
       </div>
@@ -319,7 +319,7 @@ function BloomBondThumb() {
             border: "0.5px solid rgba(249,217,226,0.6)",
           }}>
             <span style={{ fontSize: 9 }}>{tile.emoji}</span>
-            <span style={{ fontFamily: MONO, fontSize: 5.5, color: "#6b4555", letterSpacing: "0.04em", textAlign: "center", lineHeight: 1.3 }}>{tile.value}</span>
+            <span style={{ fontFamily: MONO, fontSize: 5.5, color: "#6b4555", letterSpacing: "-0.01em", textAlign: "center", lineHeight: 1.3 }}>{tile.value}</span>
           </div>
         ))}
       </div>
@@ -449,7 +449,7 @@ function FunCard({ project }: { project: FunProject }) {
         ) : null}
       </div>
       <h3 className="text-base font-normal text-[color:var(--ink)] mt-2">{project.title}</h3>
-      <p className="text-[11px] tracking-[0.15em] uppercase text-[color:var(--ink-3)] mb-1">{project.subtitle}</p>
+      <p className="text-[11px] tracking-normal uppercase text-[color:var(--ink-3)] mb-1">{project.subtitle}</p>
     </>
   );
 }

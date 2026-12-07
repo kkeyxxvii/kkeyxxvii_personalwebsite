@@ -239,20 +239,10 @@ export default function CustomCursor() {
   }, []);
 
   const cursorNode = cursorLabel ? (
-    /* Pill label cursor — replaces arrow on data-cursor elements */
-    <div style={{
-      background:     "#F5C842",
-      color:          "#1a1a1a",
-      borderRadius:   "100px",
-      padding:        "10px 22px",
-      fontSize:       "13px",
-      fontWeight:     500,
-      whiteSpace:     "nowrap",
-      fontFamily:     "var(--font-geist-sans), sans-serif",
-      letterSpacing:  "0.01em",
-      pointerEvents:  "none",
-    }}>
-      {cursorLabel}
+    /* Label cursor on data-cursor elements: the same dark glass pill as
+       KKEY.AI and the tile chips, with an aqua arrow. */
+    <div className="cursor-pill lg lg--sm">
+      {cursorLabel}<span aria-hidden="true">↗</span>
     </div>
   ) : (
     <DefaultCursorSVG color={isHovering ? "#42c8b7" : "var(--ink)"} />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { GeistPixel } from "geist/font/pixel/variable";
+import localFont from "next/font/local";
 import "./globals.css";
 import { EMAIL, LINKEDIN, SITE_URL } from "@/lib/site";
 
@@ -19,6 +20,9 @@ import "./infra.css";
 import "./editorial.css";
 import "./glass.css";
 import "./shell.css";
+import "./system.css";   // design system: tokens + components
+import "./experience.css"; // floating nav, homepage sections, gradient close + footer
+import "./spring.css";     // flat product-page layer: square corners, warm greys, pixel tiles
 import { GlassIconDefs } from "@/components/GlassIcons";
 import { ChatProvider } from "@/components/ChatContext";
 
@@ -26,6 +30,15 @@ import { ChatProvider } from "@/components/ChatContext";
    Geist Pixel (one variable file; its ELSH axis picks the pixel shape)
    for the hover typography. Older stylesheets read --font-bdo,
    --font-inter and --font-ibm-mono; globals.css points those at Geist. */
+const haas = localFont({
+  src: [
+    { path: "./fonts/NeueHaasDisplay-Roman.woff2",  weight: "400", style: "normal" },
+    { path: "./fonts/NeueHaasDisplay-Medium.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-haas",
+  display: "swap",
+});
+
 const SITE = SITE_URL;
 const TITLE = "Kartikey Panchal — Senior Product Designer, Enterprise SaaS & Access Control";
 const DESCRIPTION =
@@ -46,7 +59,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixel.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixel.variable} ${haas.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Runs before first paint: resolves the saved preference (default
             Dark) to light or dark, so the page never flashes the wrong theme. */}
@@ -106,7 +119,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {/* Shell — everything that slides LEFT */}
           <ShiftLayout>
             <SiteShell />
-            <main id="main-content" className="flex-1 shell-main">{children}</main>
+            <main id="main-content" tabIndex={-1} className="flex-1 shell-main">{children}</main>
             <Footer />
           </ShiftLayout>
 

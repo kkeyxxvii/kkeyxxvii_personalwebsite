@@ -1,0 +1,323 @@
+/* ══════════════════════════════════════════════════
+   KKEYXXVII · design system
+   The single source of truth. Loaded last, so these tokens and
+   components win over the older layers (globals → … → shell), which
+   now only provide structure. Components name a role, never a colour.
+
+   Colour meaning, everywhere:
+     ink / ink-2 / ink-3   text, by importance
+     aqua                  the signature: interactive states, highlights,
+                           glass reflections (aqua-ink when it is text)
+     link (Electric Blue)  links, selected states, important actions
+     night                 dark storytelling sections
+══════════════════════════════════════════════════ */
+
+/* ── 1. Tokens ─────────────────────────────────────── */
+:root {
+  /* Palette (raw; components use the semantic names below) */
+  --c-paper:       #F5F6F3;
+  --c-ink:         #111318;
+  --c-ink-soft:    #777D82;
+  --c-night:       #080D17;
+  --c-night-2:     #111C2B;
+  --c-night-ink:   #F4F7FA;
+  --c-aqua:        #7CE3D2;
+  --c-blue:        #2271EA;
+
+  /* Semantic: light (default) */
+  color-scheme: light;
+  --bg-rgb:        245, 246, 243;
+  --ink-rgb:       17, 19, 24;
+  --surface-rgb:   255, 255, 255;
+  --bg:            rgb(var(--bg-rgb));
+  --ink:           rgb(var(--ink-rgb));
+  --ink-2:         #3E434A;      /* secondary text, 9.6:1 */
+  --ink-3:         #5E646A;      /* muted text, 5.6:1 */
+  --ink-soft:      #777D82;      /* metadata, large or decorative text */
+  --surface:       rgb(var(--surface-rgb));
+  --surface-2:     #ECEDE9;
+  --line:          rgba(var(--ink-rgb), 0.10);
+  --line-strong:   rgba(var(--ink-rgb), 0.18);
+
+  --aqua:          #7CE3D2;  --aqua-rgb: 124, 227, 210;
+  --aqua-ink:      #0A6E61;      /* aqua as text on paper, 5.7:1 */
+  --link:          #2271EA;  --link-rgb: 34, 113, 234;
+  --link-hover:    #1757BD;
+  --night:         #080D17;
+  --night-2:       #111C2B;
+  --night-ink:     #F4F7FA;
+
+  /* Shape */
+  --r-xs:   6px;
+  --r-sm:   10px;     /* tags, small controls, image corners */
+  --r-md:   14px;     /* panels, cards, glass */
+  --r-lg:   20px;     /* large media */
+  --r-pill: 999px;    /* buttons, chips */
+
+  /* Space: a 4px base; sections breathe on one rhythm */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --sect: clamp(72px, 9vw, 128px);
+  --max:  980px;      /* reading column */
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(var(--ink-rgb), 0.06), 0 0 0 1px var(--line);
+  --shadow-2: 0 12px 32px -14px rgba(8, 13, 23, 0.28), 0 0 0 1px var(--line);
+
+  /* Motion: one curve, four speeds */
+  --ease:     cubic-bezier(0.22, 1, 0.36, 1);
+  --t-nav:    220ms;   /* navigation, links, focus */
+  --t-ui:     300ms;   /* buttons, cards */
+  --t-page:   400ms;   /* page transitions */
+  --t-reveal: 520ms;   /* section reveals */
+
+  /* Legacy names → the system (older layers still read these) */
+  --e: var(--ease); --ease-out: var(--ease); --ease-fluid: var(--ease);
+  --t-micro: var(--t-nav); --t-hover: var(--t-ui);
+  --dur-fast: 180ms; --dur: var(--t-ui); --dur-slow: var(--t-reveal);
+  --col: var(--max);
+  --focus: var(--link);
+  --electric: var(--link); --electric-hi: var(--link);
+  --red: var(--aqua-ink); --yellow: var(--aqua-ink);
+  --heat: var(--ink); --on-heat: var(--bg);
+  --brand-gradient: linear-gradient(115deg, #b8fff1 0%, #7ce3d2 50%, #42c8b7 100%);
+  --on-brand: var(--night);
+  --cs-red: var(--aqua-ink);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-rgb:        8, 13, 23;
+  --ink-rgb:       244, 247, 250;
+  --surface-rgb:   17, 28, 43;
+  --ink-2:         #C3CAD2;
+  --ink-3:         #9AA3AD;
+  --ink-soft:      #8B949C;
+  --surface-2:     #111C2B;
+  --line:          rgba(255, 255, 255, 0.10);
+  --line-strong:   rgba(255, 255, 255, 0.20);
+  --aqua-ink:      #7CE3D2;
+  --link:          #6FA5FF;  --link-rgb: 111, 165, 255;
+  --link-hover:    #9CC1FF;
+  --shadow-1: 0 0 0 1px var(--line);
+  --shadow-2: 0 16px 40px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--line);
+  --cs-red: var(--aqua);
+}
+[data-theme] { --ink: rgb(var(--ink-rgb)); --bg: rgb(var(--bg-rgb)); --surface: rgb(var(--surface-rgb)); }
+
+::selection { background: rgba(var(--aqua-rgb), 0.35); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+/* Emphasis inside headings is two-tone (ink → soft), never a gradient */
+.heat-text, .display b {
+  background: none !important; -webkit-text-fill-color: currentColor !important;
+  color: var(--ink-soft) !important; font-weight: inherit;
+}
+.outline-text { -webkit-text-stroke-color: var(--line-strong) !important; }
+
+/* ── 2. Grid: 4 / 8 / 12 columns ───────────────────── */
+.ds-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s-4); }
+@media (min-width: 640px)  { .ds-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--s-5); } }
+@media (min-width: 1024px) { .ds-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+
+/* ── 3. Page header (every page) ───────────────────── */
+.ds-ph { max-width: var(--max); margin: 0 0 var(--s-8); }
+.ds-ph__meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin: 0 0 var(--s-5);
+  font: 500 11.5px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3);
+}
+.ds-ph__meta span + span::before { content: "·"; margin-right: var(--s-3); color: var(--ink-soft); }
+.ds-ph__h {
+  margin: 0; max-width: 20ch;
+  font: 450 clamp(2.1rem, 4vw, 3.6rem)/1.08 var(--font-display); letter-spacing: -0.035em; color: var(--ink);
+}
+.ds-ph__h .pw-line, .ds-ph__h > span { display: inline; }
+.ds-ph__h > span + span::before { content: " "; }
+.ds-ph__lede { margin: var(--s-5) 0 0; max-width: 56ch; font: 400 17px/1.6 var(--font-display); color: var(--ink-2); }
+.ds-ph__aside { margin-top: var(--s-6); }
+
+/* Section header */
+.ds-sh { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); margin: 0 0 var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.ds-sh__h { margin: 0; font: 450 clamp(1.4rem, 2.2vw, 1.9rem)/1.15 var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
+.ds-sh__k { display: block; margin-bottom: 6px; font: 500 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.ds-sect { margin-top: var(--sect); max-width: var(--max); }
+
+/* Divider */
+.ds-rule { height: 1px; border: 0; margin: var(--s-7) 0; background: var(--line); }
+
+/* ── 4. Buttons ────────────────────────────────────── */
+.btn, .btn--heat, .btn--ghost, .btn--ink, .btn--solid, .nav-cta {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 44px !important; padding: 0 20px !important; border: 0;
+  border-radius: var(--r-pill) !important; transform: none !important;
+  font: 500 14px var(--font-display) !important; letter-spacing: -0.005em !important; text-transform: none !important;
+  text-decoration: none; cursor: pointer;
+  transition: background-color var(--t-ui) var(--ease), color var(--t-ui) var(--ease), box-shadow var(--t-ui) var(--ease), transform var(--t-ui) var(--ease) !important;
+}
+/* Primary: ink fill */
+.btn--heat, .btn--ink, .btn--solid, .nav-cta, .btn--primary {
+  background: var(--ink) !important; color: var(--bg) !important; box-shadow: none !important;
+}
+.btn--heat:hover, .btn--ink:hover, .btn--solid:hover, .nav-cta:hover, .btn--primary:hover {
+  background: var(--ink) !important; color: var(--bg) !important;
+  box-shadow: 0 0 0 4px rgba(var(--aqua-rgb), 0.35) !important; transform: translateY(-1px) !important;
+}
+/* Secondary: outline */
+.btn--ghost, .btn--secondary, .btn:not(.btn--heat):not(.btn--ink):not(.btn--solid):not(.btn--primary) {
+  background: transparent !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--line-strong) !important;
+}
+.btn--ghost:hover, .btn--secondary:hover, .btn:not(.btn--heat):not(.btn--ink):not(.btn--solid):not(.btn--primary):hover {
+  background: rgba(var(--ink-rgb), 0.04) !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--ink) !important;
+}
+.btn:active { transform: scale(0.98) !important; }
+.btn .btn__arrow, .btn svg { transition: transform var(--t-ui) var(--ease); }
+.btn:hover .btn__arrow { transform: translate(2px, -2px); }
+
+/* ── 5. Links: Electric Blue, one underline motion ─── */
+.ds-link, .q-link, .page-q__p a, .about-q__copy a, .note__body a {
+  color: var(--link); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+  padding-bottom: 1px;
+  transition: color var(--t-nav) var(--ease), background-size var(--t-nav) var(--ease);
+}
+.ds-link:hover, .q-link:hover, .page-q__p a:hover, .about-q__copy a:hover, .note__body a:hover,
+.ds-link:focus-visible, .q-link:focus-visible { color: var(--link-hover); background-size: 100% 2px; }
+.qfoot__meta a { color: var(--link) !important; text-decoration: none !important;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px; transition: background-size var(--t-nav) var(--ease); }
+.qfoot__meta a:hover { background-size: 100% 2px; }
+
+/* ── 6. Tags, chips, labels ────────────────────────── */
+.ds-tag, .chip, .tag {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px !important;
+  border-radius: var(--r-pill) !important; border: 1px solid var(--line-strong) !important;
+  background: transparent !important; color: var(--ink-2) !important;
+  font: 500 11px var(--font-mono) !important; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.chip--heat, .ds-tag--on, [aria-pressed="true"].ds-tag { background: var(--ink) !important; color: var(--bg) !important; border-color: transparent !important; }
+.kicker, .ed-label { font: 500 11.5px var(--font-mono) !important; letter-spacing: 0.12em !important; text-transform: uppercase; color: var(--ink-3) !important; }
+
+/* Selected state = Electric Blue */
+.fun-filter button[aria-pressed="true"] { background: var(--link) !important; color: #fff !important; border-color: transparent !important; }
+
+/* ── 7. Panels, tiles, media ───────────────────────── */
+.tile, .ds-panel {
+  border-radius: var(--r-md) !important; background: var(--surface) !important;
+  border: 0 !important; box-shadow: var(--shadow-1) !important; color: var(--ink);
+  transition: box-shadow var(--t-ui) var(--ease), transform var(--t-ui) var(--ease) !important;
+}
+a.tile:hover, .ds-panel--link:hover { box-shadow: var(--shadow-2) !important; transform: translateY(-2px); }
+.tile--ink, .ds-panel--night { background: var(--night) !important; color: var(--night-ink) !important; }
+.tile--heat { background: var(--surface) !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px rgba(var(--aqua-rgb), 0.6) !important; }
+.icon-disc { border-radius: var(--r-pill) !important; background: rgba(var(--ink-rgb), 0.05) !important; border: 0 !important; color: var(--ink) !important; }
+.tile:hover .icon-disc { background: var(--aqua) !important; color: var(--night) !important; transform: none !important; }
+
+.ds-media, .wk__media { border-radius: var(--r-md); overflow: hidden; }
+
+/* Project cards: one card, everywhere */
+.wk__media { transition: box-shadow var(--t-ui) var(--ease), transform var(--t-ui) var(--ease); }
+.wk:hover .wk__media, .wk:focus-visible .wk__media { transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgba(8, 13, 23, 0.45); }
+
+/* ── 8. Glass: the signature, used sparingly ───────── */
+/* Only: floating controls, KKEY.AI, metadata overlays, tooltips,
+   the label cursor, small information panels. Never content cards. */
+.lg { border-radius: var(--r-md); }
+.lg--sm { border-radius: var(--r-pill); }
+.lg::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, rgba(var(--aqua-rgb), 0.16), transparent 42%);
+  mix-blend-mode: screen;
+}
+.ds-tip { position: relative; }
+.ds-tip[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 70;
+  transform: translate(-50%, 4px); opacity: 0; pointer-events: none; white-space: nowrap;
+  padding: 6px 10px; border-radius: var(--r-sm);
+  background: rgba(8, 13, 23, 0.86); color: var(--night-ink);
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  font: 500 11px var(--font-mono); letter-spacing: 0.06em;
+  transition: opacity var(--t-nav) var(--ease), transform var(--t-nav) var(--ease);
+}
+.ds-tip[data-tip]:hover::after, .ds-tip[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── 9. Reveal + page transition ───────────────────── */
+html[data-motion] .ds-reveal { animation: ds-rise var(--t-reveal) var(--ease) both; animation-delay: var(--d, 0ms); }
+/* Page transition: .page-enter (app/template.tsx) runs page-in at --t-page. */
+@keyframes ds-rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* ── 10. Home: experiments + about preview ─────────── */
+.ds-about { display: grid; gap: var(--s-6); align-items: start; }
+@media (min-width: 760px) { .ds-about { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); } }
+.ds-about__p { margin: 0 0 var(--s-4); max-width: 54ch; font: 400 17px/1.6 var(--font-display); color: var(--ink-2); }
+.ds-about__facts { display: grid; gap: var(--s-4); margin: 0; }
+.ds-about__facts div { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.ds-about__facts dt { font: 500 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+.ds-about__facts dd { margin: 0; font: 400 15px/1.5 var(--font-display); color: var(--ink); }
+.ds-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+
+/* ── 11. Contact ───────────────────────────────────── */
+.ds-contact { display: grid; gap: var(--s-7); max-width: var(--max); }
+@media (min-width: 900px) { .ds-contact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); } }
+.ds-channels { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ds-channels li { border-bottom: 1px solid var(--line); }
+.ds-channels a, .ds-channels div {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-1) var(--s-4); padding: var(--s-4) 0;
+  color: var(--ink); text-decoration: none;
+}
+.ds-channels dt, .ds-channels .k { grid-column: 1; font: 500 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.ds-channels .v { grid-column: 1; font: 400 17px/1.4 var(--font-display); overflow-wrap: anywhere; }
+.ds-channels .go { grid-column: 2; grid-row: 1 / span 2; color: var(--ink-3); transition: transform var(--t-ui) var(--ease), color var(--t-ui) var(--ease); }
+.ds-channels a:hover .v { color: var(--link); }
+.ds-channels a:hover .go { color: var(--link); transform: translate(2px, -2px); }
+.ds-form { padding: clamp(24px, 3vw, 40px); }
+.ds-form__h { margin: 0 0 var(--s-5); font: 450 1.5rem/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+
+/* ── 12. Case studies: shared chrome on the bespoke stories ── */
+.cs-root { --cs-faded: 0.72; }
+.cs-root h1, .cs-root h2, .cs-root h3 { font-family: var(--font-display) !important; letter-spacing: -0.025em; }
+.cs-root h1 { font-weight: 450 !important; }
+
+/* Reduced motion: everything settles */
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion] .ds-reveal { animation: none; }
+  .btn, .tile, .wk__media, .ds-channels .go { transition: none !important; }
+}
+
+/* Legacy hero lines carried layout utilities (indents, block spans);
+   inside the page header they read as one sentence. */
+.ds-ph__h [class*="pl-"], .ds-ph__h .inline-block { padding-left: 0 !important; display: inline !important; }
+
+/* ── 13. About: philosophy, skills, highlights ─────── */
+.ds-principles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ds-principles li { display: grid; grid-template-columns: 48px 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); font: 400 18px/1.45 var(--font-display); color: var(--ink); }
+.ds-principles span { font: 500 12px/1.9 var(--font-mono); color: var(--aqua-ink); }
+.ds-tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.ds-highlights { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-4); max-width: 64ch; }
+.ds-highlights li { position: relative; padding-left: 22px; font: 400 16px/1.6 var(--font-display); color: var(--ink-2); }
+.ds-highlights li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--aqua-ink); }
+.about-q .ds-ph { margin-bottom: var(--s-6); }
+.about-q .ds-sh { margin-top: var(--s-8); }
+
+/* ── 14. Rounded, everywhere ───────────────────────── */
+/* One radius scale for hand-written CSS and Tailwind utilities alike:
+   xs 6 · sm 10 · md/lg 14 · xl+ 20 · pill. */
+:root {
+  --radius-xs: var(--r-xs); --radius-sm: var(--r-sm); --radius-md: var(--r-md);
+  --radius-lg: var(--r-md); --radius-xl: var(--r-lg); --radius-2xl: var(--r-lg); --radius-3xl: var(--r-lg);
+  --radius-pill: var(--r-pill); --r-glass: var(--r-md); --r-glass-sm: var(--r-sm);
+  /* Pages share the paper ground; case studies no longer sit on white slabs */
+  --page: var(--bg); --cs-bg: var(--bg);
+}
+[data-theme="dark"] { --page: var(--bg); --cs-bg: var(--bg); }
+
+/* Markers are dots, not squares */
+.shell__nav a[data-on]::before, .shell__status i, .ds-highlights li::before { border-radius: 50%; }
+
+/* Media and tiles: every image corner rounds */
+.fun-tile > div, .fun__tile, .wk__cover, .project-card-frame, .note__draft,
+.page-q .fun__tile, .ed-notes__draft { border-radius: var(--r-md); overflow: hidden; }
+.fun-tile { display: block; border-radius: var(--r-md); overflow: hidden; }
+.wk__media .project-card-frame { border-radius: var(--r-md) !important; }
+
+/* Form fields */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select { border-radius: var(--r-sm); }

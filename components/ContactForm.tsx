@@ -67,7 +67,7 @@ export default function ContactForm() {
     window.setTimeout(() => { setBusy(false); setOpened(true); }, 900);
   }
 
-  const label = { display: "block", marginBottom: 8, fontFamily: MONO, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--ink-2)" } as const;
+  const label = { display: "block", marginBottom: 8, fontFamily: MONO, fontSize: 11, letterSpacing: "-0.01em", textTransform: "uppercase", color: "var(--ink-2)" } as const;
   const field = (name: keyof Errors, text: string, type = "text", auto?: string, ref?: React.Ref<HTMLInputElement>) => (
     <div>
       <label htmlFor={`c-${name}`} style={label}>{text}</label>

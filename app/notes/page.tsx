@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NotesList from "@/components/editorial/NotesList";
+import { PageHeader } from "@/components/system";
 
 export const metadata: Metadata = {
   title: "Notes — Kartikey Panchal",
@@ -10,10 +11,11 @@ export const metadata: Metadata = {
 export default function NotesPage() {
   return (
     <div className="page-q">
-      <header className="page-q__head">
-        <h1 className="page-q__h">Notes on making complex things simple.</h1>
-        <p className="page-q__p">Short pieces on workflows, systems, AI and the craft in between. A few minutes each.</p>
-      </header>
+      <PageHeader
+        meta={["Notes", "Writing"]}
+        title={<>Notes on making <span className="heat-text">complex things simple.</span></>}
+        lede="Short pieces on workflows, systems, AI and the craft in between. A few minutes each."
+      />
       <NotesList />
     </div>
   );

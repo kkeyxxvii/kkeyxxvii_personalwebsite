@@ -13,7 +13,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon, ArrowUpRight01Icon, SquareLock01Icon } from "@hugeicons/core-free-icons";
 
 const MONO  = "var(--font-geist-mono),monospace";
-const SERIF = "Georgia,'Times New Roman',serif";
+const SERIF = "var(--font-display)";
 
 interface PasswordGateProps {
   password:     string;
@@ -80,7 +80,7 @@ export default function PasswordGate({
           href="/"
           className="flex items-center gap-2 transition-all hover:opacity-100"
           style={{ color: "rgba(var(--ink-rgb),0.64)", fontSize: 13, opacity: 0.5,
-            fontFamily: MONO, letterSpacing: "0.04em" }}
+            fontFamily: MONO, letterSpacing: "-0.01em" }}
           onMouseEnter={(e) => (e.currentTarget.style.color = "var(--ink)")}
           onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(var(--ink-rgb),0.35)")}
         >
@@ -122,7 +122,7 @@ export default function PasswordGate({
         {/* NDA label */}
         <p
           className="text-center uppercase mb-4"
-          style={{ fontFamily: MONO, fontSize: 12, color: "rgba(var(--ink-rgb),0.64)", letterSpacing: "0.2em" }}
+          style={{ fontFamily: MONO, fontSize: 12, color: "rgba(var(--ink-rgb),0.64)", letterSpacing: "-0.01em" }}
         >
           NDA Protected
         </p>

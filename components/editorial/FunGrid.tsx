@@ -12,8 +12,8 @@ import { useChatContext } from "@/components/ChatContext";
 type Tag = "Type" | "Interaction" | "AI" | "3D & Motion";
 const TAGS: ("All" | Tag)[] = ["All", "Type", "Interaction", "AI", "3D & Motion"];
 
-function Tile({ n, t, d, span, tag, show, className = "", children }: { n: string; t: string; d: string; span: string; tag: Tag; show: (t: Tag) => boolean; className?: string; children: ReactNode }) {
-  if (!show(tag)) return null;
+function Tile({ n, t, d, span, tag, show, className = "", children }: { n: string; t: string; d: string; span: string; tag: Tag; show: (t: Tag, n: string) => boolean; className?: string; children: ReactNode }) {
+  if (!show(tag, n)) return null;
   return (
     <li className={`fun__tile fun__tile--${span} ${className}`} data-tag={tag}>
       <div className="fun__demo">{children}</div>
@@ -71,9 +71,10 @@ function AskKkey() {
   );
 }
 
-export default function FunGrid({ filters = false }: { filters?: boolean }) {
+/* only: limit to these tile numbers (e.g. a Home preview). */
+export default function FunGrid({ filters = false, only }: { filters?: boolean; only?: string[] }) {
   const [tag, setTag] = useState<"All" | Tag>("All");
-  const show = (t: Tag) => tag === "All" || tag === t;
+  const show = (t: Tag, n: string) => (tag === "All" || tag === t) && (!only || only.includes(n));
   return (
     <>
     {filters && (

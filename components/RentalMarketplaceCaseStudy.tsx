@@ -20,11 +20,11 @@ const NAV_SECTIONS = [
 ];
 
 const BRAND      = "#0d1b4b";
-const ACCENT     = "#e84c3d";
+const ACCENT     = "#2271EA";
 const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
 const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
 const BORDER     = "rgba(var(--cs-ink-rgb),0.10)";
-const SERIF      = "Georgia,'Times New Roman',serif";
+const SERIF      = "var(--font-display)";
 const MONO       = "var(--font-geist-mono),monospace";
 
 /* ─── Sidebar ──────────────────────────────────────── */
@@ -34,7 +34,7 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
+          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
@@ -117,7 +117,7 @@ function SectionLabel({ children }: { children: string }) {
     <div className="flex items-center gap-4 mb-5">
       <span
         className="uppercase shrink-0"
-        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.1em" }}
+        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}
       >
         {children}
       </span>
@@ -193,7 +193,7 @@ function PhoneFrame({ children, dark = false }: { children: React.ReactNode; dar
       style={{
         width: 260,
         borderRadius: 36,
-        border: "6px solid #1a1a2e",
+        border: "6px solid #17191B",
         boxShadow: "0 20px 64px rgba(0,0,0,0.22)",
         background: bg,
       }}
@@ -207,22 +207,22 @@ function PhoneFrame({ children, dark = false }: { children: React.ReactNode; dar
         className="flex items-center justify-between px-4 pt-2.5 pb-1 shrink-0"
         style={{ background: dark ? "#111" : "white" }}
       >
-        <span style={{ fontSize: 10.5, fontWeight: 700, color: dark ? "white" : "#1a1a2e" }}>9:41</span>
+        <span style={{ fontSize: 10.5, fontWeight: 700, color: dark ? "white" : "#17191B" }}>9:41</span>
         <div className="flex items-center gap-1">
-          <svg width="11" height="8" viewBox="0 0 22 16" fill={dark ? "white" : "#1a1a2e"}>
+          <svg width="11" height="8" viewBox="0 0 22 16" fill={dark ? "white" : "#17191B"}>
             <rect x="0" y="8"  width="4" height="8"  rx="1"/>
             <rect x="6" y="5"  width="4" height="11" rx="1"/>
             <rect x="12" y="2" width="4" height="14" rx="1"/>
             <rect x="18" y="0" width="4" height="16" rx="1"/>
           </svg>
-          <svg width="12" height="9" viewBox="0 0 24 18" fill="none" stroke={dark ? "white" : "#1a1a2e"} strokeWidth="2.2" strokeLinecap="round">
-            <path d="M1 5C7 -1 17 -1 23 5"/><path d="M5 9c4-4 10-4 14 0"/><path d="M9 13c2-2 6-2 8 0"/><circle cx="13" cy="17" r="1" fill={dark ? "white" : "#1a1a2e"} stroke="none"/>
+          <svg width="12" height="9" viewBox="0 0 24 18" fill="none" stroke={dark ? "white" : "#17191B"} strokeWidth="2.2" strokeLinecap="round">
+            <path d="M1 5C7 -1 17 -1 23 5"/><path d="M5 9c4-4 10-4 14 0"/><path d="M9 13c2-2 6-2 8 0"/><circle cx="13" cy="17" r="1" fill={dark ? "white" : "#17191B"} stroke="none"/>
           </svg>
           <div style={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <div style={{ width: 18, height: 9, border: `1.5px solid ${dark ? "white" : "#1a1a2e"}`, borderRadius: 2.5, padding: 1.5 }}>
-              <div style={{ width: "97%", height: "100%", background: dark ? "white" : "#1a1a2e", borderRadius: 1 }} />
+            <div style={{ width: 18, height: 9, border: `1.5px solid ${dark ? "white" : "#17191B"}`, borderRadius: 2.5, padding: 1.5 }}>
+              <div style={{ width: "97%", height: "100%", background: dark ? "white" : "#17191B", borderRadius: 1 }} />
             </div>
-            <div style={{ width: 2, height: 4, background: dark ? "white" : "#1a1a2e", borderRadius: 1 }} />
+            <div style={{ width: 2, height: 4, background: dark ? "white" : "#17191B", borderRadius: 1 }} />
           </div>
         </div>
       </div>
@@ -418,7 +418,7 @@ const SCREENS = [
                   <div style={{ display: "grid", gridTemplateColumns: "52px 1fr 1fr 1fr 1fr", marginBottom: 6 }}>
                     <div />
                     {["DEFAULT", "HOVER", "DISABLED", "LOADING"].map(h => (
-                      <span key={h} style={{ fontSize: 6, fontWeight: 700, color: "#bbb", letterSpacing: "0.08em", textAlign: "center" }}>{h}</span>
+                      <span key={h} style={{ fontSize: 6, fontWeight: 700, color: "#bbb", letterSpacing: "-0.01em", textAlign: "center" }}>{h}</span>
                     ))}
                   </div>
 
@@ -430,7 +430,7 @@ const SCREENS = [
                     { label: "LINK",     bg: "transparent", color: BRAND,  border: "transparent", link: true },
                   ].map((row, ri) => (
                     <div key={ri} style={{ display: "grid", gridTemplateColumns: "52px 1fr 1fr 1fr 1fr", alignItems: "center", marginBottom: 5 }}>
-                      <span style={{ fontSize: 5.5, color: "#bbb", letterSpacing: "0.05em" }}>{row.label}</span>
+                      <span style={{ fontSize: 5.5, color: "#bbb", letterSpacing: "-0.01em" }}>{row.label}</span>
                       {[false, false, true, false].map((isDisabled, ci) => (
                         <div key={ci} style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 2.5 }}>
                           {/* 3 sizes */}
@@ -462,7 +462,7 @@ const SCREENS = [
                     { label: "LINK",        bg: "transparent",  color: ACCENT, border: "transparent", link: true },
                   ].map((row, ri) => (
                     <div key={ri} style={{ display: "grid", gridTemplateColumns: "52px 1fr 1fr 1fr 1fr", alignItems: "center", marginBottom: ri < 3 ? 5 : 0 }}>
-                      <span style={{ fontSize: 5.5, color: "#bbb", letterSpacing: "0.05em" }}>{row.label}</span>
+                      <span style={{ fontSize: 5.5, color: "#bbb", letterSpacing: "-0.01em" }}>{row.label}</span>
                       {[false, false, true, false].map((isDisabled, ci) => (
                         <div key={ci} style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 2.5 }}>
                           {[{ p: "3px 7px", fs: 6.5 }, { p: "2px 5px", fs: 5.5 }, { p: "1.5px 4px", fs: 5 }].map((sz, si) => (
@@ -582,7 +582,7 @@ export default function RentalMarketplaceCaseStudy() {
                 backgroundSize: "48px 48px",
               }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center gap-4">
-                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.45)", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.45)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
                   Website · Webapp · Mobile App · Design System
                 </p>
                 <motion.p
@@ -779,7 +779,7 @@ export default function RentalMarketplaceCaseStudy() {
 
             <FadeUp delay={0.1}>
               <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
-                <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>Research at a glance</p>
+                <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}>Research at a glance</p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
                   {[
                     { raw: "12", label: "User interviews\n(event managers, venue ops, workers)" },
@@ -824,7 +824,7 @@ export default function RentalMarketplaceCaseStudy() {
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["User Type","Finding","Priority"].map(h => (
-                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
+                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{h}</p>
                   ))}
                 </div>
                 {[
@@ -1015,7 +1015,7 @@ export default function RentalMarketplaceCaseStudy() {
                 <div className="grid md:grid-cols-2 gap-4 mb-10">
                   {BEFORE_AFTER[activeBa].headers.map((h, i) => (
                     <div key={h} className="p-6 rounded-xl" style={{ background: i === 0 ? "rgba(var(--cs-ink-rgb),0.04)" : "rgba(13,27,75,0.04)", border: i === 0 ? `1px solid ${BORDER}` : `1px solid rgba(13,27,75,0.12)` }}>
-                      <p style={{ fontFamily: MONO, fontSize: 11, color: i === 0 ? FADED : BRAND, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>{h}</p>
+                      <p style={{ fontFamily: MONO, fontSize: 11, color: i === 0 ? FADED : BRAND, textTransform: "uppercase", letterSpacing: "-0.01em", marginBottom: 10 }}>{h}</p>
                       <p style={{ fontSize: 14, color: i === 0 ? FADED : BODY_COLOR, lineHeight: 1.65 }}>
                         {i === 0 ? BEFORE_AFTER[activeBa].before : BEFORE_AFTER[activeBa].after}
                       </p>
@@ -1030,7 +1030,7 @@ export default function RentalMarketplaceCaseStudy() {
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="grid md:grid-cols-[1fr_1fr_1fr] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Dimension", "Before — Offline & Manual", "After — Workorbits"].map(h => (
-                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
+                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{h}</p>
                   ))}
                 </div>
                 {[
@@ -1128,11 +1128,11 @@ export default function RentalMarketplaceCaseStudy() {
                     <div className="grid md:grid-cols-[1fr_160px_160px] gap-4 mb-3 items-start">
                       <p style={{ fontSize: 15, fontWeight: 500, color: BODY_COLOR, lineHeight: 1.35 }}>{t.decision}</p>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "0.06em" }}>Chose</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "-0.01em" }}>Chose</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.chose}</p>
                       </div>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "0.06em" }}>Traded off</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "-0.01em" }}>Traded off</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.traded}</p>
                       </div>
                     </div>

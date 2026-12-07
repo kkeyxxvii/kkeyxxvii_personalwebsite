@@ -22,10 +22,10 @@ const NAV_SECTIONS = [
 const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
 const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
 const BORDER     = "rgba(var(--cs-ink-rgb),0.1)";
-const SERIF      = "Georgia,'Times New Roman',serif";
+const SERIF      = "var(--font-display)";
 const MONO       = "var(--font-geist-mono),monospace";
 const BRAND      = "#0d3880";   // IRDAI navy blue
-const ACCENT     = "#c0392b";   // IRDAI red accent
+const ACCENT     = "#2271EA";   // IRDAI red accent
 
 /* ─── Sidebar ──────────────────────────────────────── */
 function Sidebar({ active }: { active: string }) {
@@ -34,7 +34,7 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
+          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
@@ -117,7 +117,7 @@ function SectionLabel({ children }: { children: string }) {
     <div className="flex items-center gap-4 mb-5">
       <span
         className="uppercase shrink-0"
-        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.1em" }}
+        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}
       >
         {children}
       </span>
@@ -305,7 +305,7 @@ export default function IRDAICaseStudy() {
                 backgroundSize: "48px 48px",
               }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center gap-5">
-                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.5)", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.5)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
                   IRDAI · Web · WCAG 2.1 AA · GIGW v2
                 </p>
                 <p style={{ fontFamily: SERIF, fontSize: "clamp(1.4rem,2.5vw,2rem)", color: "rgba(255,255,255,0.95)", fontWeight: 400 }}>
@@ -516,7 +516,7 @@ export default function IRDAICaseStudy() {
 
             <FadeUp delay={0.08}>
               <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
-                <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>Research at a glance</p>
+                <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}>Research at a glance</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                   {[
                     { raw: "12",  label: "User interviews\nconducted"   },
@@ -561,7 +561,7 @@ export default function IRDAICaseStudy() {
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["User Type","Finding","Priority"].map(h => (
-                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
+                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{h}</p>
                   ))}
                 </div>
                 {[
@@ -721,7 +721,7 @@ export default function IRDAICaseStudy() {
               <div className="rounded-xl overflow-hidden mb-8" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="grid md:grid-cols-[1fr_1fr_1fr] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Dimension","Before — 2008 Site","After — 2021 Redesign"].map(h => (
-                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
+                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{h}</p>
                   ))}
                 </div>
                 {[
@@ -828,11 +828,11 @@ export default function IRDAICaseStudy() {
                     <div className="grid md:grid-cols-[1fr_160px_160px] gap-4 mb-3 items-start">
                       <p style={{ fontSize: 15, fontWeight: 500, color: BODY_COLOR, lineHeight: 1.35 }}>{t.decision}</p>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "0.06em" }}>Chose</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "-0.01em" }}>Chose</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.chose}</p>
                       </div>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "0.06em" }}>Traded off</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "-0.01em" }}>Traded off</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.traded}</p>
                       </div>
                     </div>

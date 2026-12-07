@@ -10,7 +10,7 @@
 import { useEffect, useState } from "react";
 
 const BRAND  = "#0d3880";
-const ACCENT = "#c0392b";
+const ACCENT = "#2271EA";
 const WHITE  = "#ffffff";
 
 const STATS = [
@@ -165,7 +165,7 @@ export default function IRDAICard() {
               <div className="flex-1">
                 <div
                   className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded mb-1"
-                  style={{ background: ACCENT, fontSize: 4.5, color: WHITE, fontWeight: 700, letterSpacing: "0.06em" }}
+                  style={{ background: ACCENT, fontSize: 4.5, color: WHITE, fontWeight: 700, letterSpacing: "-0.01em" }}
                 >
                   WCAG 2.1 AA ✓
                 </div>

@@ -21,7 +21,7 @@ const NAV_SECTIONS = [
 const BODY_COLOR  = "rgb(var(--cs-ink-rgb))";
 const FADED       = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
 const BORDER      = "rgba(var(--cs-ink-rgb),0.1)";
-const SERIF       = "Georgia,'Times New Roman',serif";
+const SERIF       = "var(--font-display)";
 const MONO        = "var(--font-geist-mono),monospace";
 
 /* ─── Sidebar ──────────────────────────────────────── */
@@ -32,7 +32,7 @@ function Sidebar({ active }: { active: string }) {
         {/* "Contents" label */}
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
+          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
@@ -126,7 +126,7 @@ function SectionLabel({ children }: { children: string }) {
     <div className="flex items-center gap-4 mb-5">
       <span
         className="uppercase shrink-0"
-        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.1em" }}
+        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}
       >
         {children}
       </span>
@@ -197,7 +197,7 @@ function GeneaSidebar() {
   return (
     <div className="shrink-0 flex flex-col" style={{ width: 130, background: "#fff", ["--cs-ink-rgb" as string]: "50,64,79", borderRight: "1px solid #e8eaed" }}>
       <div className="px-3 py-2.5 flex items-center gap-1.5" style={{ borderBottom: "1px solid #f0f0f0" }}>
-        <span style={{ fontSize: 9, fontWeight: 600, color: "#1a1a2e" }}>Global Overview</span>
+        <span style={{ fontSize: 9, fontWeight: 600, color: "#17191B" }}>Global Overview</span>
         <span style={{ fontSize: 8, color: "#9ca3af" }}>▾</span>
       </div>
       <div className="flex flex-col py-1">
@@ -388,7 +388,7 @@ export default function GeneaIOCaseStudy() {
                 backgroundSize: "48px 48px",
               }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center gap-5">
-                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.25)", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.25)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
                   Genea Security × AntD 5.10
                 </p>
                 <p style={{ fontFamily: SERIF, fontSize: "clamp(1.4rem,2.5vw,2rem)", color: "rgba(255,255,255,0.88)", fontWeight: 400 }}>
@@ -432,7 +432,7 @@ export default function GeneaIOCaseStudy() {
                 { label: "Output",   value: "7 interaction states · 47 audit items" },
               ].map((m) => (
                 <div key={m.label}>
-                  <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.07em" }}>{m.label}</p>
+                  <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}>{m.label}</p>
                   <p style={{ fontSize: 14, color: BODY_COLOR }}>{m.value}</p>
                 </div>
               ))}
@@ -495,7 +495,7 @@ export default function GeneaIOCaseStudy() {
             {/* failure chain */}
             <FadeUp delay={0.1}>
               <div className="rounded-xl p-8" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
-                <p className="uppercase mb-6" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>The Failure Chain</p>
+                <p className="uppercase mb-6" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}>The Failure Chain</p>
                 <div className="flex flex-col gap-0">
                   {[
                     { step: "Opens Automations form",         note: "" },
@@ -597,7 +597,7 @@ export default function GeneaIOCaseStudy() {
             {/* Animated stats */}
             <FadeUp delay={0.08}>
               <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
-                <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>Research at a glance</p>
+                <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}>Research at a glance</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                   {[
                     { raw: "12",   label: "Moderated user\ninterviews" },
@@ -643,7 +643,7 @@ export default function GeneaIOCaseStudy() {
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[180px_1fr_110px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Platform","Key Pattern","Verdict"].map(h => (
-                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
+                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{h}</p>
                   ))}
                 </div>
                 {[
@@ -821,7 +821,7 @@ export default function GeneaIOCaseStudy() {
                   <div className="p-6" style={{ borderRight: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}>
                     <div className="flex items-center gap-2 mb-5">
                       <span className="w-2 h-2 rounded-full" style={{ background: "#dc2626" }} />
-                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>Before</p>
+                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>Before</p>
                     </div>
                     {[
                       { code: "V01 · V03", title: "Delete safety", body: "Delete and Edit rendered as adjacent red/blue text links. One misclick permanently destroys a live access rule with no confirmation, no undo." },
@@ -840,7 +840,7 @@ export default function GeneaIOCaseStudy() {
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-5">
                       <span className="w-2 h-2 rounded-full" style={{ background: "#16a34a" }} />
-                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>After</p>
+                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>After</p>
                     </div>
                     {[
                       { title: "Delete gated + confirmed", body: "Delete moved to \u22EE overflow Dropdown (danger item). Popconfirm shows the rule name before destructive action. 30s undo toast." },
@@ -870,7 +870,7 @@ export default function GeneaIOCaseStudy() {
                   <div className="p-6" style={{ borderRight: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}>
                     <div className="flex items-center gap-2 mb-5">
                       <span className="w-2 h-2 rounded-full" style={{ background: "#dc2626" }} />
-                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>Before</p>
+                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>Before</p>
                     </div>
                     {[
                       { code: "V02",       title: "Flat form, wrong order", body: "Controller field appeared before Name. All 15+ fields exposed simultaneously. 4 of 6 users filled fields out of sequence in testing." },
@@ -889,7 +889,7 @@ export default function GeneaIOCaseStudy() {
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-5">
                       <span className="w-2 h-2 rounded-full" style={{ background: "#16a34a" }} />
-                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>After</p>
+                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>After</p>
                     </div>
                     {[
                       { title: "Two-column step-based drawer", body: "Left panel: Automation Details (Name \u2192 Description \u2192 Preferences). Right panel: 3 steps — Where It Applies \xb7 When It Happens \xb7 Then Do This." },

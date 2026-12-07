@@ -23,14 +23,14 @@ export default async function NotePage({ params }: PageProps) {
   const idx = NOTES.findIndex((x) => x.slug === slug);
 
   return (
-    <article className="ed-sec px-5 md:px-8">
-      <div className="ed-sec__head">
-        <Link href="/notes" className="ed-link">← All notes</Link>
-        <p className="ed-label">{String(idx + 1).padStart(2, "0")} — {note.topic}</p>
+    <article className="page-q">
+      <div className="ds-ph__meta">
+        <Link href="/notes" className="ds-link" style={{ textTransform: "none", letterSpacing: 0 }}>← All notes</Link>
+        <span>{String(idx + 1).padStart(2, "0")} · {note.topic}</span>
       </div>
       <div className="note">
         {note.draft && <p className="note__draft">Draft for review · not shown on the live site</p>}
-        <h1 className="note__h">{note.title}</h1>
+        <h1 className="note__h ds-ph__h">{note.title}</h1>
         <p className="note__dek">{note.dek}</p>
         <div className="note__body">
           {note.body.map((p, i) => <p key={i}>{p}</p>)}

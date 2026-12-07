@@ -74,7 +74,7 @@ export default function SchlageIPCard() {
                 className="sch-table-row"
                 style={{ background: isOrphan ? "#FFFBF0" : "transparent" }}
               >
-                <span className="sch-lock-name" style={{ color: isOrphan ? "#B88A0D" : "#181617" }}>
+                <span className="sch-lock-name" style={{ color: isOrphan ? "#B88A0D" : "#17191B" }}>
                   {lk.name}
                 </span>
                 <span className="sch-gateway" style={{ color: isOrphan ? "#B88A0D" : "#6b7280", fontStyle: isOrphan ? "italic" : "normal" }}>
@@ -120,7 +120,7 @@ export default function SchlageIPCard() {
           padding: 10px 12px;
           font-size: 9px;
           font-weight: 600;
-          color: #181617;
+          color: #17191B;
           border-bottom: 1px solid #EFEFEF;
         }
         .sch-nav-item {
@@ -163,7 +163,7 @@ export default function SchlageIPCard() {
         .sch-page-title {
           font-size: 11px;
           font-weight: 600;
-          color: #181617;
+          color: #17191B;
         }
         .sch-header-actions {
           display: flex;
@@ -211,7 +211,7 @@ export default function SchlageIPCard() {
         .sch-stat-val {
           font-size: 14px;
           font-weight: 600;
-          color: #181617;
+          color: #17191B;
           line-height: 1;
         }
 

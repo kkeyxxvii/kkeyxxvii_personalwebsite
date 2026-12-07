@@ -21,7 +21,7 @@ export default function ProjectContent({ title, subtitle, description }: Project
           style={{
             fontFamily:    "var(--font-ibm-mono, var(--font-geist-mono), monospace)",
             fontSize:      12,
-            letterSpacing: "0.08em",
+            letterSpacing: "-0.01em",
             textTransform: "uppercase",
             color:         "var(--ink-3)",
             textDecoration: "none",
@@ -40,7 +40,7 @@ export default function ProjectContent({ title, subtitle, description }: Project
 
       {/* Subtitle badge */}
       <FadeUp delay={0.14}>
-        <p className="text-xs tracking-[0.15em] uppercase text-[color:var(--ink-3)] mb-12">
+        <p className="text-xs tracking-normal uppercase text-[color:var(--ink-3)] mb-12">
           {subtitle}
         </p>
       </FadeUp>

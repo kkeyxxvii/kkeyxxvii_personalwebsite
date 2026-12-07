@@ -267,7 +267,7 @@ export default function Navbar() {
                       style={{
                         display: "block", width: "100%", textAlign: "left",
                         padding: "10px 0",
-                        fontFamily: MONO, fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase" as const,
+                        fontFamily: MONO, fontSize: 13, letterSpacing: "-0.01em", textTransform: "uppercase" as const,
                         color: active ? "var(--ink)" : "rgba(var(--ink-rgb),0.64)",
                         fontWeight: active ? 500 : 400,
                         background: "none", border: "none", cursor: "pointer",
@@ -286,7 +286,7 @@ export default function Navbar() {
                       style={{
                         display: "block",
                         padding: "10px 0",
-                        fontFamily: MONO, fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase",
+                        fontFamily: MONO, fontSize: 13, letterSpacing: "-0.01em", textTransform: "uppercase",
                         color: active ? "var(--ink)" : "rgba(var(--ink-rgb),0.64)",
                         fontWeight: active ? 500 : 400,
                         textDecoration: "none",

@@ -71,7 +71,7 @@ export default function HouseOfAgentsCard() {
         >
           ✳
         </motion.span>
-        <span style={{ fontSize: 10, fontWeight: 600, color: "white", letterSpacing: "0.06em" }}>House of Agents</span>
+        <span style={{ fontSize: 10, fontWeight: 600, color: "white", letterSpacing: "-0.01em" }}>House of Agents</span>
       </div>
 
       {/* AI calling card */}
@@ -93,7 +93,7 @@ export default function HouseOfAgentsCard() {
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: 8, fontWeight: 700, color: "white",
           }}>A</div>
-          <span style={{ fontSize: 9, fontWeight: 600, color: "rgba(255,255,255,0.7)", letterSpacing: "0.04em" }}>ARYA · AI SALES AGENT</span>
+          <span style={{ fontSize: 9, fontWeight: 600, color: "rgba(255,255,255,0.7)", letterSpacing: "-0.01em" }}>ARYA · AI SALES AGENT</span>
           <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4 }}>
             <span
               style={{
@@ -109,7 +109,7 @@ export default function HouseOfAgentsCard() {
 
         {/* Calling line */}
         <div style={{ marginBottom: 8 }}>
-          <p style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 3, textTransform: "uppercase", letterSpacing: "0.1em" }}>
+          <p style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 3, textTransform: "uppercase", letterSpacing: "-0.01em" }}>
             Now calling
           </p>
           <p style={{
@@ -157,7 +157,7 @@ export default function HouseOfAgentsCard() {
             }}
           >
             <p style={{ fontSize: 10, fontWeight: 700, color: BRAND, marginBottom: 1 }}>{s.v}</p>
-            <p style={{ fontSize: 7, color: "rgba(255,255,255,0.28)", letterSpacing: "0.04em" }}>{s.l}</p>
+            <p style={{ fontSize: 7, color: "rgba(255,255,255,0.28)", letterSpacing: "-0.01em" }}>{s.l}</p>
           </div>
         ))}
       </div>

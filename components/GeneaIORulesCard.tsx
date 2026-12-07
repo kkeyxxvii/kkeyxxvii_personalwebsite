@@ -7,7 +7,7 @@
  * Automations management table: one live row + skeleton shimmer rows.
  *
  * Colors (user-specified):
- *   Primary:    #181617
+ *   Primary:    #17191B
  *   Background: rgba(24, 22, 23, 0.05)
  */
 export default function GeneaIORulesCard() {
@@ -244,11 +244,11 @@ export default function GeneaIORulesCard() {
           font-size: 8px; font-weight: 500;
           color: rgba(24,22,23,0.35);
         }
-        .asc-tab-on { color: #181617; }
+        .asc-tab-on { color: #17191B; }
         .asc-tab-on::after {
           content: '';
           position: absolute; left: 0; right: 0; bottom: -1px;
-          height: 1.5px; background: #181617;
+          height: 1.5px; background: #17191B;
           border-radius: 2px 2px 0 0;
         }
 
@@ -295,7 +295,7 @@ export default function GeneaIORulesCard() {
           color: rgba(24,22,23,0.45); background: #fff;
         }
         .asc-btn-primary {
-          background: #181617; border: 1px solid #181617;
+          background: #17191B; border: 1px solid #17191B;
           color: rgba(255,255,255,0.92);
           box-shadow: 0 1px 0 rgba(0,0,0,0.04);
           padding-right: 3px;
@@ -360,7 +360,7 @@ export default function GeneaIORulesCard() {
         }
         .asc-row-live::before {
           content: ''; position: absolute; left: 0; top: 0; bottom: 0;
-          width: 2px; background: #181617; border-radius: 0 1px 1px 0;
+          width: 2px; background: #17191B; border-radius: 0 1px 1px 0;
         }
 
         /* Skeleton row */
@@ -371,7 +371,7 @@ export default function GeneaIORulesCard() {
           display: flex; align-items: center; gap: 5px; min-width: 0;
         }
         .asc-name-link {
-          font-size: 7.5px; font-weight: 600; color: #181617;
+          font-size: 7.5px; font-weight: 600; color: #17191B;
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
         }
         .asc-tag {
@@ -393,11 +393,11 @@ export default function GeneaIORulesCard() {
           background: rgba(24,22,23,0.06); color: rgba(24,22,23,0.42);
         }
         .asc-exec-on {
-          background: rgba(24,22,23,0.09); color: #181617;
+          background: rgba(24,22,23,0.09); color: #17191B;
         }
         .asc-exec-dot {
           width: 4px; height: 4px; border-radius: 50%;
-          background: #181617; flex-shrink: 0;
+          background: #17191B; flex-shrink: 0;
           box-shadow: 0 0 0 2.5px rgba(24,22,23,0.12);
           animation: asc-dot-pulse 1.6s ease-in-out infinite;
         }
@@ -426,7 +426,7 @@ export default function GeneaIORulesCard() {
           width: 8px; height: 8px; border-radius: 50%;
           background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.16);
         }
-        .asc-toggle-on { background: #181617; }
+        .asc-toggle-on { background: #17191B; }
         .asc-toggle-on::after { left: 10.5px; }
 
         /* ═══ Skeleton shimmer ════════════════════════════════ */

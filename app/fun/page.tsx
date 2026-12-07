@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FunGrid from "@/components/editorial/FunGrid";
+import { PageHeader } from "@/components/system";
 
 export const metadata: Metadata = {
   title: "Fun — Kartikey Panchal",
@@ -11,13 +12,12 @@ export const metadata: Metadata = {
 export default function FunPage() {
   return (
     <div className="page-q">
-      <header className="page-q__head">
-        <h1 className="page-q__h">Things I make for the joy of it.</h1>
-        <p className="page-q__p">
-          Small experiments in type, glass, code and motion. Touch them; most of them react.
-          The bigger pieces live in the <Link href="/playground" className="q-link">lab</Link>.
-        </p>
-      </header>
+      <PageHeader
+        meta={["Fun", "Experiments"]}
+        title={<>Things I make <span className="heat-text">for the joy of it.</span></>}
+        lede={<>Small experiments in type, glass, code and motion. Touch them; most of them react.
+          The bigger pieces live in the <Link href="/playground" className="ds-link">lab</Link>.</>}
+      />
       <FunGrid filters />
     </div>
   );

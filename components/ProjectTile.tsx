@@ -45,7 +45,7 @@ function NdaBadge() {
         color="rgba(255,255,255,0.65)"
         aria-hidden="true"
       />
-      <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.65)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+      <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.65)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
         NDA
       </span>
     </div>

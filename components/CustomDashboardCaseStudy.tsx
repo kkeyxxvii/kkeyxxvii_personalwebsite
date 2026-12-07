@@ -22,7 +22,7 @@ const NAV_SECTIONS = [
 const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
 const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
 const BORDER     = "rgba(var(--cs-ink-rgb),0.1)";
-const SERIF      = "Georgia,'Times New Roman',serif";
+const SERIF      = "var(--font-display)";
 const MONO       = "var(--font-geist-mono),monospace";
 
 /* ─── Sidebar ──────────────────────────────────────── */
@@ -32,7 +32,7 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
+          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
@@ -115,7 +115,7 @@ function SectionLabel({ children }: { children: string }) {
     <div className="flex items-center gap-4 mb-5">
       <span
         className="uppercase shrink-0"
-        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.1em" }}
+        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}
       >
         {children}
       </span>
@@ -182,7 +182,7 @@ function GeneaDashSidebar() {
   return (
     <div className="shrink-0 flex flex-col" style={{ width: 130, background: "#fff", ["--cs-ink-rgb" as string]: "50,64,79", borderRight: "1px solid #e8eaed" }}>
       <div className="px-3 py-2.5 flex items-center gap-1.5" style={{ borderBottom: "1px solid #f0f0f0" }}>
-        <span style={{ fontSize: 9, fontWeight: 600, color: "#1a1a2e" }}>Global Overview</span>
+        <span style={{ fontSize: 9, fontWeight: 600, color: "#17191B" }}>Global Overview</span>
         <span style={{ fontSize: 8, color: "#9ca3af" }}>▾</span>
       </div>
       <div className="flex flex-col py-1">
@@ -341,7 +341,7 @@ export default function CustomDashboardCaseStudy() {
                 backgroundSize: "48px 48px",
               }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center gap-5">
-                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.25)", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.25)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
                   Genea Security × AntD 5.10
                 </p>
                 <p style={{ fontFamily: SERIF, fontSize: "clamp(1.4rem,2.5vw,2rem)", color: "rgba(255,255,255,0.88)", fontWeight: 400 }}>
@@ -385,7 +385,7 @@ export default function CustomDashboardCaseStudy() {
                 { label: "Output",   value: "18 widget types · 4 dashboard templates" },
               ].map((m) => (
                 <div key={m.label}>
-                  <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.07em" }}>{m.label}</p>
+                  <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}>{m.label}</p>
                   <p style={{ fontSize: 14, color: BODY_COLOR }}>{m.value}</p>
                 </div>
               ))}
@@ -437,7 +437,7 @@ export default function CustomDashboardCaseStudy() {
 
             <FadeUp delay={0.1}>
               <div className="rounded-xl p-8" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
-                <p className="uppercase mb-6" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>The Incident Response Chain — Before</p>
+                <p className="uppercase mb-6" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}>The Incident Response Chain — Before</p>
                 <div className="flex flex-col gap-0">
                   {[
                     { step: "Alarm fires on Floor 6 – Server Room",         note: ""                  },
@@ -531,7 +531,7 @@ export default function CustomDashboardCaseStudy() {
 
             <FadeUp delay={0.08}>
               <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
-                <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>Research at a glance</p>
+                <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}>Research at a glance</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                   {[
                     { raw: "8",    label: "Enterprise customers\ninterviewed" },
@@ -576,7 +576,7 @@ export default function CustomDashboardCaseStudy() {
               <div className="rounded-xl overflow-hidden mb-10" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[160px_1fr_140px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Customer","Request","Priority"].map(h => (
-                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
+                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{h}</p>
                   ))}
                 </div>
                 {[
@@ -606,7 +606,7 @@ export default function CustomDashboardCaseStudy() {
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[180px_1fr_110px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Platform","Key Pattern","Verdict"].map(h => (
-                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
+                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{h}</p>
                   ))}
                 </div>
                 {[
@@ -769,7 +769,7 @@ export default function CustomDashboardCaseStudy() {
                   <div className="p-6" style={{ borderRight: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}>
                     <div className="flex items-center gap-2 mb-5">
                       <span className="w-2 h-2 rounded-full" style={{ background: "#dc2626" }} />
-                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>Before</p>
+                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>Before</p>
                     </div>
                     {[
                       { code: "D01", title: "Fixed, non-configurable",  body: "Six hardcoded widgets in a predetermined layout. No reordering, no removal, no addition. Every user saw the same dashboard regardless of role or use case." },
@@ -788,7 +788,7 @@ export default function CustomDashboardCaseStudy() {
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-5">
                       <span className="w-2 h-2 rounded-full" style={{ background: "#16a34a" }} />
-                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>After</p>
+                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>After</p>
                     </div>
                     {[
                       { title: "Drag-and-drop widget grid", body: "Widgets dragged from the Add Widget side drawer directly onto the dashboard grid. 'Customize' mode gates drag interactions to prevent accidental moves (reduced misclicks from 34% to 3%). Up to 5 named dashboards per user." },
@@ -818,7 +818,7 @@ export default function CustomDashboardCaseStudy() {
                   <div className="p-6" style={{ borderRight: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}>
                     <div className="flex items-center gap-2 mb-5">
                       <span className="w-2 h-2 rounded-full" style={{ background: "#dc2626" }} />
-                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>Before</p>
+                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>Before</p>
                     </div>
                     {[
                       { code: "D06", title: "Dropdown list, no search",     body: "Widget names in a plain dropdown with no category grouping, no icons, no description. Users had to already know the widget name. 6/10 users added the wrong widget type in usability sessions." },
@@ -837,7 +837,7 @@ export default function CustomDashboardCaseStudy() {
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-5">
                       <span className="w-2 h-2 rounded-full" style={{ background: "#16a34a" }} />
-                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>After</p>
+                      <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>After</p>
                     </div>
                     {[
                       { title: "Side drawer with search + category sections", body: "\"Add Widget\" drawer slides from the right with a search bar ('Search by widget or category') and labelled sections for all 6 categories. All widgets visible without clicking a filter — category headers do the grouping." },
@@ -952,11 +952,11 @@ export default function CustomDashboardCaseStudy() {
                     <div className="grid md:grid-cols-[1fr_160px_160px] gap-4 mb-3 items-start">
                       <p style={{ fontSize: 15, fontWeight: 500, color: BODY_COLOR, lineHeight: 1.35 }}>{t.decision}</p>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "0.06em" }}>Chose</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "-0.01em" }}>Chose</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.chose}</p>
                       </div>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "0.06em" }}>Traded off</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "-0.01em" }}>Traded off</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.traded}</p>
                       </div>
                     </div>

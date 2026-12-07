@@ -22,7 +22,7 @@ const NAV_SECTIONS = [
 const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
 const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
 const BORDER     = "rgba(var(--cs-ink-rgb),0.1)";
-const SERIF      = "Georgia,'Times New Roman',serif";
+const SERIF      = "var(--font-display)";
 const MONO       = "var(--font-geist-mono),monospace";
 const BRAND      = "#2D3BFF";
 
@@ -33,7 +33,7 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
+          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
@@ -116,7 +116,7 @@ function SectionLabel({ children }: { children: string }) {
     <div className="flex items-center gap-4 mb-5">
       <span
         className="uppercase shrink-0"
-        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.1em" }}
+        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}
       >
         {children}
       </span>
@@ -159,7 +159,7 @@ function PhoneFrame({ children, dark = false }: { children: React.ReactNode; dar
       style={{
         width: 260,
         borderRadius: 36,
-        border: "6px solid #1a1a2e",
+        border: "6px solid #17191B",
         boxShadow: "0 20px 64px rgba(0,0,0,0.22)",
         background: bg,
       }}
@@ -173,25 +173,25 @@ function PhoneFrame({ children, dark = false }: { children: React.ReactNode; dar
         className="flex items-center justify-between px-4 pt-2.5 pb-1 shrink-0"
         style={{ background: dark ? "#111" : "white" }}
       >
-        <span style={{ fontSize: 10.5, fontWeight: 700, color: dark ? "white" : "#1a1a2e" }}>8:27</span>
+        <span style={{ fontSize: 10.5, fontWeight: 700, color: dark ? "white" : "#17191B" }}>8:27</span>
         <div className="flex items-center gap-1">
           {/* Signal bars */}
-          <svg width="11" height="8" viewBox="0 0 22 16" fill={dark ? "white" : "#1a1a2e"}>
+          <svg width="11" height="8" viewBox="0 0 22 16" fill={dark ? "white" : "#17191B"}>
             <rect x="0" y="8"  width="4" height="8"  rx="1"/>
             <rect x="6" y="5"  width="4" height="11" rx="1"/>
             <rect x="12" y="2" width="4" height="14" rx="1"/>
             <rect x="18" y="0" width="4" height="16" rx="1"/>
           </svg>
           {/* Wifi */}
-          <svg width="12" height="9" viewBox="0 0 24 18" fill="none" stroke={dark ? "white" : "#1a1a2e"} strokeWidth="2.2" strokeLinecap="round">
-            <path d="M1 5C7 -1 17 -1 23 5"/><path d="M5 9c4-4 10-4 14 0"/><path d="M9 13c2-2 6-2 8 0"/><circle cx="13" cy="17" r="1" fill={dark ? "white" : "#1a1a2e"} stroke="none"/>
+          <svg width="12" height="9" viewBox="0 0 24 18" fill="none" stroke={dark ? "white" : "#17191B"} strokeWidth="2.2" strokeLinecap="round">
+            <path d="M1 5C7 -1 17 -1 23 5"/><path d="M5 9c4-4 10-4 14 0"/><path d="M9 13c2-2 6-2 8 0"/><circle cx="13" cy="17" r="1" fill={dark ? "white" : "#17191B"} stroke="none"/>
           </svg>
           {/* Battery */}
           <div style={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <div style={{ width: 18, height: 9, border: `1.5px solid ${dark ? "white" : "#1a1a2e"}`, borderRadius: 2.5, padding: 1.5 }}>
-              <div style={{ width: "97%", height: "100%", background: dark ? "white" : "#1a1a2e", borderRadius: 1 }} />
+            <div style={{ width: 18, height: 9, border: `1.5px solid ${dark ? "white" : "#17191B"}`, borderRadius: 2.5, padding: 1.5 }}>
+              <div style={{ width: "97%", height: "100%", background: dark ? "white" : "#17191B", borderRadius: 1 }} />
             </div>
-            <div style={{ width: 2, height: 4, background: dark ? "white" : "#1a1a2e", borderRadius: 1 }} />
+            <div style={{ width: 2, height: 4, background: dark ? "white" : "#17191B", borderRadius: 1 }} />
           </div>
         </div>
       </div>
@@ -323,7 +323,7 @@ const SCREENS = [
           </div>
           {/* Hero text */}
           <div className="px-5 pb-1 text-center">
-            <p style={{ fontSize: 20, fontWeight: 800, color: "#1a1a2e", lineHeight: 1.15, marginBottom: 6 }}>Shop to win.<br />Play for good.</p>
+            <p style={{ fontSize: 20, fontWeight: 800, color: "#17191B", lineHeight: 1.15, marginBottom: 6 }}>Shop to win.<br />Play for good.</p>
             <p style={{ fontSize: 10, color: "#6b7280", lineHeight: 1.5, marginBottom: 16 }}>The world's most playful and charitable buying and selling experience.</p>
             <div className="w-full py-3 rounded-2xl flex items-center justify-center" style={{ background: BRAND }}>
               <span style={{ fontSize: 12, fontWeight: 700, color: "white" }}>Let's play</span>
@@ -345,7 +345,7 @@ const SCREENS = [
         <div className="flex flex-col" style={{ background: "white" }}>
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-2 shrink-0">
-            <span style={{ fontSize: 17, fontWeight: 700, color: "#1a1a2e" }}>Plays</span>
+            <span style={{ fontSize: 17, fontWeight: 700, color: "#17191B" }}>Plays</span>
             <div className="w-7 h-7 rounded-full overflow-hidden" style={{ background: "linear-gradient(135deg,#a78bfa,#7c3aed)", border: "2px solid #e8e8e8" }}>
               <div style={{ width: "100%", height: "100%", background: "linear-gradient(135deg,#c4b5fd,#8b5cf6)" }} />
             </div>
@@ -367,7 +367,7 @@ const SCREENS = [
           </div>
           {/* Play Hosts */}
           <div className="px-4 mb-3">
-            <p style={{ fontSize: 11, fontWeight: 700, color: "#1a1a2e", marginBottom: 8 }}>Play Hosts</p>
+            <p style={{ fontSize: 11, fontWeight: 700, color: "#17191B", marginBottom: 8 }}>Play Hosts</p>
             <div className="flex gap-3 overflow-hidden">
               {[
                 { name: "Kicks818",    cat: "Sneakers",  bg: "linear-gradient(135deg,#a78bfa,#7c3aed)" },
@@ -377,7 +377,7 @@ const SCREENS = [
               ].map((h) => (
                 <div key={h.name} className="flex flex-col items-center shrink-0" style={{ width: 48 }}>
                   <div className="w-10 h-10 rounded-full mb-1" style={{ background: h.bg }} />
-                  <span style={{ fontSize: 6.5, color: "#1a1a2e", textAlign: "center", fontWeight: 500 }}>{h.name}</span>
+                  <span style={{ fontSize: 6.5, color: "#17191B", textAlign: "center", fontWeight: 500 }}>{h.name}</span>
                   <span style={{ fontSize: 6, color: "#9ca3af", textAlign: "center" }}>{h.cat}</span>
                 </div>
               ))}
@@ -385,7 +385,7 @@ const SCREENS = [
           </div>
           {/* Categories */}
           <div className="px-4 mb-3">
-            <p style={{ fontSize: 11, fontWeight: 700, color: "#1a1a2e", marginBottom: 8 }}>Categories</p>
+            <p style={{ fontSize: 11, fontWeight: 700, color: "#17191B", marginBottom: 8 }}>Categories</p>
             <div className="flex gap-2 overflow-hidden">
               {[
                 { name: "Jewellery",     bg: "#f3f4f6", emoji: "💍" },
@@ -397,7 +397,7 @@ const SCREENS = [
                   <div className="w-12 h-12 rounded-lg mb-1 flex items-center justify-center" style={{ background: c.bg, border: "1px solid rgba(0,0,0,0.06)" }}>
                     <span style={{ fontSize: 18 }}>{c.emoji}</span>
                   </div>
-                  <span style={{ fontSize: 6.5, color: "#1a1a2e", textAlign: "center" }}>{c.name}</span>
+                  <span style={{ fontSize: 6.5, color: "#17191B", textAlign: "center" }}>{c.name}</span>
                 </div>
               ))}
             </div>
@@ -444,7 +444,7 @@ const SCREENS = [
         <div className="flex flex-col" style={{ background: "white" }}>
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-2 shrink-0">
-            <span style={{ fontSize: 17, fontWeight: 700, color: "#1a1a2e" }}>Plays</span>
+            <span style={{ fontSize: 17, fontWeight: 700, color: "#17191B" }}>Plays</span>
             <div className="w-7 h-7 rounded-full" style={{ background: "linear-gradient(135deg,#a78bfa,#7c3aed)", border: "2px solid #e8e8e8" }} />
           </div>
           {/* Search */}
@@ -464,7 +464,7 @@ const SCREENS = [
           </div>
           {/* Play Hosts with All filter */}
           <div className="px-4 mb-3">
-            <p style={{ fontSize: 11, fontWeight: 700, color: "#1a1a2e", marginBottom: 8 }}>Play Hosts</p>
+            <p style={{ fontSize: 11, fontWeight: 700, color: "#17191B", marginBottom: 8 }}>Play Hosts</p>
             <div className="flex gap-3 overflow-hidden">
               {/* All chip */}
               <div className="flex flex-col items-center shrink-0" style={{ width: 44 }}>
@@ -476,7 +476,7 @@ const SCREENS = [
                     <path d="M24 20L36 20" stroke="#4285F4" strokeWidth="4" strokeLinecap="round"/>
                   </svg>
                 </div>
-                <span style={{ fontSize: 6.5, color: "#1a1a2e", fontWeight: 600 }}>All</span>
+                <span style={{ fontSize: 6.5, color: "#17191B", fontWeight: 600 }}>All</span>
               </div>
               {[
                 { name: "Kicks818",    bg: "linear-gradient(135deg,#a78bfa,#7c3aed)" },
@@ -485,7 +485,7 @@ const SCREENS = [
               ].map((h) => (
                 <div key={h.name} className="flex flex-col items-center shrink-0" style={{ width: 44 }}>
                   <div className="w-9 h-9 rounded-full mb-1" style={{ background: h.bg }} />
-                  <span style={{ fontSize: 6.5, color: "#1a1a2e", textAlign: "center" }}>{h.name}</span>
+                  <span style={{ fontSize: 6.5, color: "#17191B", textAlign: "center" }}>{h.name}</span>
                 </div>
               ))}
             </div>
@@ -493,8 +493,8 @@ const SCREENS = [
           {/* Active Plays */}
           <div className="px-4 flex-1">
             <div className="flex items-center gap-1 mb-3">
-              <p style={{ fontSize: 11, fontWeight: 700, color: "#1a1a2e" }}>Active Plays</p>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
+              <p style={{ fontSize: 11, fontWeight: 700, color: "#17191B" }}>Active Plays</p>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#17191B" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
             </div>
             <div className="grid gap-3" style={{ gridTemplateColumns: "1fr 1fr" }}>
               <PlayCard host="Alexa"  title="Alice + Olivia Dress" fee={10} remaining="8/10" total={80} payIcon="visa" />
@@ -545,7 +545,7 @@ const SCREENS = [
           {/* Payment Details */}
           <div className="mx-3 my-2 p-3 rounded-xl" style={{ background: "white" }}>
             <div className="flex items-center justify-between mb-2.5">
-              <span style={{ fontSize: 9.5, fontWeight: 700, color: "#1a1a2e" }}>Payment Details</span>
+              <span style={{ fontSize: 9.5, fontWeight: 700, color: "#17191B" }}>Payment Details</span>
               <span style={{ fontSize: 8, color: BRAND, fontWeight: 600 }}>See all</span>
             </div>
             {[
@@ -559,7 +559,7 @@ const SCREENS = [
                   <span style={{ fontSize: 10 }}>{row.icon}</span>
                   <span style={{ fontSize: 8.5, color: "#6b7280" }}>{row.label}</span>
                 </div>
-                <span style={{ fontSize: 8.5, fontWeight: 600, color: "#1a1a2e" }}>{row.val}</span>
+                <span style={{ fontSize: 8.5, fontWeight: 600, color: "#17191B" }}>{row.val}</span>
               </div>
             ))}
           </div>
@@ -567,7 +567,7 @@ const SCREENS = [
           <div className="mx-3 mb-2 p-2.5 rounded-xl flex items-center gap-2" style={{ background: "white" }}>
             <div className="w-7 h-7 rounded-full shrink-0" style={{ background: "linear-gradient(135deg,#c4b5fd,#8b5cf6)" }} />
             <div className="flex-1 min-w-0">
-              <p style={{ fontSize: 8.5, fontWeight: 700, color: "#1a1a2e" }}>Alexa Williams <span style={{ fontWeight: 400, color: "#9ca3af" }}>(13 Followers)</span></p>
+              <p style={{ fontSize: 8.5, fontWeight: 700, color: "#17191B" }}>Alexa Williams <span style={{ fontWeight: 400, color: "#9ca3af" }}>(13 Followers)</span></p>
               <p style={{ fontSize: 7.5, color: "#9ca3af" }}>Play Host</p>
             </div>
             <div className="px-3 py-1.5 rounded-xl shrink-0" style={{ background: BRAND }}>
@@ -605,16 +605,16 @@ const SCREENS = [
           {/* Avatar + info */}
           <div className="flex flex-col items-center -mt-5 px-4">
             <div className="w-11 h-11 rounded-full mb-1.5 shrink-0" style={{ background: "linear-gradient(135deg,#c4b5fd,#8b5cf6)", border: "2.5px solid white" }} />
-            <p style={{ fontSize: 12, fontWeight: 700, color: "#1a1a2e", marginBottom: 2 }}>Alexa Williams</p>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "#17191B", marginBottom: 2 }}>Alexa Williams</p>
             <p style={{ fontSize: 8, color: "#6b7280", textAlign: "center", lineHeight: 1.5, maxWidth: 180, marginBottom: 8 }}>I&apos;m a musician. I collect vinyl records and other old school music items.</p>
             {/* Stats */}
             <div className="flex w-full justify-center divide-x mb-3" style={{ borderTop: "1px solid #f0f0f0", borderBottom: "1px solid #f0f0f0", padding: "6px 0" }}>
               <div className="flex-1 text-center">
-                <p style={{ fontSize: 13, fontWeight: 700, color: "#1a1a2e" }}>13</p>
+                <p style={{ fontSize: 13, fontWeight: 700, color: "#17191B" }}>13</p>
                 <p style={{ fontSize: 7.5, color: "#9ca3af" }}>Followers</p>
               </div>
               <div className="flex-1 text-center">
-                <p style={{ fontSize: 13, fontWeight: 700, color: "#1a1a2e" }}>100</p>
+                <p style={{ fontSize: 13, fontWeight: 700, color: "#17191B" }}>100</p>
                 <p style={{ fontSize: 7.5, color: "#9ca3af" }}>Following</p>
               </div>
             </div>
@@ -624,15 +624,15 @@ const SCREENS = [
                 <span style={{ fontSize: 10, fontWeight: 700, color: "white" }}>Follow</span>
               </div>
               <div className="flex-1 py-2 rounded-xl flex items-center justify-center" style={{ border: "1.5px solid #e0e0e0" }}>
-                <span style={{ fontSize: 10, fontWeight: 600, color: "#1a1a2e" }}>Message</span>
+                <span style={{ fontSize: 10, fontWeight: 600, color: "#17191B" }}>Message</span>
               </div>
             </div>
           </div>
           {/* Active Plays */}
           <div className="px-4 flex-1 overflow-hidden">
             <div className="flex items-center gap-1 mb-2">
-              <p style={{ fontSize: 10, fontWeight: 700, color: "#1a1a2e" }}>Active Plays</p>
-              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
+              <p style={{ fontSize: 10, fontWeight: 700, color: "#17191B" }}>Active Plays</p>
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#17191B" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
             </div>
             <div className="grid gap-2" style={{ gridTemplateColumns: "1fr 1fr" }}>
               <PlayCard host="Alexa" title="The April Skateboar..." fee={10} remaining="8/10" total={80} payIcon="visa" />
@@ -656,8 +656,8 @@ const SCREENS = [
         <div className="flex flex-col" style={{ background: "white" }}>
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-2 shrink-0" style={{ borderBottom: "1px solid #f0f0f0" }}>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" strokeWidth="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-            <span style={{ fontSize: 12, fontWeight: 700, color: "#1a1a2e" }}>Create Play</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#17191B" strokeWidth="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            <span style={{ fontSize: 12, fontWeight: 700, color: "#17191B" }}>Create Play</span>
             <div className="w-4 h-4" />
           </div>
           {/* Progress bar */}
@@ -680,7 +680,7 @@ const SCREENS = [
             <div>
               <p style={{ fontSize: 8, fontWeight: 600, color: "#374151", marginBottom: 4 }}>Title</p>
               <div className="px-2.5 py-1.5 rounded-lg" style={{ border: "1px solid #d1d5db" }}>
-                <span style={{ fontSize: 8.5, color: "#1a1a2e" }}>The April Skateboards x Nike SB Dunk</span>
+                <span style={{ fontSize: 8.5, color: "#17191B" }}>The April Skateboards x Nike SB Dunk</span>
               </div>
             </div>
             <div>
@@ -694,13 +694,13 @@ const SCREENS = [
                 <p style={{ fontSize: 8, fontWeight: 600, color: "#374151", marginBottom: 4 }}>Entry Fee</p>
                 <div className="px-2.5 py-1.5 rounded-lg flex items-center gap-1" style={{ border: "1px solid #d1d5db" }}>
                   <span style={{ fontSize: 8, color: "#9ca3af" }}>$</span>
-                  <span style={{ fontSize: 8.5, color: "#1a1a2e", fontWeight: 600 }}>10</span>
+                  <span style={{ fontSize: 8.5, color: "#17191B", fontWeight: 600 }}>10</span>
                 </div>
               </div>
               <div>
                 <p style={{ fontSize: 8, fontWeight: 600, color: "#374151", marginBottom: 4 }}>Limit Entries</p>
                 <div className="px-2.5 py-1.5 rounded-lg flex items-center gap-1" style={{ border: "1px solid #d1d5db" }}>
-                  <span style={{ fontSize: 8.5, color: "#1a1a2e", fontWeight: 600 }}>10</span>
+                  <span style={{ fontSize: 8.5, color: "#17191B", fontWeight: 600 }}>10</span>
                 </div>
               </div>
             </div>
@@ -782,7 +782,7 @@ export default function GamifiedRafflesCaseStudy() {
                 backgroundSize: "48px 48px",
               }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center gap-5">
-                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.5)", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.5)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
                   Playfora · iOS · Android · Web
                 </p>
                 <p style={{ fontFamily: SERIF, fontSize: "clamp(1.4rem,2.5vw,2rem)", color: "rgba(255,255,255,0.95)", fontWeight: 400 }}>
@@ -983,7 +983,7 @@ export default function GamifiedRafflesCaseStudy() {
 
             <FadeUp delay={0.08}>
               <div className="rounded-xl p-10 mb-10" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", border: `1px solid ${BORDER}` }}>
-                <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.08em" }}>Research at a glance</p>
+                <p className="uppercase mb-8" style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}>Research at a glance</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                   {[
                     { raw: "12",   label: "Collectors\ninterviewed" },
@@ -1028,7 +1028,7 @@ export default function GamifiedRafflesCaseStudy() {
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["User Type","Finding","Priority"].map(h => (
-                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
+                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{h}</p>
                   ))}
                 </div>
                 {[
@@ -1188,7 +1188,7 @@ export default function GamifiedRafflesCaseStudy() {
               <div className="rounded-xl overflow-hidden mb-8" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="grid md:grid-cols-[1fr_1fr_1fr] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Dimension","Before — Traditional Marketplace","After — Playfora"].map(h => (
-                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</p>
+                    <p key={h} style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{h}</p>
                   ))}
                 </div>
                 {[
@@ -1304,11 +1304,11 @@ export default function GamifiedRafflesCaseStudy() {
                     <div className="grid md:grid-cols-[1fr_160px_160px] gap-4 mb-3 items-start">
                       <p style={{ fontSize: 15, fontWeight: 500, color: BODY_COLOR, lineHeight: 1.35 }}>{t.decision}</p>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "0.06em" }}>Chose</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-green)", letterSpacing: "-0.01em" }}>Chose</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.chose}</p>
                       </div>
                       <div>
-                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "0.06em" }}>Traded off</p>
+                        <p className="uppercase mb-1" style={{ fontFamily: MONO, fontSize: 12, color: "var(--cs-red)", letterSpacing: "-0.01em" }}>Traded off</p>
                         <p style={{ fontSize: 12, color: BODY_COLOR }}>{t.traded}</p>
                       </div>
                     </div>

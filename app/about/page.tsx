@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { EXPERIENCE, EDUCATION, EMAIL, LINKEDIN } from "@/lib/site";
+import { EXPERIENCE, EDUCATION, EMAIL, LINKEDIN, PRINCIPLES, TOOLS } from "@/lib/site";
+import { PageHeader, SectionHeader, Tag } from "@/components/system";
 
 export const metadata: Metadata = {
   title: "About | Kartikey Panchal",
@@ -9,17 +10,25 @@ export const metadata: Metadata = {
   description: "Senior Product Designer, 9+ years in enterprise SaaS. Currently at Genea. Based in Ahmedabad, India.",
 };
 
-/* About — a few short paragraphs in his voice, then the timeline. */
+/* Résumé highlights, quoted from the résumé data (no new claims). */
+const HIGHLIGHTS = EXPERIENCE[0].points.slice(0, 4);
+const FOCUS = ["Enterprise SaaS", "Access control", "Design systems", "AI-assisted design", "Prototyping", "Usability research"];
+
+/* About — the shared page header, a few paragraphs in his voice, the
+   timeline, then philosophy, skills and selected highlights. */
 export default function AboutPage() {
   return (
     <div className="page-q about-q">
+      <PageHeader
+        meta={["About", "Senior Product Designer"]}
+        title={<>Kartikey Panchal. <span className="heat-text">Systems first, screens second.</span></>}
+      />
       <div className="about-q__id">
         <div className="about-q__photo"><Image src="/about/about1.png" alt="Kartikey Panchal" width={72} height={72} /></div>
         <p>Kartikey Panchal<span>Senior Product Designer · KKEYXXVII®</span></p>
       </div>
 
       <div className="about-q__copy">
-        <h1 className="sr-only">About Kartikey Panchal</h1>
         <p>
           I&apos;m a product designer who makes complex things feel simple. For 9+ years I&apos;ve worked on
           enterprise SaaS, most recently cloud access control at Genea: the doors, credentials, schedules and
@@ -42,6 +51,7 @@ export default function AboutPage() {
         </p>
       </div>
 
+      <SectionHeader kicker="Experience" title="Timeline" />
       <ol className="tl" aria-label="Experience">
         {EXPERIENCE.map((r, i) => (
           <li key={r.company + r.years}>
@@ -55,7 +65,27 @@ export default function AboutPage() {
         </li>
       </ol>
 
-      <p className="about-q__more"><Link href="/resume" className="q-link">Full résumé ↗</Link></p>
+      <section className="ds-sect" aria-labelledby="ph-h">
+        <SectionHeader id="ph-h" kicker="Philosophy" title="How I work" />
+        <ol className="ds-principles">
+          {PRINCIPLES.map((p, i) => (
+            <li key={p}><span className="tnum">{String(i + 1).padStart(2, "0")}</span>{p}</li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="ds-sect" aria-labelledby="sk-h">
+        <SectionHeader id="sk-h" kicker="Skills" title="Focus and tools" />
+        <div className="ds-tags">{FOCUS.map((f) => <Tag key={f}>{f}</Tag>)}</div>
+        <div className="ds-tags" style={{ marginTop: 10 }}>{TOOLS.map((t) => <Tag key={t}>{t}</Tag>)}</div>
+      </section>
+
+      <section className="ds-sect" aria-labelledby="hi-h">
+        <SectionHeader id="hi-h" kicker="Highlights" title="Selected highlights at Genea" />
+        <ul className="ds-highlights">{HIGHLIGHTS.map((h) => <li key={h}>{h}</li>)}</ul>
+      </section>
+
+      <p className="about-q__more"><Link href="/resume" className="ds-link">Full résumé ↗</Link></p>
     </div>
   );
 }

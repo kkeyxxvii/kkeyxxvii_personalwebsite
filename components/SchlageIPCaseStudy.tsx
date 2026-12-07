@@ -17,7 +17,7 @@ const NAV_SECTIONS = [
 const BODY_COLOR = "rgb(var(--cs-ink-rgb))";
 const FADED      = "rgba(var(--cs-ink-rgb),var(--cs-faded))";
 const BORDER     = "rgba(var(--cs-ink-rgb),0.1)";
-const SERIF      = "Georgia,'Times New Roman',serif";
+const SERIF      = "var(--font-display)";
 const MONO       = "var(--font-geist-mono),monospace";
 const SCHLAGE_RED = "#C8102E";
 
@@ -28,7 +28,7 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "0.12em", color: "rgba(var(--cs-ink-rgb),0.35)",
+          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
@@ -93,7 +93,7 @@ function SectionLabel({ children }: { children: string }) {
     <div className="flex items-center gap-4 mb-5">
       <span
         className="uppercase shrink-0"
-        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "0.1em" }}
+        style={{ fontFamily: MONO, fontSize: 12, color: FADED, letterSpacing: "-0.01em" }}
       >
         {children}
       </span>
@@ -220,7 +220,7 @@ export default function SchlageIPCaseStudy() {
                   { label: "Type",     value: "Feature Design"        },
                 ].map((m) => (
                   <div key={m.label} style={{ borderTop: "2px solid var(--red)", paddingTop: 12 }}>
-                    <div style={{ fontSize: 12, color: FADED, marginBottom: 4, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "0.06em" }}>{m.label}</div>
+                    <div style={{ fontSize: 12, color: FADED, marginBottom: 4, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{m.label}</div>
                     <div style={{ fontSize: 14, color: BODY_COLOR, fontWeight: 500 }}>{m.value}</div>
                   </div>
                 ))}
@@ -256,7 +256,7 @@ export default function SchlageIPCaseStudy() {
                 className="rounded-lg p-6"
                 style={{ background: "rgba(200,16,46,0.04)", border: "1px solid rgba(200,16,46,0.12)" }}
               >
-                <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 12, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "0.06em", background: "var(--heat-text)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 12, fontFamily: MONO, textTransform: "uppercase", letterSpacing: "-0.01em", background: "var(--heat-text)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
                   The gap
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

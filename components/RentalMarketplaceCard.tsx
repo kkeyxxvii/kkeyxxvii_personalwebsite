@@ -10,7 +10,7 @@
 import { useEffect, useState } from "react";
 
 const BRAND  = "#0d1b4b";
-const ACCENT = "#e84c3d";
+const ACCENT = "#2271EA";
 
 const CLIENTS = ["Paytm Insider", "AtomX", "Zomato", "BlinkIt", "Zepto", "Adani Realty"];
 

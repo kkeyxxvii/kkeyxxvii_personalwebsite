@@ -181,7 +181,7 @@ export default function CaseStudyBreadcrumb({ title, minRead }: Props) {
         style={{
           fontFamily:    MONO,
           fontSize:      12,
-          letterSpacing: "0.08em",
+          letterSpacing: "-0.01em",
           textTransform: "uppercase",
           color:         "var(--ink-3)",
         }}

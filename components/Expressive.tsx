@@ -3,6 +3,7 @@
 /* Shared building blocks for the expressive layer (app/expressive.css).
    Native only: CSS animation, IntersectionObserver, rAF. */
 
+import { PageHeader, SectionHeader } from "@/components/system";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -64,71 +65,34 @@ export function Lines({ lines, start = 0 }: { lines: ReactNode[]; start?: number
 }
 
 /* ── Page hero ─────────────────────────────────────
-   Every top-level page opens the same way: an index label, an oversized
-   kinetic headline, an aside that breaks the grid, and the heat orb. */
+   Kept for existing pages; it now renders the design system's page
+   header so every page opens the same way. index/label become the meta
+   line; size and orb are accepted but no longer change the look. */
 export function PageHero({
-  index, label, lines, lede, aside, size = "xl", orb = "right", children, id,
+  index, label, lines, lede, aside, children, id,
 }: {
   index: string; label: string; lines: ReactNode[]; lede?: ReactNode; aside?: ReactNode;
   size?: "xxl" | "xl" | "l"; orb?: "right" | "left" | "center"; children?: ReactNode; id?: string;
 }) {
-  const orbPos: CSSProperties =
-    orb === "left" ? { left: "-18%", top: "-30%" } :
-    orb === "center" ? { left: "50%", top: "-40%", marginLeft: "-34vw" } :
-    { right: "-16%", top: "-34%" };
-
   return (
-    <header className="heat-stage grain px-5 md:px-8 pt-14 md:pt-24 pb-14 md:pb-20">
-      <div className="heat-orb" aria-hidden="true" style={orbPos} />
-      <div className="relative" style={{ zIndex: 1 }}>
-        <div className="flex items-center justify-between gap-4 mb-10 md:mb-14">
-          <p className="kicker flex items-center gap-3" style={{ margin: 0 }}>
-            <span className="chip" style={{ padding: "4px 10px" }}>{index}</span>
-            {label}
-          </p>
-          <span className="kicker hidden sm:inline" aria-hidden="true">Kartikey Panchal — ©{new Date().getFullYear()}</span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-end">
-          <h1
-            id={id}
-            className={`display ${aside ? "lg:col-span-9" : "lg:col-span-12"}`}
-            style={{ margin: 0, fontSize: `var(--display-${size})` }}
-          >
-            <Lines lines={lines} />
-          </h1>
-          {aside && <div className="lg:col-span-3 rise" style={{ "--rise-delay": "420ms" } as CSSProperties}>{aside}</div>}
-        </div>
-
-        {lede && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 mt-10 md:mt-14">
-            <div className="lg:col-start-6 lg:col-span-6 rise" style={{ "--rise-delay": "380ms" } as CSSProperties}>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: "clamp(17px, 1.6vw, 21px)", lineHeight: 1.5, color: "var(--ink-2)", maxWidth: "48ch" }}>
-                {lede}
-              </div>
-            </div>
-          </div>
-        )}
-        {children}
-      </div>
-    </header>
+    <>
+      <PageHeader
+        id={id}
+        meta={[index, ...label.split(" · ")]}
+        title={lines.map((l, i) => <span key={i}>{l}</span>)}
+        lede={lede}
+        aside={aside}
+      />
+      {children}
+    </>
   );
 }
 
-/* ── Section head: giant outlined number, title, action ── */
+/* ── Section head ── now the design system's section header ── */
 export function SectionHead({
-  num, title, kicker, action, id,
-}: { num: string; title: ReactNode; kicker?: string; action?: ReactNode; id?: string }) {
-  return (
-    <div className="sec-head" style={{ borderBottom: "1px solid var(--line)" }}>
-      <span className="sec-num outline-text" aria-hidden="true">{num}</span>
-      <div>
-        {kicker && <p className="kicker" style={{ margin: "0 0 10px" }}>{kicker}</p>}
-        <h2 id={id} className="display" style={{ margin: 0, fontSize: "var(--display-m)", lineHeight: 1, letterSpacing: "-0.035em" }}>{title}</h2>
-      </div>
-      {action ?? <span />}
-    </div>
-  );
+  title, kicker, action, id,
+}: { num?: string; title: ReactNode; kicker?: string; action?: ReactNode; id?: string }) {
+  return <SectionHeader title={title} kicker={kicker} action={action} id={id} />;
 }
 
 /* ── Marquee band ─────────────────────────────────── */

@@ -216,15 +216,25 @@ html[data-motion] .shell__status i { animation: q-blink 2.4s var(--e) infinite; 
 }
 [data-theme="light"] .shell__brand .k3d__side { background: linear-gradient(180deg, #8b949b, #4c555d 60%, #2c6d64) !important; }
 
-/* Hero K: the chrome monogram sits beside the sentence on wide screens,
-   and above it, smaller, on phones. */
+/* Hero mark: the chrome K with the illustrated portrait pinned to its
+   lower right like a badge. Beside the sentence on wide screens, above it
+   (smaller) on phones. */
 .hello { display: grid; grid-template-columns: minmax(0, 1fr); }
-.hello__k { width: clamp(140px, 38vw, 200px); margin: 0 0 20px -10px; }
+.hello__mark { position: relative; width: clamp(150px, 40vw, 210px); margin: 0 0 24px -10px; }
+.hello__k { width: 100%; }
+.hello__avatar {
+  position: absolute; right: -6%; bottom: -2%; z-index: 2;
+  width: clamp(36px, 18%, 52px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: #fff;
+  box-shadow: 0 0 0 2px rgb(var(--bg-rgb)), 0 0 0 3px var(--line), 0 6px 16px -8px rgba(8, 13, 23, 0.45);
+  transition: transform var(--t-hover) var(--e);
+}
+.hello__mark:hover .hello__avatar { transform: rotate(-6deg) scale(1.04); }
 @media (min-width: 1024px) {
   .hello { grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 340px); column-gap: clamp(24px, 3vw, 48px); align-items: center; }
-  .hello__k { grid-column: 2; grid-row: 1 / span 2; width: 100%; margin: 0; align-self: center; }
+  .hello__mark { grid-column: 2; grid-row: 1 / span 2; width: 100%; margin: 0; align-self: center; }
   .hello__h, .hello__facts { grid-column: 1; }
 }
+@media (prefers-reduced-motion: reduce) { .hello__avatar { transition: none; } }
 
 /* Header on phones: keep the name on one line beside KKEY.AI + theme. */
 .shell__brand { white-space: nowrap; }
@@ -249,3 +259,14 @@ html[data-motion] .shell__status i { animation: q-blink 2.4s var(--e) infinite; 
 .theme-toggle[data-mode="dark"] .theme-toggle__moon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
 @media (prefers-reduced-motion: reduce) { .theme-toggle svg { transition: none; } }
 @media (max-width: 1023px) { .shell__nav ul { gap: 16px; } }
+@media (max-width: 1023px) { .hello__avatar { right: -16%; bottom: -4%; } }
+
+/* Label cursor ("Explore ↗"): dark glass pill in the site's palette. The
+   in-tile chip is redundant while the custom cursor is showing. */
+.cursor-pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px;
+  border-radius: 999px; white-space: nowrap; pointer-events: none;
+  font: 500 11.5px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: #f5f6f3;
+}
+.cursor-pill span { color: var(--aqua); font-size: 13px; letter-spacing: 0; }
+.custom-cursor-active .wk__peek { display: none; }

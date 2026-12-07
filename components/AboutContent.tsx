@@ -177,7 +177,7 @@ export default function AboutContent() {
             <li key={label} className={`tile spot tile--lift p-8 flex flex-col gap-12 ${i === 2 ? "tile--heat" : ""}`} style={{ minHeight: 230 }}>
               <div className="flex items-start justify-between">
                 <span className="icon-disc"><HugeiconsIcon icon={CAP_ICONS[i]} size={22} strokeWidth={1.8} aria-hidden="true" /></span>
-                <span className="tnum" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em", opacity: 0.7 }}>{String(i + 1).padStart(2, "0")}</span>
+                <span className="tnum" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "-0.01em", opacity: 0.7 }}>{String(i + 1).padStart(2, "0")}</span>
               </div>
               <div>
                 <h3 style={{ margin: 0, fontFamily: DISPLAY, fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1 }}>{label}</h3>
@@ -198,7 +198,7 @@ export default function AboutContent() {
               <Reveal as="ol" targets="children" style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 {list.map((item, i) => (
                   <li key={item} className="principle flex items-baseline gap-5 py-5" style={{ borderTop: "1px solid var(--line)" }}>
-                    <span className="tnum principle__n" style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.12em" }}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className="tnum principle__n" style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "-0.01em" }}>{String(i + 1).padStart(2, "0")}</span>
                     <span style={{ fontFamily: DISPLAY, fontSize: "clamp(19px, 1.7vw, 24px)", fontWeight: 500, letterSpacing: "-0.022em", lineHeight: 1.2, color: "var(--ink)" }}>{item}</span>
                   </li>
                 ))}
@@ -218,7 +218,7 @@ export default function AboutContent() {
           {TIMELINE.map(({ date, org, role }) => (
             <li key={org} className="xp-row">
               <Link href="/resume" className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-1 items-baseline px-2 md:px-5 py-6" aria-label={`${role} at ${org}, ${date} — see résumé`}>
-                <span className="md:col-span-2 tnum" style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "0.08em", color: "var(--ink-2)" }}>{date}</span>
+                <span className="md:col-span-2 tnum" style={{ fontFamily: MONO, fontSize: 12, letterSpacing: "-0.01em", color: "var(--ink-2)" }}>{date}</span>
                 <span className="md:col-span-6"><span className="xp-co" style={{ fontFamily: DISPLAY, fontSize: "clamp(1.8rem, 3.8vw, 3.4rem)", fontWeight: 500, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--ink)" }}>{org}</span></span>
                 <span className="md:col-span-4" style={{ fontFamily: DISPLAY, fontSize: 16, color: "var(--ink-2)" }}>{role}</span>
               </Link>
@@ -234,7 +234,7 @@ export default function AboutContent() {
         <Reveal as="ul" targets="children" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-12" style={{ listStyle: "none", margin: 0, padding: 0 }}>
           {SIDE_PROJECTS.map(({ name, desc }, i) => (
             <li key={name} className={`tile spot tile--lift p-7 flex flex-col justify-between gap-10 ${i === 0 ? "tile--ink" : ""}`} style={{ minHeight: 220 }}>
-              <span className="tnum" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.14em", opacity: 0.7 }}>{String(i + 1).padStart(2, "0")}</span>
+              <span className="tnum" style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "-0.01em", opacity: 0.7 }}>{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h3 style={{ margin: 0, fontFamily: DISPLAY, fontSize: 24, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1.05 }}>{name}</h3>
                 <p style={{ margin: "10px 0 0", fontFamily: DISPLAY, fontSize: 14.5, lineHeight: 1.45, color: i === 0 ? "inherit" : "var(--ink-2)", opacity: i === 0 ? 0.78 : 1 }}>{desc}</p>
