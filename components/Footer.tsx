@@ -13,7 +13,8 @@ import { EMAIL, LINKEDIN, RESUME_PDF } from "@/lib/site";
    Band:    aqua strip with the tagline and a row of glyphs.
    Field:   a block of blue and aqua pixel art carrying the site map,
             social links, legal line and back to top.
-   Sig:     the outlined KKEYXXVII logotype; drag a point, it snaps back. */
+            The outlined KKEYXXVII logotype sits inside it; drag a point,
+            it snaps back. */
 
 const MAP = [
   { label: "Work", href: "/work" }, { label: "Fun", href: "/fun" }, { label: "Notes", href: "/notes" },
@@ -77,16 +78,14 @@ export default function Footer() {
               <li><a href={`mailto:${EMAIL}`}>Email</a></li>
             </ul>
           </div>
+          <div className="sf__sig">
+            <p className="sr-only">KKEYXXVII</p>
+            <FooterWordmark />
+          </div>
           <div className="sf__row sf__legal">
             <span>© 2026 Kartikey Panchal · Senior Product Designer · <LocalTime /></span>
             <button type="button" className="sf__top" onClick={toTop}>Back to top ↑</button>
           </div>
-        </div>
-      </div>
-      <div className="sf__sig">
-        <div className="sw-wrap">
-          <p className="sr-only">KKEYXXVII</p>
-          <FooterWordmark />
         </div>
       </div>
     </footer>

@@ -540,5 +540,5 @@ a.tile:hover, .ds-panel--link:hover { transform: none !important; border-color: 
 
 /* ── Footer signature: the snapping KKEYXXVII outline ── */
 .sf__tag { font: 500 clamp(20px, 2vw, 30px)/1.1 var(--font-display) !important; letter-spacing: -0.035em; color: #080D17 !important; }
-.sf__sig { padding: clamp(40px, 5vw, 72px) 0 clamp(28px, 3vw, 44px); background: var(--sp-warm); border-top: 1px solid var(--sp-rule); }
+.sf__sig { position: relative; z-index: 1; --ink: #080D17; padding: clamp(32px, 5vw, 72px) 0 clamp(20px, 2.4vw, 32px); }
 .sf__sig svg { max-height: 34vw; }
