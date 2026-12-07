@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Pixel, { type GlyphName } from "./Pixel";
+import PixelWave from "../infra/PixelWave";
 
 /* Hero. Centred two-line headline, a short line under it and two square
    buttons, on flat warm grey. Around it, square tiles: each a block of
@@ -46,7 +47,8 @@ export default function Hero() {
 
       <div className="sh__copy">
         <p className="sh__eyebrow">Senior Product Designer at Genea</p>
-        <h1 id="hero-heading" className="sh__h">Designing clarity<br />in a world of complexity.</h1>
+        {/* Interactive typography: letters near the pointer flick to pixel glyphs */}
+        <PixelWave as="h1" id="hero-heading" className="sh__h" lines={["Designing clarity", "in a world of complexity."]} />
         <p className="sh__lede">
           I&apos;m Kartikey. 9+ years shaping enterprise SaaS, access control and the design systems
           underneath them. Calm products. Clear states. Shipped.

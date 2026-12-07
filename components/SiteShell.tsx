@@ -54,7 +54,9 @@ export default function SiteShell() {
           <li>
             <button type="button" className="sn__ai" onClick={chatOpen ? closeChat : openChat}
               aria-expanded={chatOpen} aria-label={chatOpen ? "Close KKEY.AI" : "Open KKEY.AI"}>
+              <Pixel name="spark" size={14} className="sn__ai-i" />
               Ask KKEY.AI
+              <span className="sn__ai-dot" aria-hidden="true" />
             </button>
           </li>
         </ul>
@@ -77,7 +79,7 @@ export default function SiteShell() {
               <Link href={n.href} aria-current={n.match(pathname) ? "page" : undefined}>{n.label}</Link>
             </li>
           ))}
-          <li><button type="button" onClick={() => { setMenu(false); openChat(); }}>Ask KKEY.AI</button></li>
+          <li><button type="button" className="sn__sheet-ai" onClick={() => { setMenu(false); openChat(); }}><Pixel name="spark" size={16} />Ask KKEY.AI</button></li>
         </ul>
         <Link href="/resume" className="sn__sheet-cta">Résumé</Link>
       </div>

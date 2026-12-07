@@ -542,3 +542,23 @@ a.tile:hover, .ds-panel--link:hover { transform: none !important; border-color: 
 .sf__tag { font: 500 clamp(20px, 2vw, 30px)/1.1 var(--font-display) !important; letter-spacing: -0.035em; color: #080D17 !important; }
 .sf__sig { position: relative; z-index: 1; --ink: #080D17; padding: clamp(32px, 5vw, 72px) 0 clamp(20px, 2.4vw, 32px); }
 .sf__sig svg { max-height: 34vw; }
+
+/* Hero headline · interactive typography (PixelWave) */
+.sh__h .pw-c[data-px]   { color: var(--sp-blue); }
+.sh__h .pw-c[data-px="1"] { color: #0E7C6B; }
+[data-theme="dark"] .sh__h .pw-c[data-px="1"] { color: var(--sp-aqua); }
+
+/* Ask KKEY.AI · the one highlighted thing in the bar */
+.sn__links .sn__ai {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 12px;
+  background: var(--sp-aqua); color: #080D17; font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.sn__links .sn__ai:hover, .sn__links .sn__ai[aria-expanded="true"] { background: var(--sp-black); color: #FFFFFF; }
+.sn__links .sn__ai:focus-visible { outline: 2px solid var(--sp-blue); outline-offset: 2px; }
+.sn__ai-i { flex: none; }
+.sn__ai-dot { position: absolute; top: -3px; right: -3px; width: 7px; height: 7px; background: var(--sp-blue); }
+html[data-motion] .sn__ai-dot { animation: sn-blink 1.6s steps(1) infinite; }
+@keyframes sn-blink { 50% { opacity: 0; } }
+[data-theme="dark"] .sn__links .sn__ai:hover, [data-theme="dark"] .sn__links .sn__ai[aria-expanded="true"] { background: #FFFFFF; color: #080D17; }
+.sn__sheet .sn__sheet-ai { display: flex; align-items: center; gap: 10px; color: var(--sp-blue); }
