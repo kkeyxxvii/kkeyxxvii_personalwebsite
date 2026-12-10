@@ -720,3 +720,7 @@ html[data-theme="dark"] { --st-green: #6FDB97; --st-red: #FF9A9A; --st-amber: #F
   .rz .timeline > li > div:first-child { display: flex !important; justify-content: space-between; align-items: baseline; }
   .rz, .rz *, .rz-print * { font-kerning: none !important; text-rendering: optimizeSpeed !important; }
 }
+@media print {
+  .rz-print { position: relative; padding-right: 30mm; min-height: 24mm; }
+  .rz-print__photo { position: absolute; right: 0; bottom: 14px; width: 24mm; height: 24mm; object-fit: cover; display: block; }
+}

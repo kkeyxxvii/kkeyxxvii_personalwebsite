@@ -48,6 +48,8 @@ export default function ResumePage() {
     <div className="pb-24 rz">
       {/* Print-only masthead: the PDF in /public is printed from this page */}
       <header className="rz-print" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element -- print only, must load eagerly while hidden */}
+        <img className="rz-print__photo" src="/images/kkey-photo.jpg" alt="" width={200} height={200} loading="eager" />
         <p className="rz-print__name">Kartikey Panchal</p>
         <p className="rz-print__role">Senior Product Designer · {LOCATION.split(" · ")[0]}</p>
         <p className="rz-print__links">
