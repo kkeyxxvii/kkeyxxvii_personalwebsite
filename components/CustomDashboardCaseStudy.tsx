@@ -32,7 +32,7 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)",
+          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.8)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
@@ -580,10 +580,10 @@ export default function CustomDashboardCaseStudy() {
                   ))}
                 </div>
                 {[
-                  { name: "Customer A · Fintech",        req: "Better filtering on the Access Logs Live Feed — hundreds of doors generate too much noise. The Alarm Console widget needs dismiss + escalate actions inline rather than navigating to the full Alarms module.", pri: "Critical",  pC: "rgba(220,38,38,0.07)",  pT: "#dc2626" },
+                  { name: "Customer A · Fintech",        req: "Better filtering on the Access Logs Live Feed — hundreds of doors generate too much noise. The Alarm Console widget needs dismiss + escalate actions inline rather than navigating to the full Alarms module.", pri: "Critical",  pC: "rgba(220,38,38,0.07)",  pT: "var(--st-red)" },
                   { name: "Customer B · Trading Firm",   req: "Exclude weekends from Occupancy Analytics — office operates Mon–Fri. Daily Arrival Insights and Global/Building Utilization charts are distorted by zero-activity weekend data.", pri: "High",     pC: "rgba(234,88,12,0.08)",  pT: "#ea580c" },
                   { name: "Customer C · Property Mgmt",  req: "Multi-location comparison on one dashboard — manages offices globally, needs side-by-side Global/Building Daily Insights without switching location contexts.", pri: "High",     pC: "rgba(234,88,12,0.08)",  pT: "#ea580c" },
-                  { name: "Customer D · Enterprise",     req: "Role-enforced dashboard for security guards — admin-set layout guards can view but not modify. Also requested an office usage policy compliance widget under Occupancy Analytics.", pri: "Medium",   pC: "rgba(22,163,74,0.08)",  pT: "#16a34a" },
+                  { name: "Customer D · Enterprise",     req: "Role-enforced dashboard for security guards — admin-set layout guards can view but not modify. Also requested an office usage policy compliance widget under Occupancy Analytics.", pri: "Medium",   pC: "rgba(22,163,74,0.08)",  pT: "var(--st-green)" },
                 ].map((c, i, arr) => (
                   <motion.div
                     key={c.name}
@@ -625,7 +625,7 @@ export default function CustomDashboardCaseStudy() {
                   >
                     <p style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR }}>{c.name}</p>
                     <p style={{ fontSize: 12, color: FADED, lineHeight: 1.5 }}>{c.pattern}</p>
-                    <span className="self-start inline-block text-[10px] px-2 py-0.5 rounded" style={{ background: c.adopt ? "rgba(22,163,74,0.08)" : "rgba(220,38,38,0.07)", color: c.adopt ? "#16a34a" : "#dc2626", fontFamily: MONO }}>
+                    <span className="self-start inline-block text-[10px] px-2 py-0.5 rounded" style={{ background: c.adopt ? "rgba(22,163,74,0.08)" : "rgba(220,38,38,0.07)", color: c.adopt ? "var(--st-green)" : "var(--st-red)", fontFamily: MONO }}>
                       {c.verdict}
                     </span>
                   </motion.div>
@@ -660,7 +660,7 @@ export default function CustomDashboardCaseStudy() {
                     <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                       <div className="flex items-center justify-between px-5 py-3" style={{ borderBottom: `1px solid rgba(var(--cs-ink-rgb),0.05)`, background: "rgba(var(--cs-ink-rgb),0.02)" }}>
                         <p style={{ fontSize: 13, fontWeight: 500, color: BODY_COLOR }}>{v.v} · {v.title}</p>
-                        <span style={{ fontFamily: MONO, fontSize: 10, padding: "2px 8px", borderRadius: 4, background: v.status === "Failed" ? "rgba(220,38,38,0.08)" : "rgba(217,119,6,0.08)", color: v.status === "Failed" ? "#dc2626" : "#d97706" }}>
+                        <span style={{ fontFamily: MONO, fontSize: 10, padding: "2px 8px", borderRadius: 4, background: v.status === "Failed" ? "rgba(220,38,38,0.08)" : "rgba(217,119,6,0.08)", color: v.status === "Failed" ? "var(--st-red)" : "var(--st-amber)" }}>
                           {v.status}
                         </span>
                       </div>
@@ -768,7 +768,7 @@ export default function CustomDashboardCaseStudy() {
                 <div className="grid md:grid-cols-2">
                   <div className="p-6" style={{ borderRight: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}>
                     <div className="flex items-center gap-2 mb-5">
-                      <span className="w-2 h-2 rounded-full" style={{ background: "#dc2626" }} />
+                      <span className="w-2 h-2 rounded-full" style={{ background: "var(--st-red)" }} />
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>Before</p>
                     </div>
                     {[
@@ -787,7 +787,7 @@ export default function CustomDashboardCaseStudy() {
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-5">
-                      <span className="w-2 h-2 rounded-full" style={{ background: "#16a34a" }} />
+                      <span className="w-2 h-2 rounded-full" style={{ background: "var(--st-green)" }} />
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>After</p>
                     </div>
                     {[
@@ -817,7 +817,7 @@ export default function CustomDashboardCaseStudy() {
                 <div className="grid md:grid-cols-2">
                   <div className="p-6" style={{ borderRight: `1px solid rgba(var(--cs-ink-rgb),0.06)` }}>
                     <div className="flex items-center gap-2 mb-5">
-                      <span className="w-2 h-2 rounded-full" style={{ background: "#dc2626" }} />
+                      <span className="w-2 h-2 rounded-full" style={{ background: "var(--st-red)" }} />
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>Before</p>
                     </div>
                     {[
@@ -836,7 +836,7 @@ export default function CustomDashboardCaseStudy() {
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-5">
-                      <span className="w-2 h-2 rounded-full" style={{ background: "#16a34a" }} />
+                      <span className="w-2 h-2 rounded-full" style={{ background: "var(--st-green)" }} />
                       <p style={{ fontFamily: MONO, fontSize: 12, color: FADED, textTransform: "uppercase", letterSpacing: "-0.01em" }}>After</p>
                     </div>
                     {[

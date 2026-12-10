@@ -20,7 +20,7 @@ export default function Principles() {
         <div className="pr__cmp">
           <div className="pr__col">
             <p className="pr__k">Usually</p>
-            <ul>{PAIRS.map(([a]) => <li key={a}><span className="pr__x" aria-hidden="true">✕</span>{a}</li>)}</ul>
+            <ul>{PAIRS.map(([a]) => <li key={a}><span className="pr__x" aria-hidden="true">✕</span><span className="pr__t">{a}</span></li>)}</ul>
           </div>
           <div className="pr__col pr__col--yes">
             <p className="pr__k">How I work</p>

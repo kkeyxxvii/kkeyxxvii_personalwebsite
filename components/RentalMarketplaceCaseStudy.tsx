@@ -34,7 +34,7 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)",
+          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.8)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
@@ -828,8 +828,8 @@ export default function RentalMarketplaceCaseStudy() {
                   ))}
                 </div>
                 {[
-                  { type: "Event Manager",      finding: "Books 5–20 temp staff per event, 3–4 events/month. 'I spend 2 days making calls before every event. Half the time someone doesn't show up and I find out 30 minutes before start.'",       pri: "Critical", pC: "rgba(220,38,38,0.07)",  pT: "#dc2626" },
-                  { type: "Temp Worker",         finding: "67% of bookings fell through due to last-minute no-shows with no accountability. 'I want proof of work — something I can show to the next client. Right now I have nothing.'",              pri: "Critical", pC: "rgba(220,38,38,0.07)",  pT: "#dc2626" },
+                  { type: "Event Manager",      finding: "Books 5–20 temp staff per event, 3–4 events/month. 'I spend 2 days making calls before every event. Half the time someone doesn't show up and I find out 30 minutes before start.'",       pri: "Critical", pC: "rgba(220,38,38,0.07)",  pT: "var(--st-red)" },
+                  { type: "Temp Worker",         finding: "67% of bookings fell through due to last-minute no-shows with no accountability. 'I want proof of work — something I can show to the next client. Right now I have nothing.'",              pri: "Critical", pC: "rgba(220,38,38,0.07)",  pT: "var(--st-red)" },
                   { type: "Venue Manager",       finding: "Venue managers wanted a self-serve calendar, not inbound calls. 'I get 10 calls a day asking about availability for dates that are already booked. It's a waste of everyone's time.'",     pri: "High",     pC: "rgba(234,88,12,0.08)",  pT: "#ea580c" },
                   { type: "Field Ops Manager",   finding: "Real-time geo tracking was the single most-requested feature. 'I have 60 workers across 4 sites. I'm on the phone constantly. If I could see everyone on a map, I'd save 3 hours a day.'", pri: "High",     pC: "rgba(234,88,12,0.08)",  pT: "#ea580c" },
                 ].map((c, i, arr) => (

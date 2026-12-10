@@ -51,14 +51,6 @@ export default function SiteShell() {
               <Link href={n.href} aria-current={n.match(pathname) ? "page" : undefined}>{n.label}</Link>
             </li>
           ))}
-          <li>
-            <button type="button" className="sn__ai" onClick={chatOpen ? closeChat : openChat}
-              aria-expanded={chatOpen} aria-label={chatOpen ? "Close KKEY.AI" : "Open KKEY.AI"}>
-              <Pixel name="spark" size={14} className="sn__ai-i" />
-              Ask KKEY.AI
-              <span className="sn__ai-dot" aria-hidden="true" />
-            </button>
-          </li>
         </ul>
 
         <div className="sn__end">
@@ -68,7 +60,12 @@ export default function SiteShell() {
             <HugeiconsIcon icon={menu ? Cancel01Icon : Menu01Icon} size={18} strokeWidth={1.8} color="currentColor" aria-hidden="true" />
           </button>
           <Link href="/contact" className="sn__cta sn__cta--light" aria-current={pathname.startsWith("/contact") ? "page" : undefined}>Contact</Link>
-          <Link href="/resume" className="sn__cta sn__cta--dark" aria-current={pathname.startsWith("/resume") ? "page" : undefined}>Résumé</Link>
+          <button type="button" className="sn__cta sn__cta--ai" onClick={chatOpen ? closeChat : openChat}
+            aria-expanded={chatOpen} aria-label={chatOpen ? "Close KKEY.AI" : "Open KKEY.AI"}>
+            <Pixel name="spark" size={14} className="sn__ai-i" />
+            <span>Ask <span className="sn__ai-long">KKEY.</span>AI</span>
+            <span className="sn__ai-dot" aria-hidden="true" />
+          </button>
         </div>
       </nav>
 
@@ -79,9 +76,10 @@ export default function SiteShell() {
               <Link href={n.href} aria-current={n.match(pathname) ? "page" : undefined}>{n.label}</Link>
             </li>
           ))}
-          <li><button type="button" className="sn__sheet-ai" onClick={() => { setMenu(false); openChat(); }}><Pixel name="spark" size={16} />Ask KKEY.AI</button></li>
         </ul>
-        <Link href="/resume" className="sn__sheet-cta">Résumé</Link>
+        <button type="button" className="sn__sheet-cta" onClick={() => { setMenu(false); openChat(); }}>
+          <Pixel name="spark" size={16} />Ask KKEY.AI
+        </button>
       </div>
     </header>
   );

@@ -24,11 +24,11 @@ export const ROWS: Row[] = [
   { t: "Alarm Management 2.0", c: "Security Operations",
     d: "Simplifying complex security operations and alarm workflows.", art: "alarm" },
   { t: "Genea Bolt Design System V3", c: "Design Systems",
-    d: "Building a scalable, token-driven design system and component ecosystem.", art: "bolt" },
+    d: "Moving Genea from Ant Design v3 to v6: light and dark tokens, components, a new icon system and a token accessibility audit.", art: "bolt" },
   { t: "PRISM AI Design Workflow", c: "AI · Product Design",
-    d: "AI-powered product design workflows from PRD analysis to prototype validation.", art: "prism" },
+    d: "The design team's AI workflow from PRD to handoff: 5 phases, 7 commands and 20+ skills, shipped as a plugin.", art: "prism" },
   { t: "Connected Building Integrations", c: "Enterprise Integrations",
-    d: "Designing connected experiences across security platforms and integrations.", art: "integrations" },
+    d: "Hardware and AI integrations, including the Genea MCP Server that IPVM rated the lowest-friction agent integration it has tested.", art: "integrations" },
 ];
 
 export function Art({ kind }: { kind: Row["art"] }) {

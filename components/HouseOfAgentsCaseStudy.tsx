@@ -31,7 +31,7 @@ function Sidebar({ active }: { active: string }) {
   return (
     <aside className="hidden lg:block w-[188px] shrink-0">
       <div className="sticky top-[72px]">
-        <p style={{ fontFamily: MONO, fontSize: 12, textTransform: "uppercase", letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)", marginBottom: 10, paddingLeft: 14 }}>
+        <p style={{ fontFamily: MONO, fontSize: 12, textTransform: "uppercase", letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.8)", marginBottom: 10, paddingLeft: 14 }}>
           Contents
         </p>
         <nav className="flex flex-col" style={{ borderLeft: "1px solid rgba(var(--cs-ink-rgb),0.12)" }}>
@@ -452,7 +452,7 @@ export default function HouseOfAgentsCaseStudy() {
             <FadeUp delay={0.08}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
-                  { type: "Sales Manager · Enterprise",   finding: "'I need to know exactly what Arya is saying to my prospects. If she says the wrong thing once, that relationship is gone.' Requested call recording and script preview before going live.", pri: "Critical", pC: "rgba(220,38,38,0.07)", pT: "#dc2626" },
+                  { type: "Sales Manager · Enterprise",   finding: "'I need to know exactly what Arya is saying to my prospects. If she says the wrong thing once, that relationship is gone.' Requested call recording and script preview before going live.", pri: "Critical", pC: "rgba(220,38,38,0.07)", pT: "var(--st-red)" },
                   { type: "BDR · SMB",                    finding: "'I want to see the leads before she calls them. I don't want her calling people I already know.' Needed a review step between lead search and outreach launch.", pri: "High",     pC: "rgba(232,67,46,0.07)", pT: BRAND },
                   { type: "Sales Director · Mid-market",  finding: "'How do I know if the AI is actually good at this? I need a score or some way to know she's qualified.' Match score and performance analytics directly addressed this.", pri: "High",     pC: "rgba(232,67,46,0.07)", pT: BRAND },
                   { type: "SDR · Startup",                finding: "'Building an agent from scratch sounds scary. Give me templates.' 78% of first-month users chose templates — this single finding shaped the entire agent builder architecture.", pri: "Medium",   pC: "rgba(var(--cs-ink-rgb),0.04)",  pT: FADED },

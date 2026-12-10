@@ -9,10 +9,10 @@
 import { useEffect, useState } from "react";
 
 const ROWS = [
-  { time: "10:42:18", user: "James Wilson",  door: "Main Entrance",   action: "Granted",   ac: "#16a34a", ab: "#f0fdf4" },
+  { time: "10:42:18", user: "James Wilson",  door: "Main Entrance",   action: "Granted",   ac: "#15803D", ab: "#f0fdf4" },
   { time: "10:41:55", user: "Sarah Chen",    door: "Server Room",     action: "Denied",    ac: "#ef4444", ab: "#fef2f2" },
-  { time: "10:41:30", user: "Mark Johnson",  door: "Floor 3 East",    action: "Granted",   ac: "#16a34a", ab: "#f0fdf4" },
-  { time: "10:40:12", user: "Lisa Park",     door: "Parking B",       action: "Granted",   ac: "#16a34a", ab: "#f0fdf4" },
+  { time: "10:41:30", user: "Mark Johnson",  door: "Floor 3 East",    action: "Granted",   ac: "#15803D", ab: "#f0fdf4" },
+  { time: "10:40:12", user: "Lisa Park",     door: "Parking B",       action: "Granted",   ac: "#15803D", ab: "#f0fdf4" },
   { time: "10:39:44", user: "Tom Bradley",   door: "Server Room",     action: "Door Held", ac: "#ea580c", ab: "#fff7ed" },
 ];
 

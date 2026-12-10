@@ -33,7 +33,7 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)",
+          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.8)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
@@ -713,7 +713,7 @@ const SCREENS = [
                   <p style={{ fontSize: 6.5, color: "#4ade80" }}>1% of proceeds donated</p>
                 </div>
               </div>
-              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--st-green)" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
             </div>
           </div>
           {/* Next button */}
@@ -1032,8 +1032,8 @@ export default function GamifiedRafflesCaseStudy() {
                   ))}
                 </div>
                 {[
-                  { type: "Buyer · Sneakers",       finding: "Lost 14 consecutive drops in 6 months — bots and fast-fingers. 'I just want a fair shot. I'd pay $20 to enter a proper raffle over refreshing a page at 3am.'",       pri: "Critical", pC: "rgba(220,38,38,0.07)",  pT: "#dc2626" },
-                  { type: "Buyer · Trading Cards",  finding: "eBay auctions for rare cards escalate beyond $400 in minutes. 'I set a budget and I stick to it. I never win anything because someone always has more money than me.'", pri: "Critical", pC: "rgba(220,38,38,0.07)",  pT: "#dc2626" },
+                  { type: "Buyer · Sneakers",       finding: "Lost 14 consecutive drops in 6 months — bots and fast-fingers. 'I just want a fair shot. I'd pay $20 to enter a proper raffle over refreshing a page at 3am.'",       pri: "Critical", pC: "rgba(220,38,38,0.07)",  pT: "var(--st-red)" },
+                  { type: "Buyer · Trading Cards",  finding: "eBay auctions for rare cards escalate beyond $400 in minutes. 'I set a budget and I stick to it. I never win anything because someone always has more money than me.'", pri: "Critical", pC: "rgba(220,38,38,0.07)",  pT: "var(--st-red)" },
                   { type: "Seller · Vintage Fashion",finding: "Listed a jacket on Depop for $80 — sold in 2 minutes. 'I clearly underpriced it. I had no idea what demand looked like before I listed. I left money on the table.'", pri: "High",     pC: "rgba(234,88,12,0.08)",  pT: "#ea580c" },
                   { type: "Seller · Vinyl Records",  finding: "Listing takes 20+ minutes on eBay. 'By the time I've written the description and set up shipping, I've talked myself out of selling. It's not worth the effort.'",   pri: "High",     pC: "rgba(234,88,12,0.08)",  pT: "#ea580c" },
                 ].map((c, i, arr) => (

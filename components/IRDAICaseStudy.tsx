@@ -34,7 +34,7 @@ function Sidebar({ active }: { active: string }) {
       <div className="sticky top-[72px]">
         <p style={{
           fontFamily: MONO, fontSize: 12, textTransform: "uppercase",
-          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.35)",
+          letterSpacing: "-0.01em", color: "rgba(var(--cs-ink-rgb),0.8)",
           marginBottom: 10, paddingLeft: 14,
         }}>
           Contents
@@ -565,8 +565,8 @@ export default function IRDAICaseStudy() {
                   ))}
                 </div>
                 {[
-                  { type: "Consumer · Mobile",          finding: "Tried to file a complaint on a phone. Nav collapsed, form fields overlapped, submit button unreachable. 'I tried three times and gave up. I called their 1800 number instead.' Task abandonment: 100%.", pri: "Critical", pC: "rgba(220,38,38,0.07)", pT: "#dc2626" },
-                  { type: "Consumer · Screen Reader",   finding: "NVDA user attempting to read a regulatory circular PDF. 'It reads like gibberish — just random letters and numbers. There's no structure at all.' Confirmed: PDFs were scanned images with no text layer.", pri: "Critical", pC: "rgba(220,38,38,0.07)", pT: "#dc2626" },
+                  { type: "Consumer · Mobile",          finding: "Tried to file a complaint on a phone. Nav collapsed, form fields overlapped, submit button unreachable. 'I tried three times and gave up. I called their 1800 number instead.' Task abandonment: 100%.", pri: "Critical", pC: "rgba(220,38,38,0.07)", pT: "var(--st-red)" },
+                  { type: "Consumer · Screen Reader",   finding: "NVDA user attempting to read a regulatory circular PDF. 'It reads like gibberish — just random letters and numbers. There's no structure at all.' Confirmed: PDFs were scanned images with no text layer.", pri: "Critical", pC: "rgba(220,38,38,0.07)", pT: "var(--st-red)" },
                   { type: "Insurance Agent · Desktop",  finding: "Visits IRDAI 3–4 times per week for circulars. 'I've memorised which menu has what because there's no way to search. If they move a link I'm lost for a week.' Coping behaviour masking discovery failure.", pri: "High",     pC: "rgba(234,88,12,0.08)", pT: "#ea580c" },
                   { type: "Regulatory Officer · Internal",finding: "'We publish PDFs because that's all the CMS supports. We know it's not accessible but we don't have an alternative.' Content publishing constraint revealed — required a process change, not just a design change.", pri: "High",     pC: "rgba(234,88,12,0.08)", pT: "#ea580c" },
                 ].map((c, i, arr) => (

@@ -16,11 +16,14 @@ export const EXPERIENCE: Role[] = [
     years: "2022 — Now", company: "Genea", title: "Senior Product Designer",
     place: "Ahmedabad, India", url: "https://genea.com",
     points: [
+      "Lead Genea's design system across all products, cutting design-to-development time by 40%. Now leading Genea Bolt V3: moving the foundation from Ant Design v3 to v6, with light and dark tokens, a new icon system and an accessibility audit of every token pair.",
+      "Created PRISM, the design team's AI workflow from PRD to handoff (5 phases, 7 commands, 20+ skills), shipped as a plugin and adopted as the team's standard process. Used it to build 2,000+ icons in two days.",
+      "Designed the Genea MCP Server setup, login and permissions flow, which IPVM called \u201cthe lowest-friction physical-security agent integration IPVM has tested.\u201d",
+      "Delivered 40+ features in 2026 across automations, alarm management, emergency plans, hardware integrations and credentials.",
       "Redesigned Genea's mobile app interface, including Apple Wallet and Google Wallet integration, contributing to a 32% increase in mobile credential adoption within 6 months.",
-      "Led the creation and maintenance of a scalable design system across all Genea products, reducing design-to-development time by 40% and improving UI consistency across platforms.",
       "Designed and launched a custom analytics dashboard for enterprise facility managers, resulting in a 25% improvement in operational efficiency and a 20% reduction in support queries related to access reporting.",
       "Built User Groups and granular role-based access control with cross-functional teams, which led to a 50% reduction in misconfigured user permissions.",
-      "Contributed to design hiring and mentorship, onboarding 3 new designers and formalising design review processes.",
+      "Mentor the design team on design tokens and AI workflows; interviewed candidates and onboarded 3 new designers.",
     ],
   },
   {

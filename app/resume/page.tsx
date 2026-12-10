@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EDUCATION, EMAIL, EXPERIENCE, LINKEDIN, LOCATION, RESUME_PDF, TOOLS } from "@/lib/site";
+import { EDUCATION, EMAIL, EXPERIENCE, LINKEDIN, LOCATION, RESUME_PDF, SITE_URL, TOOLS } from "@/lib/site";
 import { visibleProjects } from "@/lib/projects";
 import { PageHero, Arrow } from "@/components/Expressive";
 import SectionRail from "@/components/SectionRail";
@@ -45,7 +45,17 @@ function Block({ n, title, children }: { n: string; title: string; children: Rea
 /* Content mirrors the résumé PDF in /public — update both together. */
 export default function ResumePage() {
   return (
-    <div className="pb-24">
+    <div className="pb-24 rz">
+      {/* Print-only masthead: the PDF in /public is printed from this page */}
+      <header className="rz-print" aria-hidden="true">
+        <p className="rz-print__name">Kartikey Panchal</p>
+        <p className="rz-print__role">Senior Product Designer · {LOCATION.split(" · ")[0]}</p>
+        <p className="rz-print__links">
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a href={LINKEDIN}>linkedin.com/in/kkeyxxvii</a>
+          <a href={SITE_URL}>{SITE_URL.replace("https://", "")}</a>
+        </p>
+      </header>
       <PageHero
         index="04"
         label="Résumé · Senior Product Designer"
@@ -72,10 +82,9 @@ export default function ResumePage() {
       <div className="pt-6 xl:pt-0">
       <Block n="01" title="Summary">
         <p className="display" style={{ margin: 0, fontSize: "clamp(1.5rem, 2.6vw, 2.25rem)", lineHeight: 1.22, letterSpacing: "-0.025em", maxWidth: "30ch" }}>
-          Senior Product Designer at Genea, leading the evolution of enterprise access control experiences.
-          I&apos;ve played a key role in redesigning critical security tools, establishing a scalable design system,
-          and aligning cross-functional teams. I also mentor junior designers and help shape the design culture
-          of a fast-paced SaaS team.
+          Senior Product Designer at Genea, leading the Genea Bolt design system and PRISM, the AI workflow
+          our design team uses from PRD to handoff, while shipping enterprise access control features.
+          I mentor designers on design systems and AI, and help shape the culture of a fast-paced SaaS team.
         </p>
       </Block>
 

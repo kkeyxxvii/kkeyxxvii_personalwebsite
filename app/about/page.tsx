@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { EXPERIENCE, EDUCATION, EMAIL, LINKEDIN, PRINCIPLES, TOOLS } from "@/lib/site";
+import { EXPERIENCE, EDUCATION, EMAIL, LINKEDIN, PRINCIPLES, RESUME_PDF, TOOLS } from "@/lib/site";
+import Pixel from "@/components/spring/Pixel";
 import { PageHeader, SectionHeader, Tag } from "@/components/system";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 /* Résumé highlights, quoted from the résumé data (no new claims). */
 const HIGHLIGHTS = EXPERIENCE[0].points.slice(0, 4);
-const FOCUS = ["Enterprise SaaS", "Access control", "Design systems", "AI-assisted design", "Prototyping", "Usability research"];
+const FOCUS = ["Enterprise SaaS", "Access control", "Design systems", "Design tokens", "AI design workflows", "Agentic experience design", "Prototyping", "Usability research"];
 
 /* About — the shared page header, a few paragraphs in his voice, the
    timeline, then philosophy, skills and selected highlights. */
@@ -40,7 +41,8 @@ export default function AboutPage() {
           system before drawing the screen, and design systems that teams actually agree on.
         </p>
         <p>
-          Lately I&apos;m exploring AI in the design process, and how to build AI features people can still
+          These days I lead Genea Bolt, our design system, and PRISM, the AI workflow our design team uses from
+          PRD to handoff. I&apos;m exploring agentic experience design: how to build AI features people can still
           operate and trust. Outside the day job I tinker with pixel type, glassy interfaces and small coded
           experiments; you&apos;ll find some of them in <Link href="/fun" className="q-link">Fun</Link>.
         </p>
@@ -50,6 +52,20 @@ export default function AboutPage() {
           <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="q-link">LinkedIn</a>.
         </p>
       </div>
+
+      {/* Résumé, highlighted: the one thing a recruiter came for */}
+      <section className="ab-cv" aria-labelledby="cv-h">
+        <Pixel name="door" size={56} className="ab-cv__glyph" />
+        <div className="ab-cv__body">
+          <p className="ab-cv__k">Résumé</p>
+          <h2 id="cv-h" className="ab-cv__h">9+ years in enterprise SaaS, on one page.</h2>
+          <p className="ab-cv__p">Roles, outcomes and tools from Genea, Ripple Design and before.</p>
+        </div>
+        <div className="ab-cv__ctas">
+          <Link href="/resume" className="sb sb--dark">View résumé</Link>
+          <a href={RESUME_PDF} download className="sb sb--light">Download PDF</a>
+        </div>
+      </section>
 
       <SectionHeader kicker="Experience" title="Timeline" />
       <ol className="tl" aria-label="Experience">
@@ -85,7 +101,6 @@ export default function AboutPage() {
         <ul className="ds-highlights">{HIGHLIGHTS.map((h) => <li key={h}>{h}</li>)}</ul>
       </section>
 
-      <p className="about-q__more"><Link href="/resume" className="ds-link">Full résumé ↗</Link></p>
     </div>
   );
 }
