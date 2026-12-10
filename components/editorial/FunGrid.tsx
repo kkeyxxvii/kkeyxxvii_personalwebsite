@@ -94,7 +94,7 @@ export default function FunGrid({ filters = false, only }: { filters?: boolean; 
       <Tile n="03" tag="3D & Motion" show={show} t="3D logo explorations" d="KKEYXXVII in chrome, built from CSS layers." span="w1">
         <div className="fun-logo"><Wordmark3D size={30} depth={8} /></div>
       </Tile>
-      <Tile n="04" tag="Type" show={show} t="Pixel Wave" d="Paint with the cursor; pixels fade back." span="w1">
+      <Tile n="04" tag="Type" show={show} t="Pixel Wave" d="Paint with the cursor; pixels fade back." span="w2">
         <PixelPad />
       </Tile>
       <Tile n="05" tag="Interaction" show={show} t="Creative coding" d="A dotted field that gives way and springs back." span="w2" className="fun__tile--bleed">
@@ -106,7 +106,7 @@ export default function FunGrid({ filters = false, only }: { filters?: boolean; 
       <Tile n="07" tag="AI" show={show} t="AI design experiments" d="Prompts as a design material." span="w2">
         <AskKkey />
       </Tile>
-      <Tile n="08" tag="3D & Motion" show={show} t="Motion design" d="One easing curve, everywhere." span="w2">
+      <Tile n="08" tag="3D & Motion" show={show} t="Motion design" d="One easing curve, everywhere." span="w1">
         <MotionBars />
       </Tile>
     </ul>

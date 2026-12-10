@@ -47,12 +47,17 @@ export function Art({ kind }: { kind: Row["art"] }) {
   );
   if (kind === "bolt") return (
     <div className="art art--bolt">
-      <div className="art__panel art__panel--grid">
-        <span className="art__btnx">Primary</span><span className="art__btnx" data-v="2">Secondary</span><span className="art__btnx" data-v="3">Ghost</span>
-        <span className="art__chip">Tag</span><span className="art__chip" data-on>Selected</span><span className="art__field">Search doors…</span>
-      </div>
-      <div className="art__tokens">
-        {["#111318", "#2271EA", "#7CE3D2", "#B9B4FF", "#F5F6F3"].map((c) => <i key={c} style={{ background: c }} />)}
+      <div className="art__panel art__panel--ds">
+        <div className="art__ds-row">
+          <span className="art__btnx">Primary</span><span className="art__btnx" data-v="2">Secondary</span><span className="art__btnx" data-v="3">Ghost</span>
+        </div>
+        <div className="art__ds-row">
+          <span className="art__chip">Tag</span><span className="art__chip" data-on>Selected</span>
+        </div>
+        <span className="art__field">Search doors…</span>
+        <div className="art__tokens">
+          {["#111318", "#2271EA", "#7CE3D2", "#B9B4FF", "#F5F6F3"].map((c) => <i key={c} style={{ background: c }} />)}
+        </div>
       </div>
     </div>
   );
