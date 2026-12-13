@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import CaseTLDR from "@/components/CaseTLDR";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "@/lib/motion";
 import CaseStudyBreadcrumb from "@/components/CaseStudyBreadcrumb";
@@ -313,6 +314,7 @@ export default function HouseOfAgentsCaseStudy() {
           </div>
 
           {/* ── Overview ────────────────────────────── */}
+          <CaseTLDR slug="/work/house-of-agents" />
           <section id="overview" className="scroll-mt-[72px] pt-10 pb-8" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
               <SectionLabel>Overview</SectionLabel>

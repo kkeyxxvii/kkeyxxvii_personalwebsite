@@ -51,17 +51,18 @@ export default function Hero() {
         {/* Interactive typography: letters near the pointer flick to pixel glyphs */}
         <PixelWave as="h1" id="hero-heading" className="sh__h" lines={["Designing clarity", "in a world of complexity."]} />
         <p className="sh__lede">
-          I&apos;m Kartikey. 9+ years shaping enterprise SaaS, access control and the design systems
-          underneath them. Calm products. Clear states. Shipped.
+          I&apos;m Kartikey, a Senior Product Designer with 9+ years in enterprise SaaS. I design
+          access control, design systems and AI workflows that people understand on first use.
         </p>
         <div className="sh__ctas">
-          <Link href="#work" className="sb sb--light">See the work</Link>
-          <Link href="/contact" className="sb sb--dark">Get in touch</Link>
+          <Link href="#work" className="sb sb--dark">See case studies</Link>
+          <Link href="/resume" className="sb sb--light">View résumé</Link>
         </div>
-        <ul className="sh__facts" aria-label="At a glance">
-          <li><b>9+</b> years</li>
-          <li><b>Ahmedabad</b> India</li>
-          <li><b>Genea</b> since 2022</li>
+        {/* Proof first: one result from each published case study */}
+        <ul className="sh__proof" aria-label="Results from my case studies">
+          <li><b>−62%</b> configuration errors<span>Genea I/O Rules</span></li>
+          <li><b>40%</b> faster design to development<span>Genea design system</span></li>
+          <li><b>78%</b> AI template adoption<span>House of Agents</span></li>
         </ul>
       </div>
     </section>

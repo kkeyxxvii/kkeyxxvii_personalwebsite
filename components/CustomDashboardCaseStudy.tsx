@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import CaseTLDR from "@/components/CaseTLDR";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "@/lib/motion";
 import CaseStudyBreadcrumb from "@/components/CaseStudyBreadcrumb";
@@ -393,6 +394,7 @@ export default function CustomDashboardCaseStudy() {
           </div>
 
           {/* ── Overview ──────────────────────────── */}
+          <CaseTLDR slug="/work/custom-dashboard" />
           <section id="overview" className="scroll-mt-[72px] pt-12" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
               <SectionLabel>Overview</SectionLabel>

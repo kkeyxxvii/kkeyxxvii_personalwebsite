@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import WorkWall from "@/components/WorkWall";
+import WorkWall, { IN_PROGRESS } from "@/components/WorkWall";
 import { PageHeader } from "@/components/system";
 import { visibleProjects, WORK_CATEGORIES, type WorkCategory } from "@/lib/projects";
 
 type Filter = "All" | WorkCategory;
 const FILTERS: Filter[] = ["All", ...WORK_CATEGORIES];
 
-/* Work: the shared page header, category chips (selected = Electric
-   Blue), then the same project cards as Home. */
+/* Work: the shared page header, category chips (only categories with a
+   published case study; selected = Electric Blue), the project cards,
+   then a short list of write-ups still in progress. */
 export default function WorkArchive() {
   const [active, setActive] = useState<Filter>("All");
   const shown = active === "All" ? visibleProjects : visibleProjects.filter((p) => p.categories.includes(active));
@@ -26,7 +27,7 @@ export default function WorkArchive() {
       />
 
       <div className="fun-filter" role="group" aria-label="Filter work by category">
-        {FILTERS.map((f) => (
+        {FILTERS.filter((f) => count(f) > 0).map((f) => (
           <button key={f} type="button" aria-pressed={active === f} onClick={() => setActive(f)}>
             {f} <span className="tnum" style={{ opacity: 0.6 }}>{count(f)}</span>
           </button>
@@ -35,7 +36,16 @@ export default function WorkArchive() {
       <p className="sr-only" aria-live="polite">{shown.length} {shown.length === 1 ? "case study" : "case studies"} shown</p>
 
       {shown.length > 0 ? (
-        <WorkWall projects={shown} soon={active === "All"} />
+        <>
+          <WorkWall projects={shown} soon={false} />
+          {/* Unpublished work stays a quiet list, not placeholder cards */}
+          {active === "All" && (
+            <aside className="wk-next" aria-labelledby="wk-next-h">
+              <p id="wk-next-h" className="wk-next__h">Write-ups in progress</p>
+              <ul>{IN_PROGRESS.map((p) => <li key={p.t}><b>{p.t}</b><span>{p.c}</span></li>)}</ul>
+            </aside>
+          )}
+        </>
       ) : (
         <div className="ds-sect" style={{ marginTop: 48, maxWidth: "44ch" }}>
           <p className="ds-sh__h" style={{ margin: 0 }}>No case study is published under {active} yet.</p>
