@@ -6,6 +6,7 @@ import LocalTime from "./LocalTime";
 import FooterWordmark from "./FooterWordmark";
 import Pixel, { type GlyphName } from "./spring/Pixel";
 import { EMAIL, LINKEDIN, RESUME_PDF } from "@/lib/site";
+import { NOTES_LIVE } from "@/lib/notes";
 
 /* The close of every page.
    Contact: a centred line between two pixel braces, with square buttons
@@ -19,7 +20,7 @@ import { EMAIL, LINKEDIN, RESUME_PDF } from "@/lib/site";
 const MAP = [
   { label: "Work", href: "/work" }, { label: "Fun", href: "/fun" }, { label: "Notes", href: "/notes" },
   { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Résumé", href: "/resume" },
-];
+].filter((n) => n.href !== "/notes" || NOTES_LIVE);
 const BAND: GlyphName[] = ["k", "lock", "braces", "grid", "spark", "door"];
 
 /* Deterministic scatter of pixels for the art field (same on server and client) */

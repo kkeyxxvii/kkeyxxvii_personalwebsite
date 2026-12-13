@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeSwitch from "./ThemeSwitch";
+import { NOTES_LIVE } from "@/lib/notes";
 import { useChatContext } from "./ChatContext";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Menu01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
@@ -19,7 +20,7 @@ const NAV = [
   { label: "Fun",   href: "/fun",   match: (p: string) => p.startsWith("/fun") || p.startsWith("/playground") },
   { label: "Notes", href: "/notes", match: (p: string) => p.startsWith("/notes") },
   { label: "About", href: "/about", match: (p: string) => p.startsWith("/about") },
-];
+].filter((n) => n.href !== "/notes" || NOTES_LIVE);
 
 export default function SiteShell() {
   const pathname = usePathname();
@@ -59,7 +60,7 @@ export default function SiteShell() {
             aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu((m) => !m)}>
             <HugeiconsIcon icon={menu ? Cancel01Icon : Menu01Icon} size={18} strokeWidth={1.8} color="currentColor" aria-hidden="true" />
           </button>
-          <Link href="/contact" className="sn__cta sn__cta--light" aria-current={pathname.startsWith("/contact") ? "page" : undefined}>Contact</Link>
+          <Link href="/contact" className="sn__cta sn__cta--dark" aria-current={pathname.startsWith("/contact") ? "page" : undefined}>Contact</Link>
           <button type="button" className="sn__cta sn__cta--ai" onClick={chatOpen ? closeChat : openChat}
             aria-expanded={chatOpen} aria-label={chatOpen ? "Close KKEY.AI" : "Open KKEY.AI"}>
             <Pixel name="spark" size={14} className="sn__ai-i" />

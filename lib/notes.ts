@@ -95,3 +95,7 @@ export function readableNotes(): Note[] {
   const dev = process.env.NODE_ENV !== "production";
   return NOTES.filter((n) => !n.draft || dev);
 }
+
+/** Notes stays out of the navigation, footer and search until at least
+    two notes are published, so visitors never land on a page of drafts. */
+export const NOTES_LIVE = NOTES.filter((n) => !n.draft).length >= 2;

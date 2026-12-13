@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { EXPERIENCE, EDUCATION, EMAIL, LINKEDIN, PRINCIPLES, RESUME_PDF, TOOLS } from "@/lib/site";
 import Pixel from "@/components/spring/Pixel";
+import Moments from "@/components/Moments";
 import { PageHeader, SectionHeader, Tag } from "@/components/system";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function AboutPage() {
         title={<>Kartikey Panchal. <span className="heat-text">Systems first, screens second.</span></>}
       />
       <div className="about-q__id">
-        <div className="about-q__photo"><Image src="/about/about1.png" alt="Kartikey Panchal" width={72} height={72} /></div>
+        <div className="about-q__photo"><Image src="/images/kkey-avatar.png" alt="Kartikey Panchal, illustrated avatar" width={72} height={72} /></div>
         <p>Kartikey Panchal<span>Senior Product Designer · KKEYXXVII®</span></p>
       </div>
 
@@ -52,6 +53,11 @@ export default function AboutPage() {
           <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="q-link">LinkedIn</a>.
         </p>
       </div>
+
+      <section className="ds-sect ab-mo" id="moments" aria-labelledby="mo-h">
+        <SectionHeader id="mo-h" kicker="Off the screen" title="Config India, Genea Fun Fest and the people in between" />
+        <Moments filters label="Photos from events" />
+      </section>
 
       {/* Résumé, highlighted: the one thing a recruiter came for */}
       <section className="ab-cv" aria-labelledby="cv-h">

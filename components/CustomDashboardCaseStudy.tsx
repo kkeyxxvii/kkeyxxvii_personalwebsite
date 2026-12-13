@@ -88,9 +88,21 @@ function FadeUp({ children, delay = 0, className = "" }: { children: React.React
 function Counter({ value, suffix = "" }: { value: string; suffix?: string }) {
   const ref    = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const [display, setDisplay] = useState("0");
+  /* Server and no-JS render the real value; the count from zero only
+     runs in the browser, and never under reduced motion. */
+  const [display, setDisplay] = useState(value);
+  const calm = useRef(false);
+  useEffect(() => {
+    calm.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm.current || inView) return;
+    const prefix = value.match(/^[^0-9]*/)?.[0] ?? "";
+    const suf    = value.match(/[^0-9.]+$/)?.[0] ?? suffix;
+    if (!isNaN(parseFloat(value.replace(/[^0-9.]/g, "")))) setDisplay(prefix + "0" + suf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     if (!inView) return;
+    if (calm.current) { setDisplay(value); return; }
     const numeric = parseFloat(value.replace(/[^0-9.]/g, ""));
     if (isNaN(numeric)) { setDisplay(value); return; }
     const start  = Date.now();

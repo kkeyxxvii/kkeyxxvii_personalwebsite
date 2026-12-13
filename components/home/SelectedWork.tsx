@@ -18,9 +18,9 @@ export type Row = {
 export const io = projects.find((p) => p.id === "genea-io-rules")!;
 
 export const ROWS: Row[] = [
-  { t: "Genea Access Control", c: "Enterprise SaaS",
-    d: "Enterprise access management and connected building experiences.",
-    study: { href: io.slug, label: "View the I/O Rules case study", year: io.year }, art: "io" },
+  { t: "Genea I/O Rules", c: "Enterprise SaaS",
+    d: "Preventing silent misconfiguration in physical access control.",
+    study: { href: io.slug, label: "Read the case study", year: io.year }, art: "io" },
   { t: "Alarm Management 2.0", c: "Security Operations",
     d: "Simplifying complex security operations and alarm workflows.", art: "alarm" },
   { t: "Genea Bolt Design System V3", c: "Design Systems",

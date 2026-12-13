@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EXPERIENCE } from "@/lib/site";
 import { NOTES, readableNotes } from "@/lib/notes";
 import FunGrid from "@/components/editorial/FunGrid";
+import Moments from "@/components/Moments";
 
 /* The lower half of home: About (warm paper, photo + ruled journey),
    Fun (three experiment tiles) and Notes (an FAQ-style ruled list). */
@@ -37,9 +38,21 @@ export function About() {
           </div>
         </div>
         <figure className="ab2__photo" data-tex="e">
-          <Image src="/about/about2.png" alt="Kartikey Panchal at a desk, mid-conversation" width={800} height={800} sizes="(min-width: 900px) 44vw, 90vw" />
+          <Image src="/about/about-stage.jpg" alt="Kartikey Panchal speaking on stage at Genea Fun Fest 2025" width={1200} height={1200} sizes="(min-width: 900px) 44vw, 90vw" />
           <figcaption><span className="ab2__dot" aria-hidden="true" />Ahmedabad, India</figcaption>
         </figure>
+      </div>
+
+      {/* Off the screen: a few highlights from Config India and Genea Fun Fest */}
+      <div className="sw-wrap ab2__moments">
+        <div className="ab2__mhead">
+          <div>
+            <p className="sk">Off the screen</p>
+            <h3 className="ab2__mh">Config India, Genea Fun Fest and the people in between.</h3>
+          </div>
+          <Link href="/about#moments" className="sb sb--light">All photos</Link>
+        </div>
+        <Moments highlights label="Highlights from events" />
       </div>
     </section>
   );
