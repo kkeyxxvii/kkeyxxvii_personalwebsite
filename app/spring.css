@@ -992,3 +992,82 @@ html[data-theme="dark"] .mo__tag { color: var(--sp-aqua); }
 @media (max-width: 599px) { .sn__end .sn__cta--dark { width: auto; padding: 0 18px; } .sn__end .sn__cta--ai { padding: 0 14px; } .sn__end .theme-toggle { width: 48px; } }
 @media (max-width: 599px) { .sn__end .sn__cta--ai { width: 52px; padding: 0; } .sn__end .sn__cta--ai > span:not(.sn__ai-dot) { display: none; } .sn__end .sn__menu { width: 48px; } }
 .about-q__photo { background: #FFFFFF; }
+
+/* ══════════════════════════════════════════════════
+   Hero canvas · tiles and avatar you can move (FigJam-style)
+   Static diagram on the server; HeroCanvas adds .sh-obj after hydration.
+══════════════════════════════════════════════════ */
+.sh__canvas { display: contents; }
+/* The avatar is rendered after the text (tab order); the slot keeps its space */
+.sh__me-slot { display: block; width: 52px; height: 52px; margin: 0 auto 18px; }
+.sh__copy > .sh__me { position: absolute; top: 0; left: 50%; margin: 0 0 0 -26px; }
+@media (max-width: 899px) {
+  .sh__me-slot { width: 44px; height: 44px; margin-bottom: 16px; }
+  .sh__copy > .sh__me { margin-left: -22px; }
+}
+/* Connectors stay hidden below 900 px: the tiles sit in the corners there and
+   the routes would cross the intro text. The tiles are still movable from 768 px. */
+
+.sh-obj {
+  cursor: grab; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.sh-obj img { -webkit-user-drag: none; pointer-events: none; }
+@media (hover: hover) { .sh-obj:hover { transform: translateY(-3px); } }
+.sh.is-dragging, .sh.is-dragging * { cursor: grabbing !important; }
+
+/* Picked up: lift, deeper shadow, selection outline with corner handles */
+.sh-obj.is-held { z-index: 6; scale: 1.03; }
+.sh__tile.is-held { box-shadow: 0 0 0 6px #FFFFFF, 0 22px 44px -14px rgba(8, 13, 23, .38); }
+.sh__me.is-held { box-shadow: 0 0 0 3px #FFFFFF, 0 16px 32px -12px rgba(8, 13, 23, .38); }
+html[data-theme="dark"] .sh__tile.is-held { box-shadow: 0 0 0 6px rgba(245, 246, 243, .14), 0 22px 44px -14px rgba(0, 0, 0, .7); }
+html[data-theme="dark"] .sh__me.is-held { box-shadow: 0 0 0 3px rgba(245, 246, 243, .14), 0 16px 32px -12px rgba(0, 0, 0, .7); }
+/* Selection: one overlay that follows the held object (tiles clip their own overflow) */
+.sh__sel { position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; border: 1px solid var(--sp-blue); }
+.sh__sel[hidden] { display: none; }
+.sh__sel i { position: absolute; width: 7px; height: 7px; background: var(--sp-warm); border: 1px solid var(--sp-blue); }
+.sh__sel i:nth-child(1) { left: -4px; top: -4px; }
+.sh__sel i:nth-child(2) { right: -4px; top: -4px; }
+.sh__sel i:nth-child(3) { left: -4px; bottom: -4px; }
+.sh__sel i:nth-child(4) { right: -4px; bottom: -4px; }
+html[data-theme="dark"] .sh__sel, html[data-theme="dark"] .sh__sel i { border-color: var(--sp-aqua); }
+.sh-obj:focus-visible { outline: 2px solid var(--sp-blue); outline-offset: 12px; }
+html[data-theme="dark"] .sh-obj:focus-visible { outline-color: var(--sp-aqua); }
+
+/* FigJam-style cursor tag, only while dragging */
+.sh__you {
+  position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none;
+  padding: 4px 7px; background: var(--sp-blue); color: #FFFFFF;
+  font: 500 11px/1 var(--font-sans); letter-spacing: -0.01em;
+}
+.sh__you[hidden] { display: none; }
+
+/* Caption before the first move; Reset after */
+.sh__tools { position: absolute; left: var(--sp-gutter); bottom: 24px; z-index: 4; }
+.sh__hint { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 400 13px/1 var(--font-sans); color: var(--sp-mute); }
+.sh__hint-i { width: 12px; height: 12px; background: var(--sp-blue); clip-path: polygon(0 0, 100% 42%, 56% 56%, 42% 100%); }
+html[data-theme="dark"] .sh__hint-i { background: var(--sp-aqua); }
+.sh__reset {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; cursor: pointer;
+  border: 1px solid var(--sp-rule-2); background: var(--sp-paper); color: var(--sp-ink);
+  font: 400 13px/1 var(--font-sans); letter-spacing: -0.01em; transition: background-color 160ms ease, color 160ms ease;
+}
+.sh__reset:hover { background: var(--sp-ink); color: var(--sp-warm); border-color: var(--sp-ink); }
+.sh__reset:focus-visible { outline: 2px solid var(--sp-blue); outline-offset: 3px; }
+.sh__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Stats link to where each number is shown */
+.sh__proof a { display: block; color: inherit; text-decoration: none; }
+.sh__proof a:hover span, .sh__proof a:focus-visible span { color: var(--sp-ink); text-decoration: underline; text-underline-offset: 3px; }
+.sh__proof a:focus-visible { outline: 2px solid var(--sp-blue); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-obj { transition: none !important; }
+  .sh-obj:hover { transform: none; }
+}
+/* Canvas stacking: tiles 2–9 (last moved on top), text column above them */
+.sh .sh__copy { z-index: 10; }
+.sh .sh-obj.is-held { z-index: 20 !important; }
+.sh__sel { z-index: 21; }
+.sh__you { z-index: 22; }
+.sh__tools { z-index: 11; }
