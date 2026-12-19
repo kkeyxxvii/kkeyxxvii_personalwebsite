@@ -31,7 +31,7 @@ export default function RentalMarketplaceCard() {
   return (
     <div
       className="absolute inset-0 w-full h-full overflow-hidden"
-      style={{ background: "#f0f2f5", fontFamily: "system-ui,sans-serif" }}
+      style={{ background: "#f0f2f5", fontFamily: "var(--font-bdo-grotesk), sans-serif" }}
     >
       {/* ── Browser chrome ─────────────────────────── */}
       <div

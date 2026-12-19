@@ -176,7 +176,7 @@ export default function GeneaIORulesCard() {
           position: absolute; inset: 0;
           background: rgba(24, 22, 23, 0.05);
           display: flex; flex-direction: column;
-          font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Text', sans-serif;
+          font-family: var(--font-bdo-grotesk), sans-serif'Inter', 'SF Pro Text', sans-serif;
           overflow: hidden;
           border-radius: inherit;
           -webkit-font-smoothing: antialiased;

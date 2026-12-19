@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import { GeistPixel } from "geist/font/pixel/variable";
 import localFont from "next/font/local";
 import "./globals.css";
 import { EMAIL, LINKEDIN, SITE_URL } from "@/lib/site";
@@ -26,16 +23,28 @@ import "./spring.css";     // flat product-page layer: square corners, warm grey
 import { GlassIconDefs } from "@/components/GlassIcons";
 import { ChatProvider } from "@/components/ChatContext";
 
-/* ── Geist Sans for every word, Geist Mono for labels and metadata, and
-   Geist Pixel (one variable file; its ELSH axis picks the pixel shape)
-   for the hover typography. Older stylesheets read --font-bdo,
-   --font-inter and --font-ibm-mono; globals.css points those at Geist. */
+/* ── Two typefaces only. Neue Haas Display for headings and big numbers,
+   BDO Grotesk for everything else (body, UI, labels). Older stylesheets
+   still read --font-geist-*, --font-inter and --font-ibm-mono; spring.css
+   points every one of those at these two. */
 const haas = localFont({
   src: [
     { path: "./fonts/NeueHaasDisplay-Roman.woff2",  weight: "400", style: "normal" },
     { path: "./fonts/NeueHaasDisplay-Medium.woff2", weight: "500", style: "normal" },
   ],
   variable: "--font-haas",
+  display: "swap",
+});
+
+const bdo = localFont({
+  src: [
+    { path: "./fonts/BDOGrotesk-Light.woff2",    weight: "300", style: "normal" },
+    { path: "./fonts/BDOGrotesk-Regular.woff2",  weight: "400", style: "normal" },
+    { path: "./fonts/BDOGrotesk-Medium.woff2",   weight: "500", style: "normal" },
+    { path: "./fonts/BDOGrotesk-DemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/BDOGrotesk-Bold.woff2",     weight: "700", style: "normal" },
+  ],
+  variable: "--font-bdo-grotesk",
   display: "swap",
 });
 
@@ -59,7 +68,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixel.variable} ${haas.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${haas.variable} ${bdo.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Runs before first paint: resolves the saved preference (default
             Dark) to light or dark, so the page never flashes the wrong theme. */}

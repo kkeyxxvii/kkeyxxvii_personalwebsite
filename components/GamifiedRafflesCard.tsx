@@ -34,7 +34,7 @@ export default function GamifiedRafflesCard() {
   return (
     <div
       className="absolute inset-0 w-full h-full overflow-hidden"
-      style={{ background: BRAND, fontFamily: "system-ui,sans-serif" }}
+      style={{ background: BRAND, fontFamily: "var(--font-bdo-grotesk), sans-serif" }}
     >
       {/* subtle dot grid */}
       <div

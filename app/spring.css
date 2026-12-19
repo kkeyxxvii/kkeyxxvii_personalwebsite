@@ -1176,3 +1176,25 @@ html[data-theme="dark"] .cc__nda { color: #F5F6F3; border-color: rgba(255, 255, 
 .tldr__k, .tldr__grid dt { color: var(--sp-mute) !important; }
 /* Status chips are 10px text on a tinted fill: darker inks clear 4.5:1 */
 html[data-theme="light"], html:not([data-theme]) { --st-green: #116A33; --st-red: #A01818; --st-amber: #8F4207; }
+
+/* ── Type: Neue Haas Display + BDO Grotesk, nothing else ─────────────
+   Every older font variable resolves to one of the two, so no stylesheet
+   or inline style can fall through to Geist, Inter or IBM Plex. */
+html:root, html[data-theme] {
+  --font-sans:        var(--font-bdo-grotesk), system-ui, sans-serif;
+  --font-display:     var(--font-haas), var(--font-bdo-grotesk), system-ui, sans-serif;
+  --font-serif:       var(--font-haas), var(--font-bdo-grotesk), system-ui, sans-serif;
+  --font-mono:        var(--font-bdo-grotesk), system-ui, sans-serif;
+  --font-code:        var(--font-bdo-grotesk), system-ui, sans-serif;
+  --font-pixel:       var(--font-bdo-grotesk), system-ui, sans-serif;
+  --font-bdo:         var(--font-bdo-grotesk);
+  --font-inter:       var(--font-bdo-grotesk);
+  --font-ibm-mono:    var(--font-bdo-grotesk);
+  --font-geist-sans:  var(--font-bdo-grotesk);
+  --font-geist-mono:  var(--font-bdo-grotesk);
+  --font-geist-pixel: var(--font-bdo-grotesk);
+}
+body { font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); }
+/* Product mockups inside cards are UI, not page headings: BDO Grotesk, which has a real bold */
+.project-card-frame :is(h1, h2, h3, h4) { font-family: var(--font-sans); }
