@@ -17,8 +17,8 @@ export const EXPERIENCE: Role[] = [
     place: "Ahmedabad, India", url: "https://genea.com",
     points: [
       "Lead Genea's design system across all products, cutting design-to-development time by 40%. Now leading Genea Bolt V3: moving the foundation from Ant Design v3 to v6, with light and dark tokens, a new icon system and an accessibility audit of every token pair.",
-      "Created PRISM, the design team's AI workflow from PRD to handoff (5 phases, 7 commands, 20+ skills), shipped as a plugin and adopted as the team's standard process. Used it to build 2,000+ icons in two days.",
-      "Designed the Genea MCP Server setup, login and permissions flow, which IPVM called \u201cthe lowest-friction physical-security agent integration IPVM has tested.\u201d",
+      "Created PRISM, the design team's AI workflow from PRD to handoff (5 phases, 7 commands, 8 skills), shipped as a plugin and adopted as the team's standard process. Used it to build 2,000+ icons in two days.",
+      "Designed the Genea MCP Server setup, login and permissions flow, so AI assistants act only with the signed-in user\u2019s own permissions.",
       "Delivered 40+ features in 2026 across automations, alarm management, emergency plans, hardware integrations and credentials.",
       "Redesigned Genea's mobile app interface, including Apple Wallet and Google Wallet integration, contributing to a 32% increase in mobile credential adoption within 6 months.",
       "Designed and launched a custom analytics dashboard for enterprise facility managers, resulting in a 25% improvement in operational efficiency and a 20% reduction in support queries related to access reporting.",

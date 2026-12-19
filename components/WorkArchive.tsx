@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import WorkWall, { IN_PROGRESS } from "@/components/WorkWall";
+import WorkWall from "@/components/WorkWall";
 import { PageHeader } from "@/components/system";
-import { visibleProjects, WORK_CATEGORIES, type WorkCategory } from "@/lib/projects";
+import { COMING_NEXT, visibleProjects, WORK_CATEGORIES, type WorkCategory } from "@/lib/projects";
 
 type Filter = "All" | WorkCategory;
 const FILTERS: Filter[] = ["All", ...WORK_CATEGORIES];
@@ -41,8 +41,8 @@ export default function WorkArchive() {
           {/* Unpublished work stays a quiet list, not placeholder cards */}
           {active === "All" && (
             <aside className="wk-next" aria-labelledby="wk-next-h">
-              <p id="wk-next-h" className="wk-next__h">Write-ups in progress</p>
-              <ul>{IN_PROGRESS.map((p) => <li key={p.t}><b>{p.t}</b><span>{p.c}</span></li>)}</ul>
+              <h2 id="wk-next-h" className="wk-next__h">Coming next</h2>
+              <ul>{COMING_NEXT.map((p) => <li key={p.t}><b>{p.t}</b><span>{p.c}</span></li>)}</ul>
             </aside>
           )}
         </>

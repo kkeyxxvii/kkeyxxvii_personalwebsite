@@ -26,9 +26,9 @@ export const ROWS: Row[] = [
   { t: "Genea Bolt Design System V3", c: "Design Systems",
     d: "Moving Genea from Ant Design v3 to v6: light and dark tokens, components, a new icon system and a token accessibility audit.", art: "bolt" },
   { t: "PRISM AI Design Workflow", c: "AI · Product Design",
-    d: "The design team's AI workflow from PRD to handoff: 5 phases, 7 commands and 20+ skills, shipped as a plugin.", art: "prism" },
+    d: "The design team's AI workflow from PRD to handoff: 5 phases, 7 commands and 8 skills, shipped as a plugin.", art: "prism" },
   { t: "Connected Building Integrations", c: "Enterprise Integrations",
-    d: "Hardware and AI integrations, including the Genea MCP Server that IPVM rated the lowest-friction agent integration it has tested.", art: "integrations" },
+    d: "Hardware and AI integrations, including the Genea MCP Server.", art: "integrations" },
 ];
 
 export function Art({ kind }: { kind: Row["art"] }) {

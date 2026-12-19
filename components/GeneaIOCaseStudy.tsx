@@ -13,9 +13,9 @@ const NAV_SECTIONS = [
   { id: "process",    label: "Process"          },
   { id: "research",   label: "Research"         },
   { id: "iterations", label: "Iterations"       },
-  { id: "solutions",  label: "Solution Screens" },
-  { id: "beforeafter",label: "Before & After"   },
-  { id: "future",     label: "Future Scope"     },
+  { id: "solutions",  label: "Solution screens" },
+  { id: "beforeafter",label: "Before & after"   },
+  { id: "future",     label: "Future scope"     },
   { id: "reflection", label: "Reflection"       },
 ];
 
@@ -291,7 +291,7 @@ export default function GeneaIOCaseStudy() {
       ),
     },
     {
-      label: "Add Automation",
+      label: "Add automation",
       num: "02",
       subtitle: "Two-Column Drawer · 3 Steps",
       before:   "Single-column layout. All 15+ fields exposed at once. No step grouping. Revert as checkbox side-effect with only 2 of 5 required fields visible.",
@@ -315,7 +315,7 @@ export default function GeneaIOCaseStudy() {
       ),
     },
     {
-      label: "View Automation",
+      label: "View automation",
       num: "03",
       subtitle: "Read-only + Revert Automation",
       before:   "No read-only view existed. Users had to open the Edit form to see a rule's configuration, risking accidental changes.",
@@ -385,7 +385,7 @@ export default function GeneaIOCaseStudy() {
               transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               style={{ fontFamily: SERIF, fontSize: "clamp(2rem,4.5vw,3.25rem)", fontWeight: 400, color: BODY_COLOR, lineHeight: 1.1, marginBottom: "1.5rem" }}
             >
-              Preventing Silent Misconfiguration<br />in Physical Access Control
+              Preventing silent misconfiguration<br />in physical access control
             </motion.h1>
 
             {/* Hero cover */}
@@ -401,20 +401,20 @@ export default function GeneaIOCaseStudy() {
                 backgroundSize: "48px 48px",
               }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center gap-5">
-                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.25)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
+                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.62)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
                   Genea Security × AntD 5.10
                 </p>
                 <p style={{ fontFamily: SERIF, fontSize: "clamp(1.4rem,2.5vw,2rem)", color: "rgba(255,255,255,0.88)", fontWeight: 400 }}>
-                  Automations Module Redesign
+                  Automations module redesign
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {[
-                    { v: "+18pp", l: "Task Completion" },
-                    { v: "-62%",  l: "Error Rate" },
-                    { v: "+12pts",l: "SUS Score" },
-                    { v: "-34%",  l: "Support Tickets" },
-                    { v: "-90%",  l: "Delete Misclicks" },
-                    { v: "+492%", l: "Revert Awareness" },
+                    { v: "+18pp", l: "Task completion" },
+                    { v: "−62%",  l: "Configuration errors" },
+                    { v: "+12pts",l: "SUS score" },
+                    { v: "-34%",  l: "Support tickets" },
+                    { v: "-90%",  l: "Delete misclicks" },
+                    { v: "9% → 71%", l: "Revert awareness" },
                   ].map((o, i) => (
                     <motion.div
                       key={o.l}
@@ -424,7 +424,7 @@ export default function GeneaIOCaseStudy() {
                       style={{ border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.04)" }}
                     >
                       <span style={{ fontSize: 13, fontWeight: 500, color: "rgba(255,255,255,0.88)" }}>{o.v}</span>
-                      <span style={{ fontSize: 10, color: "rgba(255,255,255,0.3)" }}>{o.l}</span>
+                      <span style={{ fontSize: 10, color: "rgba(255,255,255,0.72)" }}>{o.l}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -441,7 +441,7 @@ export default function GeneaIOCaseStudy() {
               {[
                 { label: "Role",     value: "Senior Product Designer"               },
                 { label: "Tools",    value: "Figma · Claude Code · AntD 5.10"      },
-                { label: "Timeline", value: "6 Weeks · March – April 2026"          },
+                { label: "Timeline", value: "6 weeks design · 30-day measurement" },
                 { label: "Output",   value: "7 interaction states · 47 audit items" },
               ].map((m) => (
                 <div key={m.label}>
@@ -468,13 +468,41 @@ export default function GeneaIOCaseStudy() {
               <Body className="mb-10">
                 The cost wasn&apos;t a bad user experience. It was a server room that stayed unlocked when it shouldn&apos;t.
               </Body>
+
+              {/* Status: what is designed and tested vs. what is still to build */}
+              <div className="io-status" aria-label="Project status">
+                <div>
+                  <p className="io-status__k io-status__k--done">Designed and tested</p>
+                  <p className="io-status__t">Five-field Revert zone</p>
+                  <p className="io-status__b">
+                    All five Revert fields shown in an amber zone inside the Add automation drawer, so it no
+                    longer reads as a summary. Tested in the v3 prototype: Revert awareness went from 9% to 71%.
+                  </p>
+                </div>
+                <div>
+                  <p className="io-status__k">Still to build</p>
+                  <p className="io-status__t">Revert automation engine</p>
+                  <p className="io-status__b">
+                    The counter-event that runs the inverse action on its own (Milestone 2). Until it ships, a
+                    revert needs two linked automations.
+                  </p>
+                </div>
+                <div>
+                  <p className="io-status__k">Timeline</p>
+                  <p className="io-status__t">6 weeks of design, then 30 days of measurement</p>
+                  <p className="io-status__b">
+                    Design ran March to April 2026. Support tickets were compared over a 30-day window
+                    before and after launch.
+                  </p>
+                </div>
+              </div>
             </FadeUp>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
               {[
-                { title: "Product Strategy",        body: "Understand the real user — Security Admins with no hardware API literacy — and reframe the brief away from a visual redesign." },
-                { title: "Structural Correctness",  body: "Make the form's architecture match the system's logic. Structural parity over cosmetic polish." },
-                { title: "Iterating with Evidence", body: "Three design versions, twelve user sessions, forty-seven support tickets analysed. Each round grounded in data." },
+                { title: "Product strategy",        body: "Understand the real user — Security Admins with no hardware API literacy — and reframe the brief away from a visual redesign." },
+                { title: "Structural correctness",  body: "Make the form's architecture match the system's logic. Structural parity over cosmetic polish." },
+                { title: "Iterating with evidence", body: "Three design versions, twelve user sessions, forty-seven support tickets analysed. Each round grounded in data." },
               ].map((c, i) => (
                 <FadeUp key={c.title} delay={i * 0.08}>
                   <p style={{ fontFamily: SERIF, fontSize: 18, fontWeight: 400, color: BODY_COLOR, marginBottom: 8 }}>{c.title}</p>
@@ -565,19 +593,19 @@ export default function GeneaIOCaseStudy() {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {[
-                { n:"01", t:"PRD Intelligence",   d:"Extract actual brief from stated brief"    },
-                { n:"02", t:"UX Audit",           d:"47 violations across Figma Iter 5"         },
-                { n:"03", t:"Competitor Analysis", d:"7 platforms benchmarked"                  },
-                { n:"04", t:"Research Synthesis",  d:"8 affinity clusters built"                },
-                { n:"05", t:"User Flow Mapping",   d:"Happy paths + 23 missing states"          },
-                { n:"06", t:"Visual Direction",    d:"3 directions evaluated"                   },
-                { n:"07", t:"Low-Fi Wireframes",   d:"6 screens × 4 states each"               },
-                { n:"08", t:"High-Fi Production",  d:"7 interaction states per screen"          },
-                { n:"09", t:"Design Review",       d:"Feedback capture + conflict flags"        },
+                { n:"01", t:"PRD intelligence",   d:"Extract actual brief from stated brief"    },
+                { n:"02", t:"UX audit",           d:"47 violations across Figma Iter 5"         },
+                { n:"03", t:"Competitor analysis", d:"7 platforms benchmarked"                  },
+                { n:"04", t:"Research synthesis",  d:"8 affinity clusters built"                },
+                { n:"05", t:"User flow mapping",   d:"Happy paths + 23 missing states"          },
+                { n:"06", t:"Visual direction",    d:"3 directions evaluated"                   },
+                { n:"07", t:"Low-fi wireframes",   d:"6 screens × 4 states each"               },
+                { n:"08", t:"High-fi production",  d:"7 interaction states per screen"          },
+                { n:"09", t:"Design review",       d:"Feedback capture + conflict flags"        },
                 { n:"10", t:"Iteration",           d:"3 rounds of form structure revision"      },
-                { n:"11", t:"Handoff Spec",        d:"API + a11y + responsive + interactions"  },
-                { n:"12", t:"Design Audit",        d:"Pre-handoff compliance check"             },
-                { n:"13", t:"Impact Dashboard",    d:"12-user test + 30-day ticket analysis"    },
+                { n:"11", t:"Handoff spec",        d:"API + a11y + responsive + interactions"  },
+                { n:"12", t:"Design audit",        d:"Pre-handoff compliance check"             },
+                { n:"13", t:"Impact dashboard",    d:"12-user test + 30-day ticket analysis"    },
               ].map((s, i) => (
                 <HoverCard key={s.n}>
                   <motion.div
@@ -653,7 +681,7 @@ export default function GeneaIOCaseStudy() {
 
             {/* Competitor table */}
             <FadeUp delay={0.1}>
-              <SectionLabel>Competitor Analysis — 7 Platforms</SectionLabel>
+              <SectionLabel>Competitor analysis — 7 platforms</SectionLabel>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[180px_1fr_110px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Platform","Key Pattern","Verdict"].map(h => (
@@ -702,14 +730,14 @@ export default function GeneaIOCaseStudy() {
             <div className="space-y-4">
               {[
                 {
-                  v:"v1", title:"Full-Width Screen + Centre Modal", status:"Failed",
+                  v:"v1", title:"Full-width screen + centre modal", status:"Failed",
                   why:"A single-column screen exposed all 15+ fields at once with no step separation. No way to tell which fields belonged to which logical step. Revert appeared indistinguishable from a summary. A Browse Templates centre modal was designed in parallel — users couldn't distinguish step ownership in the rule builder but the modal structure was well-validated.",
                   what:"Moved Add Automation into a two-column drawer: left 280px for metadata; right 480px for rule logic. Spatial separation reduced cross-panel confusion. Metadata-first completion emerged in 10/12 sessions. The Browse Templates centre modal was preserved intact into v3 — its WHEN/Source/Schedule/Action card structure was already correct.",
                 },
                 {
-                  v:"v2", title:"Two-Column Drawer + Step-Based Flow (Slide-Over)", status:"Partial",
+                  v:"v2", title:"Two-column drawer + step-based flow (slide-over)", status:"Partial",
                   why:"The right panel still presented all trigger and action fields as a flat, undifferentiated list — Trigger Type, Device Type, Devices, Event Type, Action Type — with no step grouping. Users understood left/right but couldn't distinguish where the trigger ended and the action began. Revert used identical visual treatment to forward trigger fields and showed only 2 of 5 required fields.",
-                  what:"Step-based progressive disclosure via a slide-over drawer (side sheet): Step 1 Where It Applies, Step 2 When It Happens, Step 3 Then Do This. Each step reveals its fields only after preceding required inputs are valid — reducing visible fields from 15+ to 3–5. The slide-over kept the rules list visible in the background. Amber Revert zone with full 5-field parity drove 492% awareness improvement. Task completion +18pp.",
+                  what:"Step-based progressive disclosure via a slide-over drawer (side sheet): Step 1 Where It Applies, Step 2 When It Happens, Step 3 Then Do This. Each step reveals its fields only after preceding required inputs are valid — reducing visible fields from 15+ to 3–5. The slide-over kept the rules list visible in the background. Amber Revert zone with full 5-field parity raised Revert awareness from 9% to 71%. Task completion +18pp.",
                 },
               ].map((v, i) => (
                 <FadeUp key={v.v} delay={i * 0.08}>
@@ -745,7 +773,7 @@ export default function GeneaIOCaseStudy() {
           {/* ── Solution Screens — TABBED ─────────── */}
           <section id="solutions" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Solution Screens</SectionLabel>
+              <SectionLabel>Solution screens</SectionLabel>
               <H2>Three screens that show the thinking.</H2>
               <Body className="mb-10">
                 Each screen solves a specific failure mode. Annotated with before, after, and the design decision that drove the change.
@@ -816,7 +844,7 @@ export default function GeneaIOCaseStudy() {
           {/* ── Before & After ────────────────────── */}
           <section id="beforeafter" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Before &amp; After</SectionLabel>
+              <SectionLabel>Before &amp; after</SectionLabel>
               <H2>Two screens. Eleven audit violations resolved.</H2>
               <Body className="mb-10">
                 Side-by-side comparison of the highest-impact changes — the Automation Listing and the Add Automation Drawer — with the specific audit violations each solution addressed.
@@ -925,7 +953,7 @@ export default function GeneaIOCaseStudy() {
           {/* ── Future Scope ──────────────────────── */}
           <section id="future" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Future Scope</SectionLabel>
+              <SectionLabel>Future scope</SectionLabel>
               <H2>What comes next.</H2>
               <Body className="mb-10">
                 Sequenced as a product backlog. Browse Templates (Automation Templates Library) and Revert Automation Engine are the two highest-priority items — template usage was 41% of post-launch sessions; Revert Automation is the 2nd most-requested Canny feature.
@@ -934,12 +962,12 @@ export default function GeneaIOCaseStudy() {
 
             <div className="space-y-0">
               {[
-                { m:"Milestone 1 · Immediate", t:"Browse Templates — Automation Templates Library",  b:"The centre modal first designed in v1 becomes a full Automation Template Library: expanded scenario categories, template preview with full configuration visible before applying, and one-click apply that pre-fills the drawer at Step 1. 41% of post-launch sessions used templates as the primary entry point even with an incomplete catalogue." },
-                { m:"Milestone 2",             t:"Revert Automation Engine",                         b:"Exposes Revert — When + Revert — Then step pairs in the Add Automation drawer. A counter-event triggers the inverse action automatically. Amber accent strip + Revert chip separate it from primary logic. 2nd most-requested post-launch (18 Canny upvotes). Currently requires two linked automations — the top config error." },
-                { m:"Milestone 2",             t:"Automation Execution Status Layer",                b:"Add a Last Run status chip on every rule row — Success, Failed, Never, Queued. Click opens Audit Log filtered to that rule. Zero operational visibility post-configuration is the root cause of the largest remaining support ticket category." },
-                { m:"Milestone 2",             t:"Faceted Filter & Search",                    b:"Replace single search box with faceted filters: Location (multiselect), Automation Type, Status, Last Updated (date range). Enterprise accounts manage 200+ rules across 50+ locations. Flat search becomes unusable at scale." },
-                { m:"Milestone 3",             t:"Scenario-First Automation Creation",               b:'A \u201cWhat do you want to happen when\u2026?\u201d intent-matching flow that pattern-matches to a template before the form opens. Could close the remaining task-completion gap and eliminate Mercury vocabulary barriers without requiring API literacy.' },
-                { m:"Milestone 3",             t:"User-Level Access Logic",                    b:"Allow rules to trigger based on specific users, user groups, or access levels \u2014 not only device events. Aurora Arm/Disarm and First-Person-In enterprise configurations are currently impossible without this. The largest enterprise feature gap in the module." },
+                { m:"Milestone 1 · Immediate", t:"Browse templates — automation templates library",  b:"The centre modal first designed in v1 becomes a full Automation Template Library: expanded scenario categories, template preview with full configuration visible before applying, and one-click apply that pre-fills the drawer at Step 1. 41% of post-launch sessions used templates as the primary entry point even with an incomplete catalogue." },
+                { m:"Milestone 2",             t:"Revert automation engine",                         b:"Exposes Revert — When + Revert — Then step pairs in the Add Automation drawer. A counter-event triggers the inverse action automatically. Amber accent strip + Revert chip separate it from primary logic. 2nd most-requested post-launch (18 Canny upvotes). Currently requires two linked automations — the top config error." },
+                { m:"Milestone 2",             t:"Automation execution status layer",                b:"Add a Last Run status chip on every rule row — Success, Failed, Never, Queued. Click opens Audit Log filtered to that rule. Zero operational visibility post-configuration is the root cause of the largest remaining support ticket category." },
+                { m:"Milestone 2",             t:"Faceted filter & search",                    b:"Replace single search box with faceted filters: Location (multiselect), Automation Type, Status, Last Updated (date range). Enterprise accounts manage 200+ rules across 50+ locations. Flat search becomes unusable at scale." },
+                { m:"Milestone 3",             t:"Scenario-first automation creation",               b:'A \u201cWhat do you want to happen when\u2026?\u201d intent-matching flow that pattern-matches to a template before the form opens. Could close the remaining task-completion gap and eliminate Mercury vocabulary barriers without requiring API literacy.' },
+                { m:"Milestone 3",             t:"User-level access logic",                    b:"Allow rules to trigger based on specific users, user groups, or access levels \u2014 not only device events. Aurora Arm/Disarm and First-Person-In enterprise configurations are currently impossible without this. The largest enterprise feature gap in the module." },
               ].map((f, i) => (
                 <FadeUp key={f.t} delay={i * 0.06}>
                   <motion.div
@@ -973,7 +1001,7 @@ export default function GeneaIOCaseStudy() {
                 { n:"02", t:"Empty states are onboarding moments, not failure states",
                   b:"Treating the zero-state as an active entry point turned the module's dead end into its most-used first path for new users, over-delivering click-through by 16 percentage points." },
                 { n:"03", t:"Colour zones communicate structural differences more effectively than labels alone",
-                  b:"The amber Revert zone drove a 492% awareness improvement because users associated the colour with 'something different is happening here' before reading a word." },
+                  b:"The amber Revert zone lifted Revert awareness from 9% to 71% because users associated the colour with 'something different is happening here' before reading a word." },
                 { n:"04", t:"Vocabulary barriers cannot be solved by structural redesign alone",
                   b:"Time-on-task missed its target because users spent 82 seconds on the Trigger Type field reading Mercury API terminology. Structural correctness is a prerequisite; vocabulary translation is the next layer." },
               ].map((r, i) => (

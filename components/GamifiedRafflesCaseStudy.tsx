@@ -13,9 +13,9 @@ const NAV_SECTIONS = [
   { id: "process",     label: "Process"          },
   { id: "research",    label: "Research"         },
   { id: "iterations",  label: "Iterations"       },
-  { id: "solutions",   label: "Solution Screens" },
-  { id: "beforeafter", label: "Before & After"   },
-  { id: "future",      label: "Future Scope"     },
+  { id: "solutions",   label: "Solution screens" },
+  { id: "beforeafter", label: "Before & after"   },
+  { id: "future",      label: "Future scope"     },
   { id: "tradeoffs",   label: "Tradeoffs"        },
   { id: "reflection",  label: "Reflection"       },
 ];
@@ -803,11 +803,11 @@ export default function GamifiedRafflesCaseStudy() {
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {[
-                    { v: "$750K", l: "Raised Post-Launch" },
-                    { v: "91%",  l: "Onboarding Completion" },
-                    { v: "83%",  l: "Listing Completion" },
-                    { v: "1%",   l: "Proceeds to Charity" },
-                    { v: "4×",   l: "Repeat Entry Rate" },
+                    { v: "$750K", l: "Raised post-launch" },
+                    { v: "91%",  l: "Onboarding completion" },
+                    { v: "83%",  l: "Listing completion" },
+                    { v: "1%",   l: "Proceeds to charity" },
+                    { v: "4×",   l: "Repeat entry rate" },
                     { v: "<90s", l: "Avg. Time to Publish" },
                   ].map((o, i) => (
                     <motion.div
@@ -953,19 +953,19 @@ export default function GamifiedRafflesCaseStudy() {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {[
-                { n:"01", t:"Market Research",       d:"Benchmarked eBay, Depop, StockX, NTWRK, Whatnot"     },
-                { n:"02", t:"User Interviews",        d:"12 collectors across sneakers, cards, fashion, vinyl" },
-                { n:"03", t:"Jobs-to-be-Done Map",    d:"3 user types — Buyer, Seller, Charity — 9 JTBDs"     },
-                { n:"04", t:"Concept Framing",        d:"Entry fee raffle vs. auction vs. group buy explored"  },
-                { n:"05", t:"Information Architecture",d:"6-screen IA: Onboarding, Feeds, Detail, Host, Create, Wallet" },
-                { n:"06", t:"Low-Fi Wireframes",      d:"3 layout directions × 6 screens each"               },
-                { n:"07", t:"Usability Testing R1",   d:"5 users — discovery flow + entry conversion"         },
+                { n:"01", t:"Market research",       d:"Benchmarked eBay, Depop, StockX, NTWRK, Whatnot"     },
+                { n:"02", t:"User interviews",        d:"12 collectors across sneakers, cards, fashion, vinyl" },
+                { n:"03", t:"Jobs-to-be-done map",    d:"3 user types — Buyer, Seller, Charity — 9 JTBDs"     },
+                { n:"04", t:"Concept framing",        d:"Entry fee raffle vs. auction vs. group buy explored"  },
+                { n:"05", t:"Information architecture",d:"6-screen IA: Onboarding, Feeds, Detail, Host, Create, Wallet" },
+                { n:"06", t:"Low-fi wireframes",      d:"3 layout directions × 6 screens each"               },
+                { n:"07", t:"Usability testing R1",   d:"5 users — discovery flow + entry conversion"         },
                 { n:"08", t:"Iteration",              d:"Host profile prominence, card entry fee transparency" },
-                { n:"09", t:"Hi-Fi Figma Build",      d:"6 core screens, component library, dark + light"     },
-                { n:"10", t:"Usability Testing R2",   d:"7 users — Create Play flow + odds transparency"      },
-                { n:"11", t:"Final Iteration",        d:"Opinionated defaults, 3-step Create Play"            },
-                { n:"12", t:"React Native Build",     d:"iOS + Android, Expo, cross-platform components"      },
-                { n:"13", t:"Launch & Measure",       d:"Beta cohort: 40 users, 3-week sprint"                },
+                { n:"09", t:"Hi-fi Figma build",      d:"6 core screens, component library, dark + light"     },
+                { n:"10", t:"Usability testing R2",   d:"7 users — Create Play flow + odds transparency"      },
+                { n:"11", t:"Final iteration",        d:"Opinionated defaults, 3-step Create Play"            },
+                { n:"12", t:"React Native build",     d:"iOS + Android, Expo, cross-platform components"      },
+                { n:"13", t:"Launch & measure",       d:"Beta cohort: 40 users, 3-week sprint"                },
               ].map((s, i) => (
                 <HoverCard key={s.n}>
                   <motion.div
@@ -1038,7 +1038,7 @@ export default function GamifiedRafflesCaseStudy() {
 
             {/* Key signals */}
             <FadeUp delay={0.1}>
-              <SectionLabel>Key Research Signals</SectionLabel>
+              <SectionLabel>Key research signals</SectionLabel>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["User Type","Finding","Priority"].map(h => (
@@ -1125,7 +1125,7 @@ export default function GamifiedRafflesCaseStudy() {
           {/* ── Solution Screens ────────────────────── */}
           <section id="solutions" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Solution Screens</SectionLabel>
+              <SectionLabel>Solution screens</SectionLabel>
               <H2>Six screens that define the experience.</H2>
               <Body className="mb-10">
                 Each screen solves a specific failure from the research. Annotated with before, after, and the design decision behind each change.
@@ -1191,7 +1191,7 @@ export default function GamifiedRafflesCaseStudy() {
           {/* ── Before & After ──────────────────────── */}
           <section id="beforeafter" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Before &amp; After</SectionLabel>
+              <SectionLabel>Before &amp; after</SectionLabel>
               <H2>From a marketplace that rewards speed to one that rewards participation.</H2>
               <Body className="mb-10">
                 The most fundamental shift wasn&rsquo;t visual — it was mechanical. Replacing the first-come-first-served model with a transparent entry system changed what it felt like to buy and sell.
@@ -1232,7 +1232,7 @@ export default function GamifiedRafflesCaseStudy() {
           {/* ── Future Scope ────────────────────────── */}
           <section id="future" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Future Scope</SectionLabel>
+              <SectionLabel>Future scope</SectionLabel>
               <H2>Four things that didn&rsquo;t make v1.</H2>
               <Body className="mb-10">
                 Scoped out deliberately — not because they weren&rsquo;t important, but because validating the core mechanic came first.
@@ -1244,7 +1244,7 @@ export default function GamifiedRafflesCaseStudy() {
                 { n:"01", t:"Live Play format",         d:"Time-limited plays broadcast live — host reveals the item on video, entries open for 60 seconds, winner drawn on-stream. Validated interest from 8/12 research participants. Requires streaming infrastructure." },
                 { n:"02", t:"Group Plays",              d:"Multiple buyers pool entries on the same play, splitting the item or sharing the win. Particularly relevant for trading card collectors. Requires a split-payment and co-ownership design system." },
                 { n:"03", t:"Charity dashboard",        d:"Give charities visibility into their Playfora-generated donations in real time — a live feed of plays contributing to them. Builds trust and gives charities a reason to promote the platform." },
-                { n:"04", t:"Play Host verification",   d:"Verification badge for hosts with a track record of completed plays and positive reviews. Reduces fraud risk as the platform scales. Designed but deferred — requires a manual review workflow." },
+                { n:"04", t:"Play host verification",   d:"Verification badge for hosts with a track record of completed plays and positive reviews. Reduces fraud risk as the platform scales. Designed but deferred — requires a manual review workflow." },
               ].map((f, i) => (
                 <HoverCard key={f.n}>
                   <FadeUp delay={i * 0.06}>

@@ -1,3 +1,4 @@
+import Metric from "@/components/Metric";
 import { projects } from "@/lib/projects";
 
 /* At a glance. The first block of every case study, so a reader gets the
@@ -13,7 +14,12 @@ export default function CaseTLDR({ slug }: { slug: string }) {
         <div className="tldr__cell tldr__cell--wide"><dt>Problem</dt><dd>{p.challenge}</dd></div>
         <div className="tldr__cell"><dt>My role</dt><dd>{p.role}</dd></div>
         <div className="tldr__cell"><dt>Context</dt><dd>{p.subtitle} · {p.year}</dd></div>
-        {p.metric && <div className="tldr__cell tldr__cell--result"><dt>Result</dt><dd>{p.metric}</dd></div>}
+        {(p.headline || p.metric) && (
+          <div className="tldr__cell tldr__cell--result">
+            <dt>Result</dt>
+            <dd>{p.headline ? <Metric m={p.headline} size="lg" /> : p.metric}</dd>
+          </div>
+        )}
       </dl>
       <nav className="tldr__jump" aria-label="Jump to">
         <a href="#problem">The problem</a>

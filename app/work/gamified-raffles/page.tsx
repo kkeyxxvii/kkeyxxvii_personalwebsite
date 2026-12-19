@@ -3,7 +3,7 @@ import GamifiedRafflesCaseStudy from "@/components/GamifiedRafflesCaseStudy";
 import PasswordGate from "@/components/PasswordGate";
 
 export const metadata: Metadata = {
-  title: "Gamified Fundraising Raffles | Kartikey Panchal",
+  title: "Gamified fundraising raffles | Kartikey Panchal",
   description:
     "NDA-protected case study. Connect with Kartikey for a personal walkthrough.",
 };
@@ -16,7 +16,7 @@ export default function GamifiedRafflesPage() {
     <PasswordGate
       password={CASE_STUDY_PASSWORD}
       storageKey="playfora-unlocked"
-      title="Gamified Fundraising Raffles"
+      title="Gamified fundraising raffles"
       subtitle="This case study is protected under a non-disclosure agreement. Enter the password to read, or connect with me directly for a personal walkthrough."
       contactHref="https://www.linkedin.com/in/kkeyxxvii"
     >

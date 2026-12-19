@@ -3,7 +3,7 @@ import RentalMarketplaceCaseStudy from "@/components/RentalMarketplaceCaseStudy"
 import PasswordGate from "@/components/PasswordGate";
 
 export const metadata: Metadata = {
-  title: "Next-Gen B2B Rental Marketplace Platform | Kartikey Panchal",
+  title: "Next-gen B2B rental marketplace platform | Kartikey Panchal",
   description:
     "Case study: End-to-end design of Workorbits — a Next-Gen B2B marketplace platform for on-demand temporary staff and venue bookings. Website, webapp, mobile app, and design system.",
 };
@@ -15,7 +15,7 @@ export default function RentalMarketplacePage() {
     <PasswordGate
       password={CASE_STUDY_PASSWORD}
       storageKey="rental-marketplace-unlocked"
-      title="Next-Gen B2B Rental Marketplace Platform"
+      title="Next-gen B2B rental marketplace platform"
       subtitle="End-to-end design for Workorbits — field-ops webapp, mobile app, marketing website, and design system. Enter the password to read, or connect with me directly."
       contactHref="https://www.linkedin.com/in/kkeyxxvii"
     >

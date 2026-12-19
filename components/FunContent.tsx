@@ -396,7 +396,7 @@ function UpLabsThumb() {
 /* ── Project data ─────────────────────────────────────────── */
 const funProjects: FunProject[] = [
   {
-    title: "Panorama — Life Visualization App",
+    title: "Panorama — life visualization app",
     subtitle: "Figma Make-a-thon 2026 · Contra Contest",
     url: "https://www.notion.so/Panorama-Life-Visualization-App-35c95e81b1a48016963df5c75585ccfe?source=copy_link",
     color: "#0d1117",
@@ -404,7 +404,7 @@ const funProjects: FunProject[] = [
     media: { type: "node", element: <PanoramaThumb /> },
   },
   {
-    title: "Bloom & Bond — Pregnancy Wellness App",
+    title: "Bloom & Bond — pregnancy wellness app",
     subtitle: "In Development · React PWA · 2026",
     url: "#",
     color: "#fdeef4",

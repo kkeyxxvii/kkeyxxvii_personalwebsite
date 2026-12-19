@@ -121,6 +121,7 @@ export default function FooterWordmark() {
   return (
     <div
       aria-hidden="true"
+      className="fwm"
       style={{
         width: "100%",
         lineHeight: 0,
@@ -145,12 +146,13 @@ export default function FooterWordmark() {
           strokeWidth={1.2}
           vectorEffect="non-scaling-stroke"
           opacity={0.85}
+          className="fwm__x"
           style={{ transition: settle }}
         />
 
         {/* Bezier handles */}
         {CTRLS.map((h, i) => (
-          <g key={`h${i}`}>
+          <g key={`h${i}`} className="fwm__x">
             <line
               x1={h.x} y1={h.y} x2={h.x} y2={h.y}
               stroke={BLUE} strokeWidth={1} vectorEffect="non-scaling-stroke" opacity={0.6}
@@ -171,7 +173,7 @@ export default function FooterWordmark() {
              show it is grabbable: it grows and fills on approach. */
           const side = warm ? ANCHOR * 1.5 : ANCHOR;
           return (
-            <g key={`n${i}`}>
+            <g key={`n${i}`} className="fwm__x">
               <rect
                 x={x - side / 2} y={y - side / 2}
                 width={side} height={side}
@@ -204,6 +206,7 @@ export default function FooterWordmark() {
           return (
             <g
               key={`l${i}`}
+              className="fwm__x"
               transform={`translate(${x + ANCHOR * 0.8} ${y + dy})`}
               style={{ transition: settle }}
             >

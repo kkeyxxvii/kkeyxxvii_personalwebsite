@@ -13,9 +13,9 @@ const NAV_SECTIONS = [
   { id: "process",     label: "Process"          },
   { id: "research",    label: "Research"         },
   { id: "iterations",  label: "Iterations"       },
-  { id: "solutions",   label: "Solution Screens" },
-  { id: "beforeafter", label: "Before & After"   },
-  { id: "future",      label: "Future Scope"     },
+  { id: "solutions",   label: "Solution screens" },
+  { id: "beforeafter", label: "Before & after"   },
+  { id: "future",      label: "Future scope"     },
   { id: "tradeoffs",   label: "Tradeoffs"        },
   { id: "reflection",  label: "Reflection"       },
 ];
@@ -234,7 +234,7 @@ const SCREENS = [
     ),
   },
   {
-    label: "Accessibility Controls",
+    label: "Accessibility controls",
     num: "05",
     subtitle: "GIGW Accessibility Toolbar",
     before: "No accessibility controls whatsoever. No way to increase text size, change contrast, or access a site map. The site failed every GIGW accessibility requirement — no skip links, no text resize, no high contrast mode.",
@@ -326,12 +326,12 @@ export default function IRDAICaseStudy() {
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {[
-                    { v: "50%",  l: "Accessibility Improvement" },
-                    { v: "25%",  l: "User Retention Boost"      },
-                    { v: "40%",  l: "Complaint Filing Time ↓"   },
-                    { v: "60%",  l: "Mobile Traffic Increase"   },
-                    { v: "847",  l: "Violations Fixed"          },
-                    { v: "7.2:1",l: "Final Contrast Ratio"      },
+                    { v: "50%",  l: "Accessibility improvement" },
+                    { v: "25%",  l: "User retention boost"      },
+                    { v: "40%",  l: "Complaint filing time ↓"   },
+                    { v: "60%",  l: "Mobile traffic increase"   },
+                    { v: "847",  l: "Violations fixed"          },
+                    { v: "7.2:1",l: "Final contrast ratio"      },
                   ].map((o, i) => (
                     <motion.div
                       key={o.l}
@@ -493,7 +493,7 @@ export default function IRDAICaseStudy() {
                   d: "Component-first design in Figma. Built a fully accessible component library with documented contrast ratios, focus states, ARIA patterns, and responsive breakpoints. 5 responsive breakpoints designed and annotated. All components tested against WCAG 2.1 AA and GIGW v2.",
                 },
                 {
-                  n: "Phase 04", t: "Handoff + Guidance", dates: "Week 17–20",
+                  n: "Phase 04", t: "Handoff + guidance", dates: "Week 17–20",
                   d: "Developer handoff with annotated Figma specs. Guided IRDAI&rsquo;s internal development team through implementation via weekly review sessions, providing written remediation guidance for each accessibility criterion and signing off on each page template after testing.",
                 },
               ].map((s, i) => (
@@ -571,7 +571,7 @@ export default function IRDAICaseStudy() {
 
             {/* Key signals */}
             <FadeUp delay={0.1}>
-              <SectionLabel>Key Research Signals</SectionLabel>
+              <SectionLabel>Key research signals</SectionLabel>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["User Type","Finding","Priority"].map(h => (
@@ -658,7 +658,7 @@ export default function IRDAICaseStudy() {
           {/* ── Solution Screens ────────────────────── */}
           <section id="solutions" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Solution Screens</SectionLabel>
+              <SectionLabel>Solution screens</SectionLabel>
               <H2>Five screens that define the redesign.</H2>
               <Body className="mb-10">
                 Each screen solves a specific failure from the audit. Annotated with before, after, and the design decision behind each change.
@@ -724,7 +724,7 @@ export default function IRDAICaseStudy() {
           {/* ── Before & After ──────────────────────── */}
           <section id="beforeafter" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Before &amp; After</SectionLabel>
+              <SectionLabel>Before &amp; after</SectionLabel>
               <H2>From a broken public utility to a WCAG 2.1 AA compliant service.</H2>
               <Body className="mb-10">
                 The most significant shifts were measurable. Three dimensions tell the story most clearly: contrast ratios, navigation complexity, and responsive breakpoints. Each represents a category of exclusion that was fully resolved.
@@ -767,7 +767,7 @@ export default function IRDAICaseStudy() {
           {/* ── Future Scope ────────────────────────── */}
           <section id="future" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Future Scope</SectionLabel>
+              <SectionLabel>Future scope</SectionLabel>
               <H2>Five things designed but not yet shipped.</H2>
               <Body className="mb-10">
                 Scoped out of this engagement — not because they weren&rsquo;t important, but because government procurement cycles and IRDAI&rsquo;s internal capacity constrained scope. Each is designed and documented, ready for a future phase.

@@ -13,9 +13,9 @@ const NAV_SECTIONS = [
   { id: "process",     label: "Process"          },
   { id: "research",    label: "Research"         },
   { id: "iterations",  label: "Iterations"       },
-  { id: "solutions",   label: "Solution Screens" },
-  { id: "beforeafter", label: "Before & After"   },
-  { id: "future",      label: "Future Scope"     },
+  { id: "solutions",   label: "Solution screens" },
+  { id: "beforeafter", label: "Before & after"   },
+  { id: "future",      label: "Future scope"     },
   { id: "tradeoffs",   label: "Tradeoffs"        },
   { id: "reflection",  label: "Reflection"       },
 ];
@@ -150,7 +150,7 @@ function ScreenFrame({ src, alt }: { src: string; alt: string }) {
 /* ═══════════════════════════════════════════════════ */
 const SCREENS = [
   {
-    label: "Marketing Website",
+    label: "Marketing website",
     num: "01",
     subtitle: "House of Agents — AI Workforce Hero",
     before: "No product-market-fit communication — early landing page failed to explain the 'AI agent that autonomously calls your leads' concept. Bounce rate exceeded 85%. Visitors understood the technology but not the immediate business value.",
@@ -177,7 +177,7 @@ const SCREENS = [
     screen: <ScreenFrame src="/case-studies/house-of-agents/screen-03-projects.png" alt="House of Agents projects list — lead and call analytics table" />,
   },
   {
-    label: "Build Your Agent",
+    label: "Build your agent",
     num: "04",
     subtitle: "5-Step Agent Configuration Wizard",
     before: "Deploying an AI calling agent required engineering support — no self-serve setup existed. A single agent configuration took 2–3 days of back-and-forth with the technical team. Non-technical sales managers were entirely blocked.",
@@ -186,7 +186,7 @@ const SCREENS = [
     screen: <ScreenFrame src="/case-studies/house-of-agents/screen-04-build-agent.png" alt="House of Agents — Build Your Agent 5-step wizard" />,
   },
   {
-    label: "Lead Results",
+    label: "Lead results",
     num: "05",
     subtitle: "AI Lead Search — Qualification + Match Score",
     before: "Lead sourcing was fully manual — scraping LinkedIn, qualifying over email chains, tracking status in spreadsheets. 4–6 hours per 100 leads, with no consistency in qualification criteria across team members.",
@@ -207,7 +207,7 @@ const BEFORE_AFTER = [
     after: "4-step task checklist + live AI activity feed showing 'Arya called 29 leads and booked 4 meetings.' Users reach the 'aha moment' in the first session. Setup completion tripled.",
   },
   {
-    label: "Lead Sourcing",
+    label: "Lead sourcing",
     headers: ["Before", "After"],
     before: "Manual LinkedIn scraping, email qualification, spreadsheet tracking. 4–6 hours per 100 leads. No consistency in qualification criteria. Results varied by sales rep.",
     after: "AI-powered lead search returns qualified prospects with match scores (99%), contact details, and LinkedIn profiles in minutes. One-click outreach from the results panel. 90% time reduction.",
@@ -253,7 +253,7 @@ export default function HouseOfAgentsCaseStudy() {
               transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               style={{ fontFamily: SERIF, fontSize: "clamp(2rem,4vw,3rem)", fontWeight: 400, color: BODY_COLOR, lineHeight: 1.15, marginBottom: "1.5rem" }}
             >
-              AI Workforce Platform<br />for Sales Teams
+              AI workforce platform<br />for sales teams
             </motion.h1>
 
             {/* Hero cover */}
@@ -271,7 +271,7 @@ export default function HouseOfAgentsCaseStudy() {
               {/* Orange glow */}
               <div style={{ position: "absolute", top: "30%", left: "50%", transform: "translateX(-50%)", width: 200, height: 100, background: `radial-gradient(ellipse, ${BRAND}18 0%, transparent 70%)`, filter: "blur(20px)" }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center gap-4">
-                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.35)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
+                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.62)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
                   Website · Web App · AI Agent Builder
                 </p>
                 <motion.p
@@ -279,16 +279,16 @@ export default function HouseOfAgentsCaseStudy() {
                   transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                   style={{ fontFamily: SERIF, fontSize: "clamp(1.4rem,2.5vw,2rem)", color: "rgba(255,255,255,0.92)", fontWeight: 400, lineHeight: 1.25 }}
                 >
-                  AI Workforce Platform for Sales Teams
+                  AI workforce platform for sales teams
                 </motion.p>
-                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.45)" }}>
+                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.7)" }}>
                   House of Agents — Senior Designer, 2 designers, direct to CEO/Founder
                 </p>
                 <div className="flex flex-wrap justify-center gap-2 mt-2">
                   {[
-                    { v: "847+", l: "AI Calls Made"       },
-                    { v: "15m",  l: "Agent Setup Time"    },
-                    { v: "78%",  l: "Template Adoption"   },
+                    { v: "847+", l: "AI calls made"       },
+                    { v: "15m",  l: "Agent setup time"    },
+                    { v: "78%",  l: "Template adoption"   },
                   ].map((o, i) => (
                     <motion.div
                       key={o.l}
@@ -298,7 +298,7 @@ export default function HouseOfAgentsCaseStudy() {
                       style={{ border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.06)" }}
                     >
                       <span style={{ fontSize: 16, fontWeight: 600, color: "rgba(255,255,255,0.95)" }}>{o.v}</span>
-                      <span style={{ fontSize: 11, color: "rgba(255,255,255,0.4)" }}>{o.l}</span>
+                      <span style={{ fontSize: 11, color: "rgba(255,255,255,0.72)" }}>{o.l}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -352,7 +352,7 @@ export default function HouseOfAgentsCaseStudy() {
                         <Counter value={v} />
                       </p>
                       <p style={{ fontSize: 13, color: FADED, marginTop: 4 }}>{l}</p>
-                      <p style={{ fontFamily: MONO, fontSize: 11, color: "rgba(232,67,46,0.6)", marginTop: 2, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{s}</p>
+                      <p style={{ fontFamily: MONO, fontSize: 11, color: "var(--hoa-accent-ink, #B4321F)", marginTop: 2, textTransform: "uppercase", letterSpacing: "-0.01em" }}>{s}</p>
                     </div>
                   ))}
                 </div>
@@ -549,7 +549,7 @@ export default function HouseOfAgentsCaseStudy() {
           {/* ── Solution Screens ────────────────────── */}
           <section id="solutions" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Solution Screens</SectionLabel>
+              <SectionLabel>Solution screens</SectionLabel>
               <H2>Five surfaces that define the platform.</H2>
               <Body className="mb-10">
                 Each screen addresses a specific failure from research — from trust and transparency to configuration accessibility and lead qualification visibility.
@@ -610,7 +610,7 @@ export default function HouseOfAgentsCaseStudy() {
           {/* ── Before & After ──────────────────────── */}
           <section id="beforeafter" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Before & After</SectionLabel>
+              <SectionLabel>Before & after</SectionLabel>
               <H2>The two highest-impact design changes.</H2>
             </FadeUp>
 
@@ -656,17 +656,17 @@ export default function HouseOfAgentsCaseStudy() {
           {/* ── Future Scope ────────────────────────── */}
           <section id="future" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Future Scope</SectionLabel>
+              <SectionLabel>Future scope</SectionLabel>
               <H2>What comes next for the platform.</H2>
             </FadeUp>
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
-                { m: "Milestone 1",  t: "Mobile Companion App",          b: "Sales managers receive real-time push notifications when Arya books a meeting or completes a call. Quick review of call transcripts and lead status on the go. Highest-voted feature request from active users." },
-                { m: "Milestone 1",  t: "Agent Performance Analytics",   b: "Per-agent call quality scores, talk-to-listen ratio, objection handling metrics, and A/B comparison between agent configurations. The data to continuously improve AI performance." },
-                { m: "Milestone 2",  t: "Multi-Language Agent Support",  b: "Arya speaks Hindi, Spanish, and Mandarin. Opens House of Agents to non-English B2B markets — India, LATAM, and Southeast Asia — with the same self-serve configuration model." },
-                { m: "Milestone 2",  t: "Call Script A/B Testing",       b: "Run two versions of a calling script simultaneously and let the platform surface which one converts better. Closes the loop between agent configuration and measurable outcomes." },
-                { m: "Milestone 3",  t: "CRM Native Integrations",       b: "Bi-directional sync with Salesforce, HubSpot, and Pipedrive. Every call Arya makes automatically logged, every meeting booked synced. Eliminates all manual CRM entry." },
+                { m: "Milestone 1",  t: "Mobile companion app",          b: "Sales managers receive real-time push notifications when Arya books a meeting or completes a call. Quick review of call transcripts and lead status on the go. Highest-voted feature request from active users." },
+                { m: "Milestone 1",  t: "Agent performance analytics",   b: "Per-agent call quality scores, talk-to-listen ratio, objection handling metrics, and A/B comparison between agent configurations. The data to continuously improve AI performance." },
+                { m: "Milestone 2",  t: "Multi-language agent support",  b: "Arya speaks Hindi, Spanish, and Mandarin. Opens House of Agents to non-English B2B markets — India, LATAM, and Southeast Asia — with the same self-serve configuration model." },
+                { m: "Milestone 2",  t: "Call script A/B testing",       b: "Run two versions of a calling script simultaneously and let the platform surface which one converts better. Closes the loop between agent configuration and measurable outcomes." },
+                { m: "Milestone 3",  t: "CRM native integrations",       b: "Bi-directional sync with Salesforce, HubSpot, and Pipedrive. Every call Arya makes automatically logged, every meeting booked synced. Eliminates all manual CRM entry." },
               ].map((item, i) => (
                 <HoverCard key={i}>
                   <FadeUp delay={i * 0.06}>

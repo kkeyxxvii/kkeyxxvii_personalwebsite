@@ -12,6 +12,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useChatContext } from "./ChatContext";
+import { EMAIL } from "@/lib/site";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { InformationCircleIcon, RefreshIcon, Cancel01Icon, ArrowUp01Icon, SparklesIcon } from "@hugeicons/core-free-icons";
 
@@ -90,6 +91,9 @@ export default function ChatPanel() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput]       = useState("");
   const [loading, setLoading]   = useState(false);
+  /* Per-answer feedback. Kept on this page only; a thumbs-down opens a
+     prefilled email so the wrong answer reaches Kartikey. */
+  const [rated, setRated]       = useState<Record<number, "up" | "down">>({});
   const [isDesktop, setIsDesktop] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef       = useRef<HTMLInputElement>(null);
@@ -218,13 +222,11 @@ export default function ChatPanel() {
           <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "0.5px solid rgba(var(--ink-rgb),0.08)" }}>
             <div className="flex items-center gap-2">
               <span className="kkey-title">KKEY<b>.AI</b></span>
-              <button title="AI that knows everything about Kartikey" className="text-[#b0b0b8] hover:text-[color:var(--ink-3)] transition-colors" tabIndex={-1}>
-                <IconInfo />
-              </button>
+              <span className="kkey-badge"><IconInfo />AI-generated, can be wrong</span>
             </div>
             <div className="flex items-center gap-4">
               <button
-                onClick={() => { setMessages([]); setInput(""); }}
+                onClick={() => { setMessages([]); setInput(""); setRated({}); }}
                 title="Clear conversation"
                 className="text-[#b0b0b8] hover:text-[color:var(--ink-3)] transition-colors cursor-pointer"
               >
@@ -256,8 +258,12 @@ export default function ChatPanel() {
               </div>
             ) : (
               <>
-                {messages.map((msg, i) => (
-                  <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+                {messages.map((msg, i) => {
+                  const unsure = msg.role === "assistant" && /^i['’]m not sure/i.test(msg.content.trim());
+                  const done = msg.role === "assistant" && msg.content && !(loading && i === messages.length - 1);
+                  const question = messages[i - 1]?.content ?? "";
+                  return (
+                  <div key={i} className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}>
                     <div
                       className={`max-w-[85%] rounded-2xl px-4 py-3 text-[13px] leading-relaxed ${
                         msg.role === "user" ? "" : "text-[color:var(--ink-2)]"
@@ -268,10 +274,31 @@ export default function ChatPanel() {
                         : { background: "rgba(var(--surface-rgb),0.82)", backdropFilter: "blur(20px) saturate(160%)", WebkitBackdropFilter: "blur(20px) saturate(160%)", border: "0.5px solid rgba(var(--ink-rgb),0.07)", boxShadow: "0 2px 8px rgba(0,0,0,0.05), inset 0 1px 0 rgba(var(--surface-rgb),0.8)" }
                       }
                     >
-                      {msg.content ? <RichText text={msg.content} /> : <TypingDots />}
+                      {unsure && <span className="kkey-unsure">Not sure</span>}
+                      {msg.content ? <RichText text={msg.content} /> : <><TypingDots /><span className="sr-only">KKEY.AI is writing</span></>}
                     </div>
+                    {done && (
+                      <div className="kkey-meta">
+                        <span>AI-generated</span>
+                        {unsure ? (
+                          <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Question from your portfolio")}&body=${encodeURIComponent(question)}`}>Ask Kartikey instead</a>
+                        ) : rated[i] ? (
+                          <span role="status">
+                            {rated[i] === "up" ? "Thanks for the feedback" : (
+                              <>Thanks. <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("KKEY.AI got this wrong")}&body=${encodeURIComponent(`Question: ${question}\n\nAnswer: ${msg.content}\n\nWhat was wrong:`)}`}>Tell Kartikey what was wrong</a></>
+                            )}
+                          </span>
+                        ) : (
+                          <span className="kkey-rate" role="group" aria-label="Was this answer right?">
+                            <button type="button" onClick={() => setRated((r) => ({ ...r, [i]: "up" }))} >Helpful</button>
+                            <button type="button" onClick={() => setRated((r) => ({ ...r, [i]: "down" }))} >Wrong answer</button>
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
-                ))}
+                  );
+                })}
                 <div ref={messagesEndRef} />
               </>
             )}

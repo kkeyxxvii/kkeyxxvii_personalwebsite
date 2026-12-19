@@ -27,7 +27,7 @@ export function ProjectCardLink({ p }: { p: Project }) {
       <p className="wk__cap">
         <span className="wk__name">{p.subtitle}</span>
         <span className="wk__sep" aria-hidden="true">/</span>
-        <span className="wk__meta">{p.categories[0]} {p.year}</span>
+        <span className="wk__meta">{p.categories.join(" · ")} · {p.year}</span>
         <ReadMarker slug={p.slug} />
       </p>
       <p className="wk__d">{p.title}</p>

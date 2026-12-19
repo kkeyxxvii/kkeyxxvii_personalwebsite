@@ -26,6 +26,18 @@ export default function ContactForm() {
   const [opened, setOpened] = useState(false);
   const [busy, setBusy] = useState(false);
   const [intent, setIntent] = useState<string | null>(null);
+  const [copied, setCopied] = useState<"" | "ok" | "fail">("");
+
+  /* For people who write from a webmail tab, not a mail app */
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied("ok");
+    } catch {
+      setCopied("fail");
+    }
+    window.setTimeout(() => setCopied(""), 4000);
+  }
   const subject = useRef<HTMLInputElement>(null);
   const message = useRef<HTMLTextAreaElement>(null);
   const hint = INTENTS.find((i) => i.id === intent)?.hint ?? "What you have in mind, in a sentence or two.";
@@ -116,9 +128,16 @@ export default function ContactForm() {
         <button type="submit" className="btn btn--heat" aria-busy={busy} aria-disabled={busy}>
           Open in my email app
         </button>
+        <button type="button" className="btn btn--secondary" onClick={copyEmail}>
+          {copied === "ok" ? "Email copied" : "Copy email"}
+        </button>
         <p role="status" className={opened && !busy ? "pg-success" : undefined} style={{ margin: 0, fontSize: 14, color: "var(--ink-2)", display: "flex", gap: 10, alignItems: "flex-start", flex: "1 1 260px" }}>
           {opened && !busy && <span className="pg-success__badge"><Check size={14} draw /></span>}
-          {busy
+          {copied === "ok"
+            ? `${EMAIL} is on your clipboard.`
+            : copied === "fail"
+            ? `Copy didn't work here. The address is ${EMAIL}.`
+            : busy
             ? "Opening your email app…"
             : opened
             ? `Your email app should now have the draft ready — press send there. Nothing opened? Write to ${EMAIL}.`

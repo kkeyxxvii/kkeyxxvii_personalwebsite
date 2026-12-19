@@ -13,9 +13,9 @@ const NAV_SECTIONS = [
   { id: "process",     label: "Process"          },
   { id: "research",    label: "Research"         },
   { id: "iterations",  label: "Iterations"       },
-  { id: "solutions",   label: "Solution Screens" },
-  { id: "beforeafter", label: "Before & After"   },
-  { id: "future",      label: "Future Scope"     },
+  { id: "solutions",   label: "Solution screens" },
+  { id: "beforeafter", label: "Before & after"   },
+  { id: "future",      label: "Future scope"     },
   { id: "tradeoffs",   label: "Tradeoffs"        },
   { id: "reflection",  label: "Reflection"       },
 ];
@@ -241,7 +241,7 @@ export default function CustomDashboardCaseStudy() {
   /* ─── SCREENS DATA ──────────────────────────────── */
   const SCREENS = [
     {
-      label:    "Custom Dashboard",
+      label:    "Custom dashboard",
       num:      "01",
       subtitle: "Drag-and-Drop Widget Grid",
       before:   "Fixed layout — hardcoded widgets, no reordering, no live feeds. Users navigated 4–5 separate modules to handle a single security incident.",
@@ -260,7 +260,7 @@ export default function CustomDashboardCaseStudy() {
       )
     },
     {
-      label:    "Add Widget",
+      label:    "Add widget",
       num:      "02",
       subtitle: "Side Drawer · Search + Category Sections",
       before:   "Add Widget via a plain dropdown list of widget names — no preview, no category grouping, no search. Users had to know the exact widget name to find what they needed.",
@@ -279,7 +279,7 @@ export default function CustomDashboardCaseStudy() {
       )
     },
     {
-      label:    "Configure Widget",
+      label:    "Configure widget",
       num:      "03",
       subtitle: "Per-Widget Config Modal",
       before:   "No per-widget configuration. All widgets showed all events and all doors regardless of user scope. Multi-site admins saw data they had no jurisdiction over mixed with their critical feeds.",
@@ -298,7 +298,7 @@ export default function CustomDashboardCaseStudy() {
       )
     },
     {
-      label:    "Empty Dashboard",
+      label:    "Empty dashboard",
       num:      "04",
       subtitle: "First-run onboarding",
       before:   '"No data yet." A blank page with zero guidance. 100% drop-off on first visit. New users had no entry point and no understanding of what the dashboard could do.',
@@ -339,7 +339,7 @@ export default function CustomDashboardCaseStudy() {
               transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               style={{ fontFamily: SERIF, fontSize: "clamp(2rem,4.5vw,3.25rem)", fontWeight: 400, color: BODY_COLOR, lineHeight: 1.1, marginBottom: "1.5rem" }}
             >
-              Custom Analytics Dashboard<br />for Enterprise Facility Managers
+              Custom analytics dashboard<br />for enterprise facility managers
             </motion.h1>
 
             {/* Hero cover */}
@@ -354,7 +354,7 @@ export default function CustomDashboardCaseStudy() {
                 backgroundSize: "48px 48px",
               }} />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center gap-5">
-                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.25)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
+                <p style={{ fontFamily: MONO, fontSize: 12, color: "rgba(255,255,255,0.62)", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
                   Genea Security × AntD 5.10
                 </p>
                 <p style={{ fontFamily: SERIF, fontSize: "clamp(1.4rem,2.5vw,2rem)", color: "rgba(255,255,255,0.88)", fontWeight: 400 }}>
@@ -362,12 +362,12 @@ export default function CustomDashboardCaseStudy() {
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {[
-                    { v: "+25%",  l: "Operational Efficiency" },
-                    { v: "-20%",  l: "Support Queries" },
-                    { v: "18+",   l: "Widget Types" },
-                    { v: "5",     l: "Dashboards per User" },
-                    { v: "<2s",   l: "Widget Load Time" },
-                    { v: "4.2×",  l: "Faster Incident Response" },
+                    { v: "+25%",  l: "Operational efficiency" },
+                    { v: "-20%",  l: "Support queries" },
+                    { v: "18+",   l: "Widget types" },
+                    { v: "5",     l: "Dashboards per user" },
+                    { v: "<2s",   l: "Widget load time" },
+                    { v: "4.2×",  l: "Faster incident response" },
                   ].map((o, i) => (
                     <motion.div
                       key={o.l}
@@ -377,7 +377,7 @@ export default function CustomDashboardCaseStudy() {
                       style={{ border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.04)" }}
                     >
                       <span style={{ fontSize: 13, fontWeight: 500, color: "rgba(255,255,255,0.88)" }}>{o.v}</span>
-                      <span style={{ fontSize: 10, color: "rgba(255,255,255,0.3)" }}>{o.l}</span>
+                      <span style={{ fontSize: 10, color: "rgba(255,255,255,0.72)" }}>{o.l}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -421,9 +421,9 @@ export default function CustomDashboardCaseStudy() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
               {[
-                { title: "Customisation Architecture",  body: "Design a widget system — Surveillance, Occupancy Analytics, Emergency Control, Device Health, User Management, Visitor Management — flexible enough for a 10-person fintech and a 500-door enterprise without exposing complexity to either." },
-                { title: "Real-time Integration",       body: "Live feeds change the information hierarchy of every widget. Static design patterns don't apply — the Access Logs Live Feed widget needed its own visual language distinct from the static Occupancy Analytics widgets." },
-                { title: "Operational Efficiency",      body: "Reduce the number of module navigations required for a single incident. The goal: see the Access Log, check the Alarm Console, and trigger an Emergency Plan — all without leaving the dashboard." },
+                { title: "Customisation architecture",  body: "Design a widget system — Surveillance, Occupancy Analytics, Emergency Control, Device Health, User Management, Visitor Management — flexible enough for a 10-person fintech and a 500-door enterprise without exposing complexity to either." },
+                { title: "Real-time integration",       body: "Live feeds change the information hierarchy of every widget. Static design patterns don't apply — the Access Logs Live Feed widget needed its own visual language distinct from the static Occupancy Analytics widgets." },
+                { title: "Operational efficiency",      body: "Reduce the number of module navigations required for a single incident. The goal: see the Access Log, check the Alarm Console, and trigger an Emergency Plan — all without leaving the dashboard." },
               ].map((c, i) => (
                 <FadeUp key={c.title} delay={i * 0.08}>
                   <p style={{ fontFamily: SERIF, fontSize: 18, fontWeight: 400, color: BODY_COLOR, marginBottom: 8 }}>{c.title}</p>
@@ -501,19 +501,19 @@ export default function CustomDashboardCaseStudy() {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {[
-                { n:"01", t:"PRD Intelligence",        d:"Decode 'customizable' from 8 customer interviews"  },
-                { n:"02", t:"Current State Audit",      d:"23 UX gaps across 4 dashboard use cases"          },
-                { n:"03", t:"Stakeholder Alignment",    d:"3 PM/Eng sessions, feasibility constraints locked" },
-                { n:"04", t:"Competitor Analysis",      d:"5 enterprise security platforms benchmarked"      },
-                { n:"05", t:"Research Synthesis",       d:"6 affinity clusters from interview transcripts"   },
-                { n:"06", t:"Widget Taxonomy",          d:"6 categories, 18+ types, priority matrix"         },
-                { n:"07", t:"User Flow Mapping",        d:"4 journeys: Setup, Daily Ops, Incident, Reporting"},
-                { n:"08", t:"Low-Fi Wireframes",        d:"3 layout systems × 4 states each"                 },
-                { n:"09", t:"High-Fi Production",       d:"15 widget designs + gallery + drag system"        },
-                { n:"10", t:"Customer Preview",         d:"2 enterprise customer feedback sessions"          },
+                { n:"01", t:"PRD intelligence",        d:"Decode 'customizable' from 8 customer interviews"  },
+                { n:"02", t:"Current state audit",      d:"23 UX gaps across 4 dashboard use cases"          },
+                { n:"03", t:"Stakeholder alignment",    d:"3 PM/Eng sessions, feasibility constraints locked" },
+                { n:"04", t:"Competitor analysis",      d:"5 enterprise security platforms benchmarked"      },
+                { n:"05", t:"Research synthesis",       d:"6 affinity clusters from interview transcripts"   },
+                { n:"06", t:"Widget taxonomy",          d:"6 categories, 18+ types, priority matrix"         },
+                { n:"07", t:"User flow mapping",        d:"4 journeys: Setup, Daily Ops, Incident, Reporting"},
+                { n:"08", t:"Low-fi wireframes",        d:"3 layout systems × 4 states each"                 },
+                { n:"09", t:"High-fi production",       d:"15 widget designs + gallery + drag system"        },
+                { n:"10", t:"Customer preview",         d:"2 enterprise customer feedback sessions"          },
                 { n:"11", t:"Iteration",                d:"2 rounds: widget density + gallery preview UX"    },
-                { n:"12", t:"Handoff Spec",             d:"Drag-and-drop, real-time, responsive, a11y"       },
-                { n:"13", t:"Impact Measurement",       d:"3-month post-launch tracking + ticket analysis"   },
+                { n:"12", t:"Handoff spec",             d:"Drag-and-drop, real-time, responsive, a11y"       },
+                { n:"13", t:"Impact measurement",       d:"3-month post-launch tracking + ticket analysis"   },
               ].map((s, i) => (
                 <HoverCard key={s.n}>
                   <motion.div
@@ -586,7 +586,7 @@ export default function CustomDashboardCaseStudy() {
 
             {/* Customer feedback */}
             <FadeUp delay={0.1}>
-              <SectionLabel>Key Customer Feedback</SectionLabel>
+              <SectionLabel>Key customer feedback</SectionLabel>
               <div className="rounded-xl overflow-hidden mb-10" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[160px_1fr_140px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Customer","Request","Priority"].map(h => (
@@ -595,8 +595,8 @@ export default function CustomDashboardCaseStudy() {
                 </div>
                 {[
                   { name: "Customer A · Fintech",        req: "Better filtering on the Access Logs Live Feed — hundreds of doors generate too much noise. The Alarm Console widget needs dismiss + escalate actions inline rather than navigating to the full Alarms module.", pri: "Critical",  pC: "rgba(220,38,38,0.07)",  pT: "var(--st-red)" },
-                  { name: "Customer B · Trading Firm",   req: "Exclude weekends from Occupancy Analytics — office operates Mon–Fri. Daily Arrival Insights and Global/Building Utilization charts are distorted by zero-activity weekend data.", pri: "High",     pC: "rgba(234,88,12,0.08)",  pT: "#ea580c" },
-                  { name: "Customer C · Property Mgmt",  req: "Multi-location comparison on one dashboard — manages offices globally, needs side-by-side Global/Building Daily Insights without switching location contexts.", pri: "High",     pC: "rgba(234,88,12,0.08)",  pT: "#ea580c" },
+                  { name: "Customer B · Trading Firm",   req: "Exclude weekends from Occupancy Analytics — office operates Mon–Fri. Daily Arrival Insights and Global/Building Utilization charts are distorted by zero-activity weekend data.", pri: "High",     pC: "rgba(234,88,12,0.08)",  pT: "#A3400A" },
+                  { name: "Customer C · Property Mgmt",  req: "Multi-location comparison on one dashboard — manages offices globally, needs side-by-side Global/Building Daily Insights without switching location contexts.", pri: "High",     pC: "rgba(234,88,12,0.08)",  pT: "#A3400A" },
                   { name: "Customer D · Enterprise",     req: "Role-enforced dashboard for security guards — admin-set layout guards can view but not modify. Also requested an office usage policy compliance widget under Occupancy Analytics.", pri: "Medium",   pC: "rgba(22,163,74,0.08)",  pT: "var(--st-green)" },
                 ].map((c, i, arr) => (
                   <motion.div
@@ -616,7 +616,7 @@ export default function CustomDashboardCaseStudy() {
 
             {/* Competitor analysis */}
             <FadeUp delay={0.1}>
-              <SectionLabel>Competitor Analysis — 5 Platforms</SectionLabel>
+              <SectionLabel>Competitor analysis — 5 platforms</SectionLabel>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[180px_1fr_110px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["Platform","Key Pattern","Verdict"].map(h => (
@@ -659,12 +659,12 @@ export default function CustomDashboardCaseStudy() {
             <div className="space-y-4">
               {[
                 {
-                  v: "v1", title: "Fixed-Width Widget Cards + Tab Navigation", status: "Failed",
+                  v: "v1", title: "Fixed-width widget cards + tab navigation", status: "Failed",
                   why: "Predefined widget sizes caused an information density mismatch. Large customers (200+ doors) needed dense data tables; small customers needed visual summary cards. One size fit neither. Tab navigation for switching between dashboards added 2+ clicks to every context switch. The empty state was a dead end — zero guidance on what to add or why.",
                   what: "Moved to a fluid grid system where widgets resize to their content. Replaced tab navigation with named dashboard tabs in the top bar — one click to switch. Redesigned the empty state as an active entry point with template quick-starts derived from the three most common customer profiles (Security Ops, Visitor Hub, Analytics Suite). Widget names aligned to actual module names: Access Logs Live Feed, Alarm Console, Door Monitor, Floor Plan.",
                 },
                 {
-                  v: "v2", title: "Fluid Grid + Slide-In Widget Gallery", status: "Partial",
+                  v: "v2", title: "Fluid grid + slide-in widget gallery", status: "Partial",
                   why: "Fluid grid solved widget density — widgets now resized correctly. The gallery slide-in worked well for discovery. BUT: the Add Widget flow required 3 clicks minimum (open gallery → select category → click add) and users couldn&apos;t preview widget behaviour before adding. 6/10 users added the wrong widget type. The gallery showed widget names and icons with no context of what data they contained.",
                   what: "Side drawer with a search bar and category sections (Surveillance, Occupancy Analytics, Emergency Control, Device Health, User Management, Visitor Management) — all widgets visible at a glance, no filter clicks required. Drag a widget card directly from the drawer onto the dashboard grid. Add Widget path reduced from 3 clicks to a single drag. Task completion improved by +22pp. 71% of first-time users chose a template over building from scratch.",
                 },
@@ -698,7 +698,7 @@ export default function CustomDashboardCaseStudy() {
           {/* ── Solution Screens — TABBED ─────────── */}
           <section id="solutions" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Solution Screens</SectionLabel>
+              <SectionLabel>Solution screens</SectionLabel>
               <H2>Four screens that show the thinking.</H2>
               <Body className="mb-10">
                 Each screen solves a specific failure mode. Annotated with before, after, and the design decision that drove the change.
@@ -764,7 +764,7 @@ export default function CustomDashboardCaseStudy() {
           {/* ── Before & After ────────────────────── */}
           <section id="beforeafter" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Before &amp; After</SectionLabel>
+              <SectionLabel>Before &amp; after</SectionLabel>
               <H2>Two screens. The same product — before and after the shift from fixed to flexible.</H2>
               <Body className="mb-10">
                 Side-by-side comparison of the highest-impact changes: the dashboard layout system and the widget discovery flow.
@@ -806,7 +806,7 @@ export default function CustomDashboardCaseStudy() {
                     </div>
                     {[
                       { title: "Drag-and-drop widget grid", body: "Widgets dragged from the Add Widget side drawer directly onto the dashboard grid. 'Customize' mode gates drag interactions to prevent accidental moves (reduced misclicks from 34% to 3%). Up to 5 named dashboards per user." },
-                      { title: "Access Logs Live Feed under 1 second", body: "The Access Logs Live Feed widget is the centrepiece — real-time polling with a LIVE badge and pulse indicator. Users who saw live log data within 5 s had 4× higher 30-day retention." },
+                      { title: "Access logs live feed under 1 second", body: "The Access Logs Live Feed widget is the centrepiece — real-time polling with a LIVE badge and pulse indicator. Users who saw live log data within 5 s had 4× higher 30-day retention." },
                       { title: "Multiple named dashboards", body: "Security Ops, Visitor Hub, Analytics Suite — each with its own layout and widget set chosen from 6 categories: Surveillance, Occupancy Analytics, Emergency Control, Device Health, User Management, Visitor Management." },
                     ].map((s) => (
                       <div key={s.title} className="mb-5">
@@ -873,7 +873,7 @@ export default function CustomDashboardCaseStudy() {
           {/* ── Future Scope ──────────────────────── */}
           <section id="future" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Future Scope</SectionLabel>
+              <SectionLabel>Future scope</SectionLabel>
               <H2>What comes next.</H2>
               <Body className="mb-10">
                 Sequenced as a product backlog. Cross-location dashboard templates and role-enforced layouts are the two highest-priority items — both were top-3 enterprise requests in post-launch feedback.
@@ -882,12 +882,12 @@ export default function CustomDashboardCaseStudy() {
 
             <div className="space-y-0">
               {[
-                { m: "Milestone 1 · Immediate", t: "Cross-Location Dashboard Templates",    b: "Allow org admins to create and push a standard dashboard layout to all users in a specific location. The template defines which widgets appear and in what order — users can add to it but not remove the admin-set widgets. Multiple enterprise customers requested this as a compliance requirement for security guard team workflows." },
-                { m: "Milestone 1",             t: "Role-Enforced Dashboard",               b: "Admins configure a 'base dashboard' for security roles that cannot be removed — only extended by the user. Security guards see a locked layout tuned for incident response; executives see an analytics-heavy read-only view. The most-requested enterprise feature post-launch (23 Canny upvotes)." },
-                { m: "Milestone 2",             t: "Widget-Level Alerting",                 b: "Surface threshold-based alerts directly on dashboard widgets (e.g. 'Show banner when a door is held open >60s') without requiring Automations configuration. Users who want passive monitoring today must configure a full automation rule — the widget alert is a lighter-weight trigger for the 80% case." },
-                { m: "Milestone 2",             t: "Weekend Exclusion + Custom Schedules",  b: "Allow Occupancy Analytics widgets (Daily Arrival Insights, Global/Building Utilization, Weekly Average Traffic) to exclude specific days or define custom business hours. Several Mon–Fri enterprises have distorted utilization data due to zero-activity weekends. A date-range mask would fix this without backend data transformation." },
-                { m: "Milestone 3",             t: "Cross-Dashboard Export",                b: "Export any dashboard view as a styled PDF or CSV for compliance and executive briefings. Security operations teams today copy-paste from the dashboard into Word documents. A one-click export in brand template would save an estimated 2 hours per week per site manager." },
-                { m: "Milestone 3",             t: "Multi-Location Comparison Widget",      b: "A single widget showing two or more locations side-by-side — occupancy, access events, alarm frequency. Multi-site enterprises currently export data to Excel for cross-location comparison. This closes the last gap between the dashboard and a dedicated analytics tool." },
+                { m: "Milestone 1 · Immediate", t: "Cross-location dashboard templates",    b: "Allow org admins to create and push a standard dashboard layout to all users in a specific location. The template defines which widgets appear and in what order — users can add to it but not remove the admin-set widgets. Multiple enterprise customers requested this as a compliance requirement for security guard team workflows." },
+                { m: "Milestone 1",             t: "Role-enforced dashboard",               b: "Admins configure a 'base dashboard' for security roles that cannot be removed — only extended by the user. Security guards see a locked layout tuned for incident response; executives see an analytics-heavy read-only view. The most-requested enterprise feature post-launch (23 Canny upvotes)." },
+                { m: "Milestone 2",             t: "Widget-level alerting",                 b: "Surface threshold-based alerts directly on dashboard widgets (e.g. 'Show banner when a door is held open >60s') without requiring Automations configuration. Users who want passive monitoring today must configure a full automation rule — the widget alert is a lighter-weight trigger for the 80% case." },
+                { m: "Milestone 2",             t: "Weekend exclusion + custom schedules",  b: "Allow Occupancy Analytics widgets (Daily Arrival Insights, Global/Building Utilization, Weekly Average Traffic) to exclude specific days or define custom business hours. Several Mon–Fri enterprises have distorted utilization data due to zero-activity weekends. A date-range mask would fix this without backend data transformation." },
+                { m: "Milestone 3",             t: "Cross-dashboard export",                b: "Export any dashboard view as a styled PDF or CSV for compliance and executive briefings. Security operations teams today copy-paste from the dashboard into Word documents. A one-click export in brand template would save an estimated 2 hours per week per site manager." },
+                { m: "Milestone 3",             t: "Multi-location comparison widget",      b: "A single widget showing two or more locations side-by-side — occupancy, access events, alarm frequency. Multi-site enterprises currently export data to Excel for cross-location comparison. This closes the last gap between the dashboard and a dedicated analytics tool." },
               ].map((f, i) => (
                 <FadeUp key={f.t} delay={i * 0.06}>
                   <motion.div

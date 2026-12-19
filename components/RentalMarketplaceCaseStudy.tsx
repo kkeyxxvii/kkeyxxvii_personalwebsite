@@ -13,9 +13,9 @@ const NAV_SECTIONS = [
   { id: "process",     label: "Process"          },
   { id: "research",    label: "Research"         },
   { id: "iterations",  label: "Iterations"       },
-  { id: "solutions",   label: "Solution Screens" },
-  { id: "beforeafter", label: "Before & After"   },
-  { id: "future",      label: "Future Scope"     },
+  { id: "solutions",   label: "Solution screens" },
+  { id: "beforeafter", label: "Before & after"   },
+  { id: "future",      label: "Future scope"     },
   { id: "tradeoffs",   label: "Tradeoffs"        },
   { id: "reflection",  label: "Reflection"       },
 ];
@@ -253,7 +253,7 @@ function PhoneFrame({ children, dark = false }: { children: React.ReactNode; dar
 /* ═══════════════════════════════════════════════════ */
 const SCREENS = [
   {
-    label: "Marketing Website",
+    label: "Marketing website",
     num: "01",
     subtitle: "Workorbits — Hero + CTA + Client Logos",
     before: "No digital presence — all client acquisition happened over phone and email. Businesses had no way to discover Workorbits, understand the product, or self-serve a booking. The entire top-of-funnel was word-of-mouth.",
@@ -284,7 +284,7 @@ const SCREENS = [
     ),
   },
   {
-    label: "Workorbits Dashboard",
+    label: "Workorbits dashboard",
     num: "02",
     subtitle: "Field Operations Webapp — Live Dashboard",
     before: "Field managers tracked workers via WhatsApp group chats — no centralized view, no real-time location, no task assignment. Managers had to call each worker individually to get status updates, taking 30–45 minutes per shift check.",
@@ -315,7 +315,7 @@ const SCREENS = [
     ),
   },
   {
-    label: "Mobile App",
+    label: "Mobile app",
     num: "03",
     subtitle: "Workorbits — Worker & Client Booking App",
     before: "Workers and business clients had no mobile touchpoint — all coordination happened via phone calls and WhatsApp. There was no way to accept bookings, confirm attendance, or receive proof-of-work on the go.",
@@ -346,7 +346,7 @@ const SCREENS = [
     ),
   },
   {
-    label: "Design System",
+    label: "Design system",
     num: "04",
     subtitle: "Workorbits — Figma Component Library",
     before: "No shared component library — each product (website, webapp, mobile) was built independently with duplicated styles. Colors, buttons, and type scales drifted across surfaces, creating an inconsistent brand experience.",
@@ -379,7 +379,7 @@ const SCREENS = [
               { label: "Buttons",                   active: true  },
               { label: "Button groups",             active: false },
               { label: "Badges",                    active: false },
-              { label: "Checkbox and Radio button", active: false },
+              { label: "Checkbox and radio button", active: false },
               { label: "Dropdowns",                 active: false },
               { label: "Inputs",                    active: false },
               { label: "Tabs",                      active: false },
@@ -666,7 +666,7 @@ export default function RentalMarketplaceCaseStudy() {
                   {[
                     { raw: "$300K", label: "Seed funding\nraised"                                              },
                     { raw: "6",     label: "Enterprise clients\n(Paytm Insider, Zomato, BlinkIt…)"            },
-                    { raw: "3",     label: "Products shipped\n(Website · Webapp · Mobile)"                    },
+                    { raw: "3",     label: "Products shipped\n(Website · webapp · mobile)"                    },
                   ].map((k) => (
                     <div key={k.label}>
                       <p style={{ fontFamily: SERIF, fontSize: 40, fontWeight: 400, color: BODY_COLOR, lineHeight: 1, marginBottom: 8 }}>
@@ -748,10 +748,10 @@ export default function RentalMarketplaceCaseStudy() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               {[
-                { n:"01", t:"Discovery & Competitive Research", d:"3 weeks",  desc:"Benchmarked UrbanClap, LinkedIn Jobs, Sulekha. Interviewed event managers, venue ops, and temp workers to map pain points across 4 user roles." },
-                { n:"02", t:"Information Architecture + User Flows", d:"2 weeks", desc:"Mapped IA for website, webapp, and mobile separately. Defined 3 top-level user flows: business booking, worker onboarding, and field-ops dashboard." },
-                { n:"03", t:"Visual Design — Website + Webapp + Mobile", d:"6 weeks", desc:"High-fidelity screens across all surfaces. 3 rounds of iteration on booking flow, worker profile, and dashboard hierarchy." },
-                { n:"04", t:"Design System + Developer Handoff", d:"2 weeks", desc:"Built shared component library covering tokens, type scale, and UI components. Handed off to engineering with annotated specs and Zeplin exports." },
+                { n:"01", t:"Discovery & competitive research", d:"3 weeks",  desc:"Benchmarked UrbanClap, LinkedIn Jobs, Sulekha. Interviewed event managers, venue ops, and temp workers to map pain points across 4 user roles." },
+                { n:"02", t:"Information architecture + user flows", d:"2 weeks", desc:"Mapped IA for website, webapp, and mobile separately. Defined 3 top-level user flows: business booking, worker onboarding, and field-ops dashboard." },
+                { n:"03", t:"Visual design — website + webapp + mobile", d:"6 weeks", desc:"High-fidelity screens across all surfaces. 3 rounds of iteration on booking flow, worker profile, and dashboard hierarchy." },
+                { n:"04", t:"Design system + developer handoff", d:"2 weeks", desc:"Built shared component library covering tokens, type scale, and UI components. Handed off to engineering with annotated specs and Zeplin exports." },
               ].map((s, i) => (
                 <HoverCard key={s.n}>
                   <motion.div
@@ -834,7 +834,7 @@ export default function RentalMarketplaceCaseStudy() {
 
             {/* Key signals */}
             <FadeUp delay={0.1}>
-              <SectionLabel>Key Research Signals</SectionLabel>
+              <SectionLabel>Key research signals</SectionLabel>
               <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
                 <div className="hidden md:grid grid-cols-[180px_1fr_120px] px-5 py-3" style={{ background: "rgba(var(--cs-ink-rgb),0.03)", borderBottom: `1px solid ${BORDER}` }}>
                   {["User Type","Finding","Priority"].map(h => (
@@ -921,7 +921,7 @@ export default function RentalMarketplaceCaseStudy() {
           {/* ── Solution Screens ────────────────────── */}
           <section id="solutions" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Solution Screens</SectionLabel>
+              <SectionLabel>Solution screens</SectionLabel>
               <H2>Four surfaces that define the platform.</H2>
               <Body className="mb-10">
                 Each screen solves a specific failure from the research — annotated with the design decisions behind each choice.
@@ -987,7 +987,7 @@ export default function RentalMarketplaceCaseStudy() {
           {/* ── Before & After ──────────────────────── */}
           <section id="beforeafter" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Before &amp; After</SectionLabel>
+              <SectionLabel>Before &amp; after</SectionLabel>
               <H2>From 48-hour phone tag to 10-minute confirmed bookings.</H2>
               <Body className="mb-10">
                 The most fundamental shift wasn&rsquo;t visual — it was operational. Replacing manual phone and WhatsApp coordination with a structured digital platform changed what it felt like to manage a workforce.
@@ -1074,7 +1074,7 @@ export default function RentalMarketplaceCaseStudy() {
           {/* ── Future Scope ────────────────────────── */}
           <section id="future" className="scroll-mt-[72px] pt-16 mt-16" style={{ borderTop: `1px solid ${BORDER}` }}>
             <FadeUp>
-              <SectionLabel>Future Scope</SectionLabel>
+              <SectionLabel>Future scope</SectionLabel>
               <H2>Four things scoped out of v1.</H2>
               <Body className="mb-10">
                 Deliberately deferred — not because they weren&rsquo;t important, but because validating the core booking marketplace came first.
