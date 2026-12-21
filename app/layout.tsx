@@ -23,28 +23,32 @@ import "./spring.css";     // flat product-page layer: square corners, warm grey
 import { GlassIconDefs } from "@/components/GlassIcons";
 import { ChatProvider } from "@/components/ChatContext";
 
-/* ── Two typefaces only. Neue Haas Display for headings and big numbers,
-   BDO Grotesk for everything else (body, UI, labels). Older stylesheets
+/* ── Two typefaces only. Aileron for headings, titles and big numbers,
+   Schibsted Grotesk for everything else (body, UI, labels). Older stylesheets
    still read --font-geist-*, --font-inter and --font-ibm-mono; spring.css
-   points every one of those at these two. */
-const haas = localFont({
+   points every one of those at these two. Aileron ships no Medium, so 500
+   uses SemiBold; Schibsted ships no Light, so 300 uses Regular. */
+const aileron = localFont({
   src: [
-    { path: "./fonts/NeueHaasDisplay-Roman.woff2",  weight: "400", style: "normal" },
-    { path: "./fonts/NeueHaasDisplay-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Aileron-Light.woff2",    weight: "300", style: "normal" },
+    { path: "./fonts/Aileron-Regular.woff2",  weight: "400", style: "normal" },
+    { path: "./fonts/Aileron-SemiBold.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Aileron-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Aileron-Bold.woff2",     weight: "700", style: "normal" },
   ],
-  variable: "--font-haas",
+  variable: "--font-aileron",
   display: "swap",
 });
 
-const bdo = localFont({
+const schibsted = localFont({
   src: [
-    { path: "./fonts/BDOGrotesk-Light.woff2",    weight: "300", style: "normal" },
-    { path: "./fonts/BDOGrotesk-Regular.woff2",  weight: "400", style: "normal" },
-    { path: "./fonts/BDOGrotesk-Medium.woff2",   weight: "500", style: "normal" },
-    { path: "./fonts/BDOGrotesk-DemiBold.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/BDOGrotesk-Bold.woff2",     weight: "700", style: "normal" },
+    { path: "./fonts/SchibstedGrotesk-Regular.woff2",  weight: "300", style: "normal" },
+    { path: "./fonts/SchibstedGrotesk-Regular.woff2",  weight: "400", style: "normal" },
+    { path: "./fonts/SchibstedGrotesk-Medium.woff2",   weight: "500", style: "normal" },
+    { path: "./fonts/SchibstedGrotesk-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/SchibstedGrotesk-Bold.woff2",     weight: "700", style: "normal" },
   ],
-  variable: "--font-bdo-grotesk",
+  variable: "--font-schibsted",
   display: "swap",
 });
 
@@ -68,7 +72,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${haas.variable} ${bdo.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${aileron.variable} ${schibsted.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Runs before first paint: resolves the saved preference (default
             Dark) to light or dark, so the page never flashes the wrong theme. */}

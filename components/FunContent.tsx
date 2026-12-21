@@ -358,7 +358,7 @@ function UpLabsThumb() {
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",
           backgroundClip: "text",
-          fontFamily: "var(--font-bdo-grotesk), sans-serif",
+          fontFamily: "var(--font-schibsted), sans-serif",
           letterSpacing: "-0.02em",
         }}>
           up
@@ -367,7 +367,7 @@ function UpLabsThumb() {
         <span style={{
           fontSize: 38, fontWeight: 800, lineHeight: 1,
           color: "#2d2d35",
-          fontFamily: "var(--font-bdo-grotesk), sans-serif",
+          fontFamily: "var(--font-schibsted), sans-serif",
           letterSpacing: "-0.02em",
         }}>
           labs

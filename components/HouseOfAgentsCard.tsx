@@ -35,7 +35,7 @@ export default function HouseOfAgentsCard() {
   return (
     <div
       className="absolute inset-0 w-full h-full overflow-hidden"
-      style={{ background: "#0d0d12", fontFamily: "var(--font-bdo-grotesk), sans-serif" }}
+      style={{ background: "#0d0d12", fontFamily: "var(--font-schibsted), sans-serif" }}
     >
       {/* Subtle star field */}
       {[...Array(18)].map((_, i) => (

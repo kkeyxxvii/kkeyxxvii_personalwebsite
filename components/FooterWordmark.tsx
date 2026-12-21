@@ -214,7 +214,7 @@ export default function FooterWordmark() {
                 x={0} y={-FS - 12} width={w} height={FS + 16} rx={4}
                 fill={l.accent ? "#7CE3D2" : "#8293A8"} opacity={0.95}
               />
-              <text x={13} y={-6} fontFamily="var(--font-bdo-grotesk), sans-serif" fontSize={FS} fill="#080D17">
+              <text x={13} y={-6} fontFamily="var(--font-schibsted), sans-serif" fontSize={FS} fill="#080D17">
                 {txt}
               </text>
             </g>

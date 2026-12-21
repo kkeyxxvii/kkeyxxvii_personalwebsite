@@ -100,7 +100,7 @@ export default function SchlageIPCard() {
           position: absolute;
           inset: 0;
           display: flex;
-          font-family: var(--font-bdo-grotesk), sans-serif'Segoe UI', sans-serif;
+          font-family: var(--font-schibsted), sans-serif'Segoe UI', sans-serif;
           font-size: 9px;
           overflow: hidden;
           background: #F5F6FA;
