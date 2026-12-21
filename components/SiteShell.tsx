@@ -78,9 +78,6 @@ export default function SiteShell() {
             </li>
           ))}
         </ul>
-        <button type="button" className="sn__sheet-cta" onClick={() => { setMenu(false); openChat(); }}>
-          <Pixel name="spark" size={16} />Ask KKEY.AI
-        </button>
       </div>
     </header>
   );

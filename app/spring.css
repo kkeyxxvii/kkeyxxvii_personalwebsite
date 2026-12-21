@@ -126,7 +126,6 @@ body { font-family: var(--font-sans); color: var(--sp-ink); font-feature-setting
 .sn__sheet ul { margin: 0; padding: 8px var(--sp-gutter); list-style: none; }
 .sn__sheet li { border-bottom: 1px solid var(--sp-rule); }
 .sn__sheet a, .sn__sheet button { display: block; width: 100%; padding: 16px 0; border: 0; background: none; text-align: left; font: 400 18px/1 var(--font-sans); color: var(--sp-ink); text-decoration: none; cursor: pointer; }
-.sn__sheet-cta { display: flex; align-items: center; justify-content: center; height: 56px; background: var(--sp-black); color: #FFFFFF; text-decoration: none; }
 
 @media (max-width: 899px) {
   .sn__links, .sn__cta--light { display: none; }
@@ -561,7 +560,6 @@ a.tile:hover, .ds-panel--link:hover { transform: none !important; border-color: 
 .sn__ai-dot { position: absolute; top: 12px; right: 12px; width: 6px; height: 6px; background: var(--sp-blue); }
 html[data-motion] .sn__ai-dot { animation: sn-blink 1.6s steps(1) infinite; }
 @keyframes sn-blink { 50% { opacity: 0; } }
-.sn__sheet-cta { width: 100%; gap: 10px; border: 0; cursor: pointer; background: var(--sp-aqua) !important; color: #080D17 !important; font: 500 16px/1 var(--font-sans); }
 @media (max-width: 899px) { .sn__cta--ai { min-width: 0; padding: 0 16px; } .sn__ai-long { display: none; } }
 
 /* About · highlighted résumé panel */
@@ -941,7 +939,6 @@ html[data-theme="dark"] .sn__cta--ai:hover, html[data-theme="dark"] .sn__cta--ai
 .sn__ai-i { color: #0E7C6B; }
 html[data-theme="dark"] .sn__ai-i { color: var(--sp-aqua); }
 .sn__ai-dot { display: none; }
-.sn__sheet-cta { background: transparent !important; color: var(--sp-ink) !important; border-top: 1px solid var(--sp-rule) !important; }
 
 /* Moments · 4:5 photo carousel (About, and highlights on Home) */
 .mo { --mo-w: clamp(240px, 26vw, 340px); }
@@ -1198,3 +1195,10 @@ body { font-family: var(--font-sans); }
 h1, h2, h3 { font-family: var(--font-display); }
 /* Product mockups inside cards are UI, not page headings: Schibsted Grotesk, which has a real bold */
 .project-card-frame :is(h1, h2, h3, h4) { font-family: var(--font-sans); }
+
+/* ── Bold headings: the hero and every section heading use Aileron Bold.
+   Product mockups inside cards keep their own UI weights. */
+:is(h1, h2):not(.sr-only):not(.project-card-frame *),
+:is(.sh__h, .pr__h, .dt__h, .ab2__h, .fn2__h, .nt2__h, .sf__h, .ds-ph__h) {
+  font-weight: 700 !important;
+}
