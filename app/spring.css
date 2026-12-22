@@ -579,6 +579,38 @@ html[data-motion] .sn__ai-dot { animation: sn-blink 1.6s steps(1) infinite; }
 [data-theme="dark"] .ab-cv .sb--light { background: #FFFFFF; color: #080D17; }
 @media (max-width: 899px) { .ab-cv { grid-template-columns: 1fr; } }
 
+/* About · LinkedIn digital business card (rebuilt from the Wallet pass) */
+.ab-li {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: clamp(28px, 4vw, 64px);
+  margin: var(--sect-y) 0; padding: clamp(28px, 3.5vw, 48px);
+  background: var(--sp-warm); box-shadow: inset 0 0 0 1px var(--sp-rule);
+}
+.ab-li__k { margin: 0 0 10px; font: 400 14px/1 var(--font-sans); color: var(--sp-mute); }
+.ab-li__h { margin: 0; font: 700 var(--t-h3)/1.1 var(--font-display) !important; letter-spacing: -0.03em; }
+.ab-li__p { margin: 10px 0 24px; max-width: 44ch; font: 400 16px/1.45 var(--font-sans); color: var(--sp-mute); }
+.ab-li__ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+.ab-li__pass {
+  display: grid; justify-items: center; gap: 18px; width: min(340px, 100%);
+  padding: 22px 20px 24px; border-radius: 18px; background: #C6C6C6; color: #121212;
+  box-shadow: 0 1px 2px rgba(8, 13, 23, .08), 0 18px 40px -18px rgba(8, 13, 23, .35);
+}
+.ab-li__logo { justify-self: start; width: 88px; height: auto; }
+.ab-li__card { width: 100%; padding: 18px 18px 20px; border-radius: 14px; background: #FAFAF9; }
+.ab-li__av { display: block; width: 56px; height: 56px; margin-bottom: 22px; border-radius: 50%; }
+.ab-li__name { margin: 0 0 6px; font: 500 26px/1.05 var(--font-sans); letter-spacing: -0.02em; }
+.ab-li__role { margin: 0 0 6px; font: 400 14px/1.3 var(--font-sans); }
+.ab-li__loc { margin: 0; font: 400 14px/1.3 var(--font-sans); }
+.ab-li__qr { display: block; width: 168px; padding: 10px; border-radius: 10px; background: #FFFFFF; }
+.ab-li__qr svg { display: block; width: 100%; height: auto; }
+.ab-li__qr:focus-visible { outline: 2px solid var(--sp-blue); outline-offset: 3px; }
+[data-theme="dark"] .ab-li .sb--dark { background: #FFFFFF; color: #080D17; }
+@media (min-width: 900px) {
+  .ab-li__pass { grid-template-columns: 1fr auto; align-items: end; width: min(600px, 100%); }
+  .ab-li__logo { grid-column: 1 / -1; }
+  .ab-li__qr { width: 152px; }
+}
+@media (max-width: 899px) { .ab-li { grid-template-columns: 1fr; } .ab-li__pass { justify-self: center; } }
+
 /* Footer navigation · one solid bar over the pixel field */
 .sf__row:not(.sf__legal) {
   position: relative; z-index: 1; align-items: center;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { EXPERIENCE, EDUCATION, EMAIL, LINKEDIN, PRINCIPLES, RESUME_PDF, TOOLS } from "@/lib/site";
 import Pixel from "@/components/spring/Pixel";
 import Moments from "@/components/Moments";
+import LinkedInPass from "@/components/LinkedInPass";
 import { PageHeader, SectionHeader, Tag } from "@/components/system";
 
 export const metadata: Metadata = {
@@ -72,6 +73,8 @@ export default function AboutPage() {
           <a href={RESUME_PDF} download className="sb sb--light">Download PDF</a>
         </div>
       </section>
+
+      <LinkedInPass />
 
       <SectionHeader kicker="Experience" title="Timeline" />
       <ol className="tl" aria-label="Experience">
