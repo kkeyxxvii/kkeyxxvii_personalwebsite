@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import ProjectContent from "@/components/ProjectContent";
+import GeneaGate from "@/components/GeneaGate";
 
 const projectData: Record<string, { title: string; subtitle: string; description: string }> = {
   "genea-mobile": {
@@ -78,11 +79,13 @@ export default async function ProjectPage({ params }: PageProps) {
     );
   }
 
-  return (
+  const content = (
     <ProjectContent
       title={project.title}
       subtitle={project.subtitle}
       description={project.description}
     />
   );
+  /* Every Genea case study sits behind the NDA gate */
+  return slug.startsWith("genea-") ? <GeneaGate title={project.title}>{content}</GeneaGate> : content;
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CustomDashboardCaseStudy from "@/components/CustomDashboardCaseStudy";
+import GeneaGate from "@/components/GeneaGate";
 
 export const metadata: Metadata = {
   title: "Custom analytics dashboard | Kartikey Panchal",
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function CustomDashboardPage() {
-  return <CustomDashboardCaseStudy />;
+  return (
+    <GeneaGate title="Custom analytics dashboard">
+      <CustomDashboardCaseStudy />
+    </GeneaGate>
+  );
 }

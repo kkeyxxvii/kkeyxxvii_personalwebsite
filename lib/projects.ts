@@ -69,6 +69,7 @@ export const projects: Project[] = [
     preview: { src: "/case-studies/genea-io/card.jpg", alt: "Add automation drawer: details on the left, three numbered steps on the right" },
     categories: ["Enterprise SaaS", "AI & Automation"],
     media: { type: "video", src: "/videos/automations-promo-4x3-v4.mp4" },
+    nda: true,
   },
   {
     id: "house-of-agents",
@@ -104,6 +105,7 @@ export const projects: Project[] = [
     preview: { src: "/case-studies/custom-dashboard/card.jpg", alt: "Security manager dashboard with visitor, guest list and panel health widgets" },
     categories: ["Enterprise SaaS"],
     media: { type: "component", src: "" },
+    nda: true,
   },
   {
     id: "irdai",
@@ -141,6 +143,7 @@ export const projects: Project[] = [
     slug: "/work/schlage-ip-integration", color: "#C8102E",
     categories: ["Enterprise SaaS"],
     media: { type: "component", src: "" },
+    nda: true,
     hidden: true,
   },
   {

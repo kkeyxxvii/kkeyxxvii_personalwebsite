@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SchlageIPCaseStudy from "@/components/SchlageIPCaseStudy";
+import GeneaGate from "@/components/GeneaGate";
 
 export const metadata: Metadata = {
   title: "Schlage ENGAGE IP Integration | Kartikey Panchal",
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function SchlageIPPage() {
-  return <SchlageIPCaseStudy />;
+  return (
+    <GeneaGate title="Schlage ENGAGE IP integration">
+      <SchlageIPCaseStudy />
+    </GeneaGate>
+  );
 }
