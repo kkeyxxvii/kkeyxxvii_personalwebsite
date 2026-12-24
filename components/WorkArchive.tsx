@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import WorkWall from "@/components/WorkWall";
+import FilterBar from "@/components/FilterBar";
 import { PageHeader } from "@/components/system";
 import { COMING_NEXT, visibleProjects, WORK_CATEGORIES, type WorkCategory } from "@/lib/projects";
 
@@ -26,13 +27,13 @@ export default function WorkArchive() {
         lede="Access control, AI agents, dashboards and public services: each with the problem, the decision and the outcome."
       />
 
-      <div className="fun-filter" role="group" aria-label="Filter work by category">
+      <FilterBar label="Filter work by category" activeKey={active}>
         {FILTERS.filter((f) => count(f) > 0).map((f) => (
           <button key={f} type="button" aria-pressed={active === f} onClick={() => setActive(f)}>
             {f} <span className="tnum" style={{ opacity: 0.6 }}>{count(f)}</span>
           </button>
         ))}
-      </div>
+      </FilterBar>
       <p className="sr-only" aria-live="polite">{shown.length} {shown.length === 1 ? "case study" : "case studies"} shown</p>
 
       {shown.length > 0 ? (

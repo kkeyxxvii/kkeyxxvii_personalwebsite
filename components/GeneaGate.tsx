@@ -2,7 +2,7 @@ import PasswordGate from "@/components/PasswordGate";
 
 /* One gate for every Genea case study. They share a storage key, so
    unlocking one unlocks them all for the rest of the tab session. */
-const GENEA_PASSWORD = "Kkeyxxvii270897";
+const GENEA_PASSWORD = "@KKK1304";
 
 export default function GeneaGate({ title, children }: { title: string; children: React.ReactNode }) {
   return (

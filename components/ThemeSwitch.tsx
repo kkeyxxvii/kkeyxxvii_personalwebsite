@@ -37,14 +37,20 @@ export default function ThemeSwitch() {
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className="theme-toggle t-icon-swap"
       data-mode={theme}
+      data-state={theme === "dark" ? "b" : "a"}
       onClick={toggle}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >
-      <HugeiconsIcon icon={Sun03Icon} size={16} strokeWidth={1.8} aria-hidden="true" className="theme-toggle__sun" />
-      <HugeiconsIcon icon={Moon02Icon} size={16} strokeWidth={1.8} aria-hidden="true" className="theme-toggle__moon" />
+      {/* transitions.dev icon swap: the icon shows where a click takes you */}
+      <span className="t-icon" data-icon="a" aria-hidden="true">
+        <HugeiconsIcon icon={Moon02Icon} size={16} strokeWidth={1.8} />
+      </span>
+      <span className="t-icon" data-icon="b" aria-hidden="true">
+        <HugeiconsIcon icon={Sun03Icon} size={16} strokeWidth={1.8} />
+      </span>
     </button>
   );
 }

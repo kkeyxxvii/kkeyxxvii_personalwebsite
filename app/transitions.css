@@ -53,6 +53,15 @@
   --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --revert-hold: 3000ms;
   --revert-dur: 280ms;
+  /* Tabs sliding (pill only; the chips keep the site's own styling) */
+  --tabs-dur: 250ms;
+  --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tabs-pill-bg: var(--sp-black);
+  /* Modal: the About modal plays these values through lib/motion */
+  --modal-open-dur: 250ms;
+  --modal-close-dur: 150ms;
+  --modal-scale: 0.96;
+  --modal-scale-close: 0.96;
 }
 
 /* ── 05 · Menu dropdown ─────────────────────────────── */
@@ -206,6 +215,31 @@
   .t-input { animation: none !important; transform: none !important; }
 }
 
+/* ── 16 · Tabs sliding (pill) ───────────────────────── */
+/* The pill: width + transform are written inline by JS so
+   the transition tweens between the previous and next
+   measured positions. */
+.t-tabs-pill {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: 30px;
+  width: 0;
+  background: var(--tabs-pill-bg);
+  border-radius: 48px;
+  transform: translateX(0);
+  transition:
+    transform var(--tabs-dur) var(--tabs-ease),
+    width     var(--tabs-dur) var(--tabs-ease);
+  will-change: transform, width;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-tabs-pill, .t-tab { transition: none !important; }
+}
+
 /* ── Site hooks ─────────────────────────────────────── */
 /* Mobile menu sheet: stays rendered so it can animate; hidden from
    sight and focus (inert) while closed, gone entirely on desktop. */
@@ -216,3 +250,26 @@
 .sn__menu .t-icon { display: grid; place-items: center; }
 /* The shake wrapper sits around each contact field. */
 .t-input { display: block; }
+/* Password gate: the error shake wraps the field; hovers follow the theme
+   (they used to be hard-coded light greys that hid the text in dark mode). */
+.pg-submit { background: var(--ink); transition: background var(--duration-quick) var(--ease-smooth-out); }
+.pg-submit:not(:disabled):hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+.pg-card { background: var(--surface-2); transition: background var(--duration-quick) var(--ease-smooth-out); }
+.pg-card-link:hover .pg-card { background: color-mix(in srgb, var(--surface-2) 92%, var(--ink)); }
+.pg-card-link:focus-visible { outline: 1px solid var(--aqua); outline-offset: 3px; border-radius: 16px; }
+.pg-card__cta { transition: transform var(--duration-quick) var(--ease-smooth-out); }
+.pg-card-link:hover .pg-card__cta { transform: scale(1.04); }
+.pg-card-link:active .pg-card__cta { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) { .pg-card__cta { transition: none; } }
+/* Theme toggle: keep its centred grid; each icon is a swap layer. */
+.theme-toggle.t-icon-swap { display: grid; place-items: center; }
+.theme-toggle .t-icon { display: grid; place-items: center; }
+/* Filter chips: the pill is the "on" fill, so chips go clear and the
+   pressed one only changes its text colour. Square, like the chips. */
+[data-theme="dark"] { --tabs-pill-bg: #FFFFFF; }
+.fun-filter.t-tabs-bar { position: relative; isolation: isolate; }
+.fun-filter.t-tabs-bar .t-tabs-pill { top: 0; height: 0; border-radius: 0; transition: transform var(--tabs-dur) var(--tabs-ease), width var(--tabs-dur) var(--tabs-ease), height var(--tabs-dur) var(--tabs-ease), opacity var(--duration-quick) var(--ease-smooth-out); }
+.fun-filter.t-tabs-bar button { position: relative; z-index: 1; background: transparent !important; transition: color var(--tabs-dur) var(--tabs-ease), background var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out); }
+.fun-filter.t-tabs-bar button:not([aria-pressed="true"]):hover { background: var(--sp-aqua) !important; }
+.fun-filter.t-tabs-bar button[aria-pressed="true"] { border-color: transparent !important; }
+@media (prefers-reduced-motion: reduce) { .fun-filter.t-tabs-bar .t-tabs-pill, .fun-filter.t-tabs-bar button { transition: none !important; } }

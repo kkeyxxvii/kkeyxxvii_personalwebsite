@@ -35,9 +35,19 @@ export default function PasswordGate({
   const [unlocked, setUnlocked] = useState(false);
   const [input,    setInput]    = useState("");
   const [error,    setError]    = useState(false);
-  const [shake,    setShake]    = useState(false);
   const [ready,    setReady]    = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const shakeRef = useRef<HTMLDivElement>(null);
+
+  /* Replay the shake: drop the class, force a reflow, add it back. */
+  function shakeField() {
+    const el = shakeRef.current;
+    if (!el) return;
+    el.classList.remove("is-shaking");
+    void el.offsetWidth;
+    el.classList.add("is-shaking");
+    window.setTimeout(() => el.classList.remove("is-shaking"), 320);
+  }
 
   /* Check sessionStorage on mount */
   useEffect(() => {
@@ -59,8 +69,7 @@ export default function PasswordGate({
       setUnlocked(true);
     } else {
       setError(true);
-      setShake(true);
-      setTimeout(() => setShake(false), 600);
+      shakeField();
       setInput("");
       setTimeout(() => inputRef.current?.focus(), 50);
     }
@@ -150,10 +159,8 @@ export default function PasswordGate({
         </p>
 
         {/* Password field */}
-        <motion.div
-          animate={shake ? { x: [-8, 8, -6, 6, -3, 3, 0] } : { x: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        {/* transitions.dev error shake: replayed on each wrong attempt */}
+        <div ref={shakeRef} className="t-input">
           <div
             className="flex items-center gap-2 rounded-xl px-4 py-3 mb-2"
             style={{
@@ -206,22 +213,20 @@ export default function PasswordGate({
               </motion.p>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         {/* Submit button */}
         <motion.button
           onClick={attempt}
           disabled={!input.trim()}
-          className="w-full py-3 rounded-xl mb-6 cursor-pointer disabled:opacity-40"
+          className="pg-submit w-full py-3 rounded-xl mb-6 cursor-pointer disabled:opacity-40"
           style={{
-            background: "var(--ink)",
             border:     "none",
             color:      "rgba(var(--surface-rgb),0.9)",
             fontSize:   13,
             fontWeight: 500,
             boxShadow:  "0 2px 8px rgba(var(--ink-rgb),0.14), inset 0 1px 0 rgba(var(--surface-rgb),0.08)",
           }}
-          whileHover={{ background: "#2e2a2b" }}
           whileTap={{ scale: 0.98 }}
           transition={{ duration: 0.15 }}
         >
@@ -240,17 +245,11 @@ export default function PasswordGate({
           href={contactHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="block w-full"
+          className="pg-card-link block w-full"
         >
-          <motion.div
-            className="w-full flex items-center justify-between gap-4 cursor-pointer"
-            style={{
-              background:   "var(--surface-2)",
-              borderRadius: 16,
-              padding:      "20px 24px",
-            }}
-            whileHover={{ background: "#eceef2" }}
-            transition={{ duration: 0.15 }}
+          <div
+            className="pg-card w-full flex items-center justify-between gap-4 cursor-pointer"
+            style={{ borderRadius: 16, padding: "20px 24px" }}
           >
             {/* Left — text */}
             <div className="flex flex-col gap-1 min-w-0">
@@ -263,21 +262,19 @@ export default function PasswordGate({
             </div>
 
             {/* Right — gradient pill button */}
-            <motion.div
-              className="shrink-0 flex items-center gap-1.5 px-4 py-2.5"
+            <div
+              className="pg-card__cta shrink-0 flex items-center gap-1.5 px-4 py-2.5"
               style={{
                 background:   "var(--brand-gradient)",
                 borderRadius: 999,
               }}
-              whileHover={{ scale: 1.04 }}
-              transition={{ duration: 0.15 }}
             >
               <span style={{ fontSize: 13, fontWeight: 600, color: "var(--on-brand)", whiteSpace: "nowrap" }}>
                 Reach out on LinkedIn
               </span>
               <HugeiconsIcon icon={ArrowUpRight01Icon} size={12} strokeWidth={2.4} color="#f5f3ee" aria-hidden="true" />
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </Link>
 
         {/* Footer note */}

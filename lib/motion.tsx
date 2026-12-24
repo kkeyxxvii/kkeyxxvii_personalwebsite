@@ -36,6 +36,8 @@ export interface MotionProps {
   whileTap?: Target;
   viewport?: { once?: boolean; margin?: string; amount?: number };
   transition?: Transition;
+  /** Optional timing for `exit` only (e.g. a quicker close than open). */
+  exitTransition?: Transition;
 }
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -274,7 +276,7 @@ function assignRef<T>(ref: Ref<T> | undefined, value: T) {
 function create(tag: string) {
   const Component = forwardRef<HTMLElement, MotionProps & Record<string, unknown>>(function Motion(props, forwarded) {
     const {
-      initial, animate, exit, whileInView, whileHover, whileTap, viewport, transition,
+      initial, animate, exit, whileInView, whileHover, whileTap, viewport, transition, exitTransition,
       style, onPointerEnter, onPointerLeave, onPointerDown, onPointerUp, ...rest
     } = props as MotionProps & {
       style?: CSSProperties;
@@ -347,7 +349,7 @@ function create(tag: string) {
       if (!presence || presence.isPresent || !exit) return;
       const node = el.current;
       if (!node) { presence.api.done(exitId.current); return; }
-      play(node, exit, transition, state.current, main, () => presence.api.done(exitId.current));
+      play(node, exit, exitTransition ?? transition, state.current, main, () => presence.api.done(exitId.current));
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [presence?.isPresent]);
 

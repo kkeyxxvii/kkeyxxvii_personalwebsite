@@ -232,7 +232,8 @@ export default function AboutModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.3, ease: EASE }}
+          transition={{ duration: 0.25, ease: EASE }}
+          exitTransition={{ duration: 0.15, ease: EASE }}
         >
           <motion.section
             key="about-modal"
@@ -243,10 +244,13 @@ export default function AboutModal() {
             tabIndex={-1}
             className="abt-modal"
             onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.4, ease: EASE }}
+            /* transitions.dev modal: scale up from 0.96 on open (250ms),
+               a softer dip back to 0.96 on close (150ms). */
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            exitTransition={{ duration: 0.15, ease: EASE }}
           >
             <div className="abt-modal__bar">
               <p className="ed-label">02 — About</p>

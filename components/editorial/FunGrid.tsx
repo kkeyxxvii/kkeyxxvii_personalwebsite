@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
+import FilterBar from "@/components/FilterBar";
 import PixelWave from "@/components/infra/PixelWave";
 import DotField from "@/components/infra/DotField";
 import Wordmark3D from "@/components/editorial/Wordmark3D";
@@ -78,11 +79,11 @@ export default function FunGrid({ filters = false, only }: { filters?: boolean; 
   return (
     <>
     {filters && (
-      <div className="fun-filter" role="group" aria-label="Filter experiments">
+      <FilterBar label="Filter experiments" activeKey={tag}>
         {TAGS.map((t) => (
           <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)}>{t}</button>
         ))}
-      </div>
+      </FilterBar>
     )}
     <ul className="fun">
       <Tile n="01" tag="Type" show={show} t="Interactive typography" d="Letters near the pointer switch to Geist Pixel." span="w2">

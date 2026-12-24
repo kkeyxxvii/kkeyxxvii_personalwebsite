@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Case study: End-to-end design of Workorbits — a Next-Gen B2B marketplace platform for on-demand temporary staff and venue bookings. Website, webapp, mobile app, and design system.",
 };
 
-const CASE_STUDY_PASSWORD = "Kkeyxxvii270897";
+const CASE_STUDY_PASSWORD = "@KKK1304";
 
 export default function RentalMarketplacePage() {
   return (
