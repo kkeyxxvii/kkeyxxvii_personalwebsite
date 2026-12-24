@@ -20,6 +20,7 @@ import "./shell.css";
 import "./system.css";   // design system: tokens + components
 import "./experience.css"; // floating nav, homepage sections, gradient close + footer
 import "./spring.css";     // flat product-page layer: square corners, warm greys, pixel tiles
+import "./transitions.css"; // transitions.dev: motion tokens + menu, icon, text-swap and shake transitions
 import { GlassIconDefs } from "@/components/GlassIcons";
 import { ChatProvider } from "@/components/ChatContext";
 

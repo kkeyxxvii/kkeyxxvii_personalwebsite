@@ -1,8 +1,10 @@
 "use client";
 
+import { cssMs } from "@/lib/css-ms";
 import { useRef, useState } from "react";
 import { EMAIL } from "@/lib/site";
 import { Check } from "@/components/Progress";
+import SwapText from "@/components/SwapText";
 
 const MONO = "var(--font-ibm-mono, var(--font-geist-mono), monospace)";
 type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
@@ -52,6 +54,20 @@ export default function ContactForm() {
     if (on) message.current?.focus();
   }
 
+  /* transitions.dev · Error state shake (12): replay the shake on every
+     field that failed. The error text itself stays until it is fixed. */
+  function shake(form: HTMLFormElement, names: string[]) {
+    const ms = cssMs("--shake-dur-a", 80) * 2 + cssMs("--shake-dur-b", 60) * 2;
+    names.forEach((n) => {
+      const el = form.querySelector<HTMLElement>(`.t-input[data-field="${n}"]`);
+      if (!el) return;
+      el.classList.remove("is-shaking");
+      void el.offsetWidth; // force reflow so the shake replays
+      el.classList.add("is-shaking");
+      window.setTimeout(() => el.classList.remove("is-shaking"), ms + 20);
+    });
+  }
+
   function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -65,6 +81,7 @@ export default function ContactForm() {
     if (!v("subject")) next.subject = "Add a subject line.";
     if (v("message").length < 10) next.message = "Write a sentence or two about what you have in mind.";
     setErrors(next);
+    shake(e.currentTarget, Object.keys(next));
     if (Object.keys(next).length) {
       const first = Object.keys(next)[0];
       (e.currentTarget.elements.namedItem(first) as HTMLElement | null)?.focus();
@@ -83,10 +100,12 @@ export default function ContactForm() {
   const field = (name: keyof Errors, text: string, type = "text", auto?: string, ref?: React.Ref<HTMLInputElement>) => (
     <div>
       <label htmlFor={`c-${name}`} style={label}>{text}</label>
-      <input
-        id={`c-${name}`} name={name} type={type} autoComplete={auto} className="field" ref={ref}
-        aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `c-${name}-err` : undefined}
-      />
+      <div className="t-input" data-field={name}>
+        <input
+          id={`c-${name}`} name={name} type={type} autoComplete={auto} className="field" ref={ref}
+          aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `c-${name}-err` : undefined}
+        />
+      </div>
       {errors[name] && <p id={`c-${name}-err`} role="alert" className="field-error">{errors[name]}</p>}
     </div>
   );
@@ -110,11 +129,13 @@ export default function ContactForm() {
       {field("subject", "Subject", "text", undefined, subject)}
       <div>
         <label htmlFor="c-message" style={label}>Message</label>
-        <textarea
-          id="c-message" name="message" rows={6} className="field" style={{ resize: "vertical" }}
-          ref={message} placeholder={hint}
-          aria-invalid={!!errors.message} aria-describedby={errors.message ? "c-message-err" : undefined}
-        />
+        <div className="t-input" data-field="message">
+          <textarea
+            id="c-message" name="message" rows={6} className="field" style={{ resize: "vertical" }}
+            ref={message} placeholder={hint}
+            aria-invalid={!!errors.message} aria-describedby={errors.message ? "c-message-err" : undefined}
+          />
+        </div>
         {errors.message && <p id="c-message-err" role="alert" className="field-error">{errors.message}</p>}
       </div>
 
@@ -129,7 +150,7 @@ export default function ContactForm() {
           Open in my email app
         </button>
         <button type="button" className="btn btn--secondary" onClick={copyEmail}>
-          {copied === "ok" ? "Email copied" : "Copy email"}
+          <SwapText text={copied === "ok" ? "Email copied" : "Copy email"} />
         </button>
         <p role="status" className={opened && !busy ? "pg-success" : undefined} style={{ margin: 0, fontSize: 14, color: "var(--ink-2)", display: "flex", gap: 10, alignItems: "flex-start", flex: "1 1 260px" }}>
           {opened && !busy && <span className="pg-success__badge"><Check size={14} draw /></span>}

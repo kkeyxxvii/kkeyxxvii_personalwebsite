@@ -1,8 +1,9 @@
 "use client";
 
+import { cssMs } from "@/lib/css-ms";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ThemeSwitch from "./ThemeSwitch";
 import { NOTES_LIVE } from "@/lib/notes";
 import { useChatContext } from "./ChatContext";
@@ -26,6 +27,19 @@ export default function SiteShell() {
   const pathname = usePathname();
   const { open: chatOpen, openChat, closeChat } = useChatContext();
   const [menu, setMenu] = useState(false);
+  /* transitions.dev menu dropdown: on close the sheet keeps .is-closing for
+     --dropdown-close-dur so it scales away before resetting. */
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const toggleMenu = useCallback((next: boolean) => {
+    window.clearTimeout(closeTimer.current);
+    setMenu(next);
+    setClosing(!next);
+    if (!next) {
+      const ms = cssMs("--dropdown-close-dur", 150);
+      closeTimer.current = window.setTimeout(() => setClosing(false), ms);
+    }
+  }, []);
 
   /* Close the sheet on navigation (derived during render, not in an effect) */
   const [lastPath, setLastPath] = useState(pathname);
@@ -33,10 +47,10 @@ export default function SiteShell() {
 
   useEffect(() => {
     if (!menu) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") toggleMenu(false); };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [menu]);
+  }, [menu, toggleMenu]);
 
   return (
     <header className="sn" data-menu={menu || undefined}>
@@ -56,9 +70,10 @@ export default function SiteShell() {
 
         <div className="sn__end">
           <ThemeSwitch />
-          <button type="button" className="sn__menu" aria-expanded={menu} aria-controls="sn-sheet"
-            aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu((m) => !m)}>
-            <HugeiconsIcon icon={menu ? Cancel01Icon : Menu01Icon} size={18} strokeWidth={1.8} color="currentColor" aria-hidden="true" />
+          <button type="button" className="sn__menu t-icon-swap" data-state={menu ? "b" : "a"} aria-expanded={menu} aria-controls="sn-sheet"
+            aria-label={menu ? "Close menu" : "Open menu"} onClick={() => toggleMenu(!menu)}>
+            <span className="t-icon" data-icon="a"><HugeiconsIcon icon={Menu01Icon} size={18} strokeWidth={1.8} color="currentColor" aria-hidden="true" /></span>
+            <span className="t-icon" data-icon="b"><HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={1.8} color="currentColor" aria-hidden="true" /></span>
           </button>
           <Link href="/contact" className="sn__cta sn__cta--dark" aria-current={pathname.startsWith("/contact") ? "page" : undefined}>Contact</Link>
           <button type="button" className="sn__cta sn__cta--ai" onClick={chatOpen ? closeChat : openChat}
@@ -70,7 +85,8 @@ export default function SiteShell() {
         </div>
       </nav>
 
-      <div id="sn-sheet" className="sn__sheet" hidden={!menu}>
+      <div id="sn-sheet" className={`sn__sheet t-dropdown${menu ? " is-open" : closing ? " is-closing" : ""}`}
+        data-origin="top-right" inert={!menu}>
         <ul>
           {[...NAV, { label: "Contact", href: "/contact", match: (p: string) => p.startsWith("/contact") }].map((n) => (
             <li key={n.label}>
