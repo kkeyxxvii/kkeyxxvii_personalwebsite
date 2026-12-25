@@ -439,7 +439,7 @@ export default function GeneaIOCaseStudy() {
               style={{ borderTop: `1px solid ${BORDER}` }}
             >
               {[
-                { label: "Role",     value: "Senior Product Designer"               },
+                { label: "Role",     value: "Senior Product Designer II"               },
                 { label: "Tools",    value: "Figma · Claude Code · AntD 5.10"      },
                 { label: "Timeline", value: "6 weeks design · 30-day measurement" },
                 { label: "Output",   value: "7 interaction states · 47 audit items" },

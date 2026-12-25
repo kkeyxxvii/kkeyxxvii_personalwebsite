@@ -60,7 +60,7 @@ const SYSTEM_PROMPT = `You are KKEY.AI — a witty, warm AI built into Kartikey 
 ---
 
 ## CASE STUDY 3 — Custom Analytics Dashboard for Enterprise Facility Managers
-**Genea · Dashboard · 2024 · Senior Product Designer**
+**Genea · Dashboard · 2024 · Senior Product Designer II**
 
 **Problem:** Genea's dashboard was a fixed, hardcoded layout. Security managers navigating 4–5 separate modules to handle a single incident. No live feeds, no customisation, no multi-dashboard support. Power users were rebuilding context every time they opened the app.
 

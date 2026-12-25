@@ -392,7 +392,7 @@ export default function CustomDashboardCaseStudy() {
               style={{ borderTop: `1px solid ${BORDER}` }}
             >
               {[
-                { label: "Role",     value: "Senior Product Designer"                  },
+                { label: "Role",     value: "Senior Product Designer II"                  },
                 { label: "Tools",    value: "Figma · AntD 5.10 · Claude Code"         },
                 { label: "Timeline", value: "8 Weeks · Oct – Nov 2024"                },
                 { label: "Output",   value: "18 widget types · 4 dashboard templates" },

@@ -57,7 +57,7 @@ export const projects: Project[] = [
     id: "genea-io-rules",
     title: "Preventing silent misconfiguration in physical access control",
     subtitle: "Genea · I/O Rules", year: "2026",
-    metric: "−62% config errors", role: "Senior Product Designer",
+    metric: "−62% config errors", role: "Senior Product Designer II",
     challenge: "Operators read the Revert section as a summary of what they had just set, so doors were left silently misconfigured.",
     slug: "/work/genea-io-rules", color: "#f2f1f1",
     headline: {
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     id: "custom-dashboard",
     title: "Turning a 3-click widget flow into a single drag",
     subtitle: "Genea · Dashboard", year: "2024",
-    metric: "34% → 3% accidental widget moves", role: "Senior Product Designer",
+    metric: "34% → 3% accidental widget moves", role: "Senior Product Designer II",
     challenge: "Adding a widget took three clicks through filtered menus before anything reached the dashboard.",
     slug: "/work/custom-dashboard", color: "#0e1b2e",
     headline: {
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     id: "schlage-ip-integration",
     title: "Schlage ENGAGE IP integration",
     subtitle: "Genea · Hardware", year: "2026",
-    metric: "", role: "Senior Product Designer", challenge: "",
+    metric: "", role: "Senior Product Designer II", challenge: "",
     slug: "/work/schlage-ip-integration", color: "#C8102E",
     categories: ["Enterprise SaaS"],
     media: { type: "component", src: "" },
