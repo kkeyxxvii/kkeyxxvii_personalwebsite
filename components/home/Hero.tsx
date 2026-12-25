@@ -19,10 +19,10 @@ export default function Hero() {
 
       <div className="wrap hx__grid">
         <div className="hx__copy">
-          <p className="hx__status"><LocalTime /><span className="hx__sep" aria-hidden="true">/</span><span>Senior Product Designer at Genea</span></p>
+          <p className="hx__status"><LocalTime /><span className="hx__sep" aria-hidden="true">/</span><span>Senior Product Designer II at Genea</span></p>
           <PixelWave as="h1" id="hero-heading" className="hx__h" lines={["Designing clarity", "in a world of complexity."]} />
           <p className="hx__lede">
-            I&apos;m Kartikey, a Senior Product Designer shaping thoughtful digital products, scalable design
+            I&apos;m Kartikey, a Senior Product Designer II shaping thoughtful digital products, scalable design
             systems, and AI-powered experiences.
           </p>
           <div className="hx__ctas">

@@ -6,7 +6,7 @@ import { EMAIL, LINKEDIN, LOCATION, RESUME_PDF } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact — Kartikey Panchal",
-  description: "Get in touch with Kartikey Panchal, Senior Product Designer, about senior and staff product design roles or a product problem worth solving.",
+  description: "Get in touch with Kartikey Panchal, Senior Product Designer II, about senior and staff product design roles or a product problem worth solving.",
   alternates: { canonical: "/contact" },
 };
 

@@ -37,11 +37,11 @@ export default function Hero() {
       <div className="sh__copy">
         {/* Holds the avatar's space; the avatar itself is rendered last */}
         <span className="sh__me-slot" aria-hidden="true" />
-        <p className="sh__eyebrow">Senior Product Designer at Genea</p>
+        <p className="sh__eyebrow">Senior Product Designer II at Genea</p>
         {/* Interactive typography: letters near the pointer flick to pixel glyphs */}
         <PixelWave as="h1" id="hero-heading" className="sh__h" lines={["Designing clarity", "in a world of complexity."]} />
         <p className="sh__lede">
-          I&apos;m Kartikey, a Senior Product Designer with 9+ years in enterprise SaaS. I design
+          I&apos;m Kartikey, a Senior Product Designer II with 9+ years in enterprise SaaS. I design
           access control, design systems and AI workflows that people understand on first use.
         </p>
         <div className="sh__ctas">

@@ -30,7 +30,7 @@ const aboutImages = [
 
 const GLANCE_BADGES = [
   "9+ Years Experience",
-  "Senior Product Designer @ Genea",
+  "Senior Product Designer II @ Genea",
   "Enterprise SaaS · Security · Fintech",
   "Design Systems Advocate",
   "Human × AI Explorer",
@@ -58,7 +58,7 @@ const CAPABILITIES = [
 
 /* Where I've worked — reviewers look for company names 81% of the time. */
 const TIMELINE = [
-  { date: "2022 — Now",  org: "Genea",            role: "Senior Product Designer" },
+  { date: "2022 — Now",  org: "Genea",            role: "Senior Product Designer II" },
   { date: "2020 — 2022", org: "Ripple Design",    role: "Senior UI/UX Designer"   },
   { date: "2018 — 2020", org: "TriCore InfoTech", role: "UI / UX Designer"        },
   { date: "2017 — 2018", org: "DesignNBuy",       role: "Graphic Designer"        },
@@ -94,7 +94,7 @@ export default function AboutContent() {
       <PageHero
         index="03"
         id="about-headline"
-        label="About · Senior Product Designer"
+        label="About · Senior Product Designer II"
         size="xl"
         orb="left"
         lines={[
@@ -115,7 +115,7 @@ export default function AboutContent() {
         }
         lede={
           <>
-            Senior Product Designer, 9 years in enterprise SaaS and security. Currently at{" "}
+            Senior Product Designer II, 9 years in enterprise SaaS and security. Currently at{" "}
             <strong style={{ fontWeight: 600, color: "var(--ink)" }}>Genea</strong>, designing access control software
             trusted by enterprise teams across North America. Previously Ripple Design, TriCore InfoTech, DesignNBuy.
           </>

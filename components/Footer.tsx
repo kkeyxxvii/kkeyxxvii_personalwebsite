@@ -84,7 +84,7 @@ export default function Footer() {
             <FooterWordmark />
           </div>
           <div className="sf__row sf__legal">
-            <span>© 2026 Kartikey Panchal · Senior Product Designer · <LocalTime /></span>
+            <span>© 2026 Kartikey Panchal · Senior Product Designer II · <LocalTime /></span>
             <button type="button" className="sf__top" onClick={toTop}>Back to top ↑</button>
           </div>
         </div>

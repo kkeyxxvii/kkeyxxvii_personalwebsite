@@ -14,7 +14,7 @@ import { Cancel01Icon, ArrowExpand01Icon, ArrowShrink01Icon, ArrowUpRight01Icon 
 const EASE: number[] = [0.22, 1, 0.36, 1];
 
 const TIMELINE = [
-  { date: "2022 — Now",  org: "Genea",                      role: "Senior Product Designer" },
+  { date: "2022 — Now",  org: "Genea",                      role: "Senior Product Designer II" },
   { date: "2020 — 2022", org: "Ripple Design",              role: "Senior UI/UX Designer" },
   { date: "2018 — 2020", org: "TriCore InfoTech",           role: "UI / UX Designer" },
   { date: "2017 — 2018", org: "DesignNBuy",                 role: "Graphic Designer" },
@@ -23,7 +23,7 @@ const TIMELINE = [
 ];
 
 const BIO = [
-  "Senior Product Designer, 9 years in enterprise SaaS and security.",
+  "Senior Product Designer II, 9 years in enterprise SaaS and security.",
   "At Genea since 2022, designing access control software trusted by enterprise teams across North America. Previously Ripple Design, TriCore InfoTech, DesignNBuy.",
   "I take high-stakes operational workflows — access control, compliance, analytics — and make them safe to run at speed. Recent work cut misconfiguration errors 62% and support tickets 34%.",
   "Looking for senior and staff product design roles at AI-forward product companies.",
@@ -74,7 +74,7 @@ function AboutBody({ size }: { size: "modal" | "full" }) {
           </div>
           <p className="abt__name">
             Kartikey Panchal
-            <span>Senior Product Designer</span>
+            <span>Senior Product Designer II</span>
             <span>Enterprise SaaS · Human × AI</span>
           </p>
         </div>

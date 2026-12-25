@@ -7,7 +7,7 @@ import SectionRail from "@/components/SectionRail";
 
 export const metadata: Metadata = {
   title: "Résumé — Kartikey Panchal",
-  description: "Résumé of Kartikey Panchal, Senior Product Designer: Genea, Ripple Design, TriCore InfoTech and DesignNBuy. Enterprise SaaS, design systems and Human × AI.",
+  description: "Résumé of Kartikey Panchal, Senior Product Designer II: Genea, Ripple Design, TriCore InfoTech and DesignNBuy. Enterprise SaaS, design systems and Human × AI.",
   alternates: { canonical: "/resume" },
 };
 
@@ -51,7 +51,7 @@ export default function ResumePage() {
         {/* eslint-disable-next-line @next/next/no-img-element -- print only, must load eagerly while hidden */}
         <img className="rz-print__photo" src="/images/kkey-photo.jpg" alt="" width={200} height={200} loading="eager" />
         <p className="rz-print__name">Kartikey Panchal</p>
-        <p className="rz-print__role">Senior Product Designer · {LOCATION.split(" · ")[0]}</p>
+        <p className="rz-print__role">Senior Product Designer II · {LOCATION.split(" · ")[0]}</p>
         <p className="rz-print__links">
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <a href={LINKEDIN}>linkedin.com/in/kkeyxxvii</a>
@@ -60,7 +60,7 @@ export default function ResumePage() {
       </header>
       <PageHero
         index="04"
-        label="Résumé · Senior Product Designer"
+        label="Résumé · Senior Product Designer II"
         size="xxl"
         orb="left"
         lines={[
@@ -84,7 +84,7 @@ export default function ResumePage() {
       <div className="pt-6 xl:pt-0">
       <Block n="01" title="Summary">
         <p className="display" style={{ margin: 0, fontSize: "clamp(1.5rem, 2.6vw, 2.25rem)", lineHeight: 1.22, letterSpacing: "-0.025em", maxWidth: "30ch" }}>
-          Senior Product Designer at Genea, leading the Genea Bolt design system and PRISM, the AI workflow
+          Senior Product Designer II at Genea, leading the Genea Bolt design system and PRISM, the AI workflow
           our design team uses from PRD to handoff, while shipping enterprise access control features.
           I mentor designers on design systems and AI, and help shape the culture of a fast-paced SaaS team.
         </p>

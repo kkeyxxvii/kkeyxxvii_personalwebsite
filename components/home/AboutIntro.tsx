@@ -25,7 +25,7 @@ export default function AboutIntro() {
           <p className="kicker">About</p>
           <h2 id="ab-h" className="sect__h">The thinking behind <span className="heat-text">the pixels.</span></h2>
           <p className="ab__p">
-            I&apos;m a Senior Product Designer with 9+ years of experience creating digital products, simplifying
+            I&apos;m a Senior Product Designer II with 9+ years of experience creating digital products, simplifying
             complex workflows, and building scalable design systems.
           </p>
           <p className="ab__p">

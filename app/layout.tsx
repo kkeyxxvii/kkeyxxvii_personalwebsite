@@ -54,9 +54,9 @@ const schibsted = localFont({
 });
 
 const SITE = SITE_URL;
-const TITLE = "Kartikey Panchal — Senior Product Designer, Enterprise SaaS & Access Control";
+const TITLE = "Kartikey Panchal — Senior Product Designer II, Enterprise SaaS & Access Control";
 const DESCRIPTION =
-  "Senior Product Designer with 9+ years designing scalable SaaS experiences for intelligent buildings, access control, connected infrastructure and enterprise workflows.";
+  "Senior Product Designer II with 9+ years designing scalable SaaS experiences for intelligent buildings, access control, connected infrastructure and enterprise workflows.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -100,7 +100,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Kartikey Panchal",
-              jobTitle: "Senior Product Designer",
+              jobTitle: "Senior Product Designer II",
               url: SITE_URL,
               email: `mailto:${EMAIL}`,
               sameAs: [LINKEDIN, "https://dribbble.com/kkeyxxvii", "https://medium.com/@kkeyxxvii_40050"],

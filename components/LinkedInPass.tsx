@@ -18,12 +18,12 @@ export default function LinkedInPass() {
         </div>
       </div>
 
-      <div className="ab-li__pass" role="img" aria-label="LinkedIn business card for Kartikey Panchal, Senior Product Designer at Genea, Ahmedabad, with a QR code to his profile">
+      <div className="ab-li__pass" role="img" aria-label="LinkedIn business card for Kartikey Panchal, Senior Product Designer II at Genea, Ahmedabad, with a QR code to his profile">
         <Image src="/about/linkedin-logo.png" alt="" width={88} height={22} className="ab-li__logo" />
         <div className="ab-li__card">
           <Image src="/about/linkedin-avatar.png" alt="" width={56} height={56} className="ab-li__av" />
           <p className="ab-li__name">Kartikey Panchal</p>
-          <p className="ab-li__role">Senior Product Designer | Enterprise SaaS, AI &amp; Design Systems</p>
+          <p className="ab-li__role">Senior Product Designer II | Enterprise SaaS, AI &amp; Design Systems</p>
           <p className="ab-li__loc">Genea · Ahmedabad</p>
         </div>
         <a href={QR_URL} target="_blank" rel="noopener noreferrer" className="ab-li__qr" aria-label="Open the LinkedIn QR link">

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Kartikey Panchal — Senior Product Designer, Enterprise SaaS and Human × AI";
+export const alt = "Kartikey Panchal — Senior Product Designer II, Enterprise SaaS and Human × AI";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,7 +22,7 @@ export default function Image() {
             Designing meaningful digital experiences at the intersection of Human × AI.
           </div>
           <div style={{ display: "flex", marginTop: 34, fontSize: 26, color: "#606060" }}>
-            Senior Product Designer · 9+ years · Enterprise SaaS
+            Senior Product Designer II · 9+ years · Enterprise SaaS
           </div>
         </div>
       </div>

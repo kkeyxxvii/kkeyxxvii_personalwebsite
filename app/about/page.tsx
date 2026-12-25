@@ -10,7 +10,7 @@ import { PageHeader, SectionHeader, Tag } from "@/components/system";
 export const metadata: Metadata = {
   title: "About | Kartikey Panchal",
   alternates: { canonical: "/about" },
-  description: "Senior Product Designer, 9+ years in enterprise SaaS. Currently at Genea. Based in Ahmedabad, India.",
+  description: "Senior Product Designer II, 9+ years in enterprise SaaS. Currently at Genea. Based in Ahmedabad, India.",
 };
 
 /* Résumé highlights, quoted from the résumé data (no new claims). */
@@ -23,12 +23,12 @@ export default function AboutPage() {
   return (
     <div className="page-q about-q">
       <PageHeader
-        meta={["About", "Senior Product Designer"]}
+        meta={["About", "Senior Product Designer II"]}
         title={<>Kartikey Panchal. <span className="heat-text">Systems first, screens second.</span></>}
       />
       <div className="about-q__id">
         <div className="about-q__photo"><Image src="/images/kkey-avatar.png" alt="Kartikey Panchal, illustrated avatar" width={72} height={72} /></div>
-        <p>Kartikey Panchal<span>Senior Product Designer · KKEYXXVII®</span></p>
+        <p>Kartikey Panchal<span>Senior Product Designer II · KKEYXXVII®</span></p>
       </div>
 
       <div className="about-q__copy">

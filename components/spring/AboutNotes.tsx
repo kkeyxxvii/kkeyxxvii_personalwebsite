@@ -18,7 +18,7 @@ export function About() {
           <p className="sk">About</p>
           <h2 id="ab2-h" className="ab2__h">The thinking behind the pixels.</h2>
           <p className="ab2__p">
-            I&apos;m a Senior Product Designer with 9+ years of experience creating digital products,
+            I&apos;m a Senior Product Designer II with 9+ years of experience creating digital products,
             simplifying complex workflows, and building scalable design systems. I connect product strategy,
             user experience, visual design and technology.
           </p>

@@ -13,7 +13,7 @@ export interface Role {
 
 export const EXPERIENCE: Role[] = [
   {
-    years: "2022 — Now", company: "Genea", title: "Senior Product Designer",
+    years: "2022 — Now", company: "Genea", title: "Senior Product Designer II",
     place: "Ahmedabad, India", url: "https://genea.com",
     points: [
       "Lead Genea's design system across all products, cutting design-to-development time by 40%. Now leading Genea Bolt V3: moving the foundation from Ant Design v3 to v6, with light and dark tokens, a new icon system and an accessibility audit of every token pair.",
